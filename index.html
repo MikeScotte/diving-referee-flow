@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Рефери</title>
+<title>g0</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #cfd4d8; }
@@ -20,7 +20,6 @@
   h1 { margin: 8px 0 18px; text-align: center; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
   .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .key, .role { height: 72px; border-radius: 16px; border: 1.5px solid #c8ced4; background: #fff; color: #222; font-size: 28px; font-weight: 500; }
-  .role { font-size: 16px; font-weight: 650; }
   .key[aria-pressed="true"], .role[aria-pressed="true"] { background: #2f6edb; border-color: #2f6edb; color: #fff; }
   .ip-label { margin: 26px 0 12px; text-align: center; font-size: 22px; font-weight: 700; }
   .ip { height: 58px; border: 1.5px solid #c8ced4; border-radius: 16px; display: grid; place-items: center; color: #9aa3ad; font-size: 20px; background: #fff; }
@@ -143,7 +142,7 @@ function pick() {
     `<button class="key" type="button" data-role="j${n}" aria-pressed="${state.role === "j" + n}">${n}</button>`
   ).join("");
   const on = Boolean(state.role);
-  return `<h1>Выберите № судьи</h1><div class="nums">${nums}<button class="role" type="button" data-role="referee" aria-pressed="${state.role === "referee"}">Рефери</button></div>
+  return `<h1>Выберите № судьи</h1><div class="nums">${nums}<button class="role" type="button" data-role="referee" aria-pressed="${state.role === "referee"}">g0</button></div>
     <div class="ip-label">IP Секретаря</div><div class="ip">Пример: 192.168.x.x</div>
     <button class="wide" type="button" id="go" ${on ? "" : "disabled"}>${linkIcon}Подключиться</button>
     <div class="or">или поиск в сети</div>
@@ -151,14 +150,14 @@ function pick() {
 }
 function range() {
   const active = state.slot === "min" ? state.min : state.max;
-  return `${header("Рефери")}<div class="score-wrap">
+  return `${header("<b>g0</b>")}<div class="score-wrap">
       <div class="choices"><button type="button" data-slot="min" aria-pressed="${state.slot === "min"}">Минимум</button><button type="button" data-slot="max" aria-pressed="${state.slot === "max"}">Максимум</button></div>
       <div class="big">${num(active)}</div>
     </div>${pad()}<button class="send" type="button" id="send" ${ready() ? "" : "disabled"}>Отправить</button>`;
 }
 function sent() {
   const text = state.min == null ? "" : `${num(state.min)}–${num(state.max)}`;
-  return `${header("Рефери")}<div class="score-wrap"><div class="big">${text}</div></div>${pills(0, true)}<button class="send" type="button">Отправить</button>`;
+  return `${header("<b>g0</b>")}<div class="score-wrap"><div class="big">${text}</div></div>${pills(0, true)}<button class="send" type="button">Отправить</button>`;
 }
 function judgeEntry() {
   return `${header('<b>J1</b> <span class="name">Богданов А....</span>')}<div class="score-wrap"><div class="big">${num(state.judgeScore)}</div></div>${pad()}<button class="send" type="button" id="judgeSend" ${state.judgeScore == null ? "disabled" : ""}>Отправить</button>`;
