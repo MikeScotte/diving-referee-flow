@@ -53,11 +53,11 @@
   .send { margin-top: 12px; height: 58px; border: 0; border-radius: 14px; background: #2fce6f; color: #fff; font-size: 22px; font-weight: 650; }
   .send:disabled { background: #1c6b40; color: #9ecfb4; }
   .board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .pill { height: 64px; border: 0; border-radius: 14px; background: #f3f4f6; color: #1c1c1c; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-size: 26px; font-weight: 500; }
+  .pill { height: 64px; border: 0; border-radius: 14px; background: #f3f4f6; color: #1c1c1c; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 22px; font-weight: 500; }
   .pill.mine { background: #2fce6f; color: #fff; }
+  .pill.out { background: #e07a7a; color: #fff; }
   .pill .right { display: flex; align-items: baseline; gap: 8px; }
-  .pill .delta { color: #e23b2f; font-size: 18px; font-weight: 700; }
-  .pill.mine .delta { color: #fff; }
+  .pill .delta { color: #fff; font-size: 16px; font-weight: 700; }
   .links { display: flex; gap: 18px; color: #3c4650; font-size: 14px; }
   .links button { border: 0; background: transparent; color: inherit; font: inherit; padding: 0; text-decoration: underline; }
   button { font-family: inherit; cursor: pointer; }
@@ -150,7 +150,9 @@ function pills(mine, showDelta) {
   return `<div class="board">${JUDGES.map(judge => {
     const diff = showDelta ? delta(judge.score) : 0;
     const extra = diff ? `<span class="delta">${fmtDelta(diff)}</span>` : "";
-    return `<button class="pill${mine === judge.n ? " mine" : ""}" type="button"><span>${judge.n}</span><span class="right"><span>${pillScore(judge.score)}</span>${extra}</span></button>`;
+    const out = diff ? " out" : "";
+    const own = mine === judge.n ? " mine" : "";
+    return `<button class="pill${own}${out}" type="button"><span>J${judge.n}</span><span class="right"><span>${pillScore(judge.score)}</span>${extra}</span></button>`;
   }).join("")}</div>`;
 }
 
