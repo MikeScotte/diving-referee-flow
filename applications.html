@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявки и жеребьёвка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #f7fafc; color: #2d3748; font-family: Inter, Arial, Helvetica, sans-serif; }
+  button { font-family: inherit; }
+  a { color: #2b6cb0; text-decoration: none; }
+  .appbar { height: 44px; display: flex; align-items: center; background: #fff; border-bottom: 1px solid #edf2f7; }
+  .appbar-in { width: 100%; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
+  .start, .end, .hnav { display: flex; align-items: center; }
+  .start { gap: 24px; }
+  .end { gap: 11px; color: #4a5568; font-size: 14px; }
+  .hnav { gap: 18px; font-size: 14px; font-weight: 500; color: #4a5568; }
+  .hnav b { color: #2d3748; font-weight: 700; }
+  .me { width: 28px; height: 28px; border-radius: 99px; }
+  .page { padding: 12px 16px 28px; }
+  .event { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .back { width: 32px; height: 32px; border: 0; background: transparent; color: #4a5568; font-size: 22px; }
+  .event h1 { margin: 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { background: #c6f6d5; color: #276749; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+  .event .right { margin-left: auto; display: flex; align-items: center; gap: 8px; color: #4a5568; font-size: 13px; }
+  .pill { height: 32px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #2d3748; }
+  .workspace { display: flex; align-items: flex-start; gap: 12px; }
+  .sidenav { display: flex; flex-direction: column; gap: 8px; }
+  .sidenav button { min-width: 40px; height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: #edf0f2; color: #2d3748; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .sidenav button.on { background: #3182ce; color: #fff; }
+  .split { flex: 1; min-width: 0; display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .tree { display: grid; grid-template-columns: 1.3fr .7fr; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; overflow: hidden; }
+  .tree > div { border-right: 1px solid #e2e8f0; }
+  .tree > div:last-child { border-right: 0; }
+  .group { display: flex; border-bottom: 1px solid #e2e8f0; }
+  .group:last-child { border-bottom: 0; }
+  .vlabel { width: 16px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; writing-mode: sideways-lr; }
+  .vlabel.ind { background: #c4f1f9; color: #0987a0; }
+  .vlabel.syn { background: #fefcbf; color: #975a16; }
+  .list { width: 100%; padding: 12px 8px; display: flex; flex-direction: column; gap: 8px; }
+  .item, .age { width: 100%; border: 0; border-radius: 8px; background: #edf0f2; color: #2d3748; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; font-size: 12px; line-height: 1.4; }
+  .item.on, .age.on { background: #3182ce; color: #fff; }
+  .years { min-width: 44px; height: 20px; border-radius: 4px; background: #c6f6d5; color: #276749; display: grid; place-items: center; font-size: 12px; }
+  .n { min-width: 18px; text-align: right; color: #718096; font-size: 12px; }
+  .item.on .n, .age.on .n { color: #fff; }
+  .sheet { border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: #4a5568; font-size: 12px; background: #f7fafc; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+  td { padding: 12px; border-bottom: 1px solid #edf2f7; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.no { width: 36px; color: #718096; }
+  .stage { text-align: center; }
+  .who { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+  .who + .who { margin-top: 4px; }
+  .ava { width: 24px; height: 24px; border-radius: 99px; flex: none; display: block; }
+  .born { margin-left: auto; color: #718096; font-size: 12px; white-space: nowrap; }
+  .edit { display: inline-flex; margin-top: 8px; height: 28px; padding: 0 10px; border-radius: 6px; background: #3182ce; color: #fff; font-size: 12px; font-weight: 600; align-items: center; }
+  .prog { display: grid; gap: 2px; }
+  .dive { display: grid; grid-template-columns: 64px 36px 32px; color: #2d3748; }
+  .sum { display: grid; grid-template-columns: 64px 36px 32px; color: #2b6cb0; font-weight: 700; margin-top: 4px; }
+  .sum b { grid-column: 3; }
+  .status { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: #c6f6d5; color: #276749; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  body[data-screen="pz"] .only-draw, body[data-screen="draw"] .only-pz { display: none; }
+</style>
+</head>
+<body data-screen="draw">
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="start">
+      <img src="assets/logo-full.svg" width="75" height="40" alt="Прыжки в воду">
+      <nav class="hnav"><span>Справочники</span><span>Модерация</span><span>Пользователи</span><b>Мероприятия</b><span>Дашборд</span><span>Загрузки</span></nav>
+    </div>
+    <div class="end"><span>☀</span><span>RU</span><span>Гравит С. Л.</span>
+      <svg class="me" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#d7c4b0"/><circle cx="16" cy="13" r="5.5" fill="#e7b896"/><path d="M7 28c1.5-6 16.5-6 18 0" fill="#4a5568"/><path d="M9 12c1-5 13-5 14 1" fill="#3d342c"/></svg>
+    </div>
+  </div>
+</header>
+<div class="page">
+  <div class="event">
+    <button class="back" type="button" aria-label="Назад">‹</button>
+    <h1>Всероссийские соревнования "Суперфинал" – Южно-Сахалинск, 11.12.26 – 13.12.26 <span class="badge">ОПУБЛИКОВАНО</span></h1>
+    <div class="right only-pz"><span>Ваших спортсменов в технической заявке: 2</span><span class="pill">СХЛ <span>⌄</span></span></div>
+    <div class="right only-draw"><span class="pill">47</span><span class="pill">Жеребьёвка <span>⌄</span></span></div>
+  </div>
+  <div class="workspace">
+    <nav class="sidenav">
+      <button type="button">Ш1</button>
+      <button type="button">Ш2</button>
+      <button type="button">Ш3</button>
+      <button type="button">Р</button>
+      <button type="button">ТЗ</button>
+      <button type="button" data-go="pz">ПЗ</button>
+      <button type="button" data-go="draw" class="on">Ж</button>
+      <button type="button">Д</button>
+    </nav>
+    <div class="split">
+      <div class="tree">
+        <div>
+          <div class="group">
+            <div class="vlabel ind">Индивидуальные</div>
+            <div class="list">
+              <button class="item on" type="button">Трамплин 3м <span class="n only-draw">17</span></button>
+              <button class="item" type="button">Вышка 10м <span class="n only-draw">15</span></button>
+            </div>
+          </div>
+          <div class="group">
+            <div class="vlabel syn">Синхронные</div>
+            <div class="list">
+              <button class="item" type="button"><span>Трамплин 3м - синхронные прыжки</span><span class="n only-draw">8</span></button>
+              <button class="item" type="button"><span>Вышка 10м - синхронные прыжки</span><span class="n only-draw">7</span></button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="list">
+            <button class="age on" type="button">Мужчины <span class="years">14–99</span><span class="n only-draw">9</span></button>
+            <button class="age" type="button">Женщины <span class="years">14–99</span><span class="n only-draw">8</span></button>
+          </div>
+        </div>
+      </div>
+      <section class="sheet only-pz" id="pz"></section>
+      <section class="sheet only-draw" id="draw"></section>
+    </div>
+  </div>
+</div>
+<script>
+const faces = {
+  "Иванов Григорий Сергеевич": ["#3d342c", "#2c5282"],
+  "Калашников Александр Ильич": ["#6b4f3a", "#276749"],
+  "Кузнецов Евгений Владимирович": ["#1a202c", "#c05621"],
+  "Лапин Егор Сергеевич": ["#744210", "#2b6cb0"],
+  "Молчанов Илья Игоревич": ["#2d3748", "#6b46c1"],
+  "Помощников Матвей Андреевич": ["#5c3b2e", "#2f855a"],
+  "Фокин Геннадий Денисович": ["#1a202c", "#2c5282"],
+  "Шлейхер Никита Дмитриевич": ["#7b341e", "#975a16"]
+};
+function avatar(name) {
+  const [hair, shirt] = faces[name] || ["#3d342c", "#4a5568"];
+  return `<svg class="ava" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f6e7dc"/><circle cx="16" cy="14" r="6" fill="#f0c2a0"/><path d="M6 30c1.2-7 18.8-7 20 0" fill="${shirt}"/><path d="M8 13c.4-6 15-7 16 1.5-2-2-12-3-16-1.5z" fill="${hair}"/><circle cx="14" cy="14" r=".7" fill="#2d3748"/><circle cx="18" cy="14" r=".7" fill="#2d3748"/></svg>`;
+}
+const coach = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5" r="2" fill="none" stroke="#3182ce" stroke-width="1.2"/><path d="M2.2 12.2c.7-2.2 2.1-3.2 3.8-3.2s3.1 1 3.8 3.2" fill="none" stroke="#3182ce" stroke-width="1.2" stroke-linecap="round"/><path d="M10 8.2l1.2 1.3L14 6.4" fill="none" stroke="#3182ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function person(name, role, born) {
+  if (role === "athlete") return `<div class="who"><span>${avatar(name)}</span><a href="#">${name}</a>${born ? `<span class="born">${born}</span>` : ""}</div>`;
+  return `<div class="who">${coach}<a href="#">${name}</a></div>`;
+}
+function dives(rows, total) {
+  const lines = rows.map(([code, dd]) => `<div class="dive"><span>${code}</span><span>3 м</span><span>${dd}</span></div>`).join("");
+  return `<div class="prog">${lines}<div class="sum"><span>Σ</span><b>${total}</b></div></div>`;
+}
+const pz = [
+  ["Иванов Григорий Сергеевич", "13.04.2001", ["Назин Сергей Анатольевич", "Назина Ирина Владимировна"], [["407 C", "3.4"], ["5154 B", "3.4"], ["307 C", "3.5"], ["207 C", "3.6"], ["5156 B", "3.8"], ["109 C", "3.9"]], "21.6"],
+  ["Калашников Александр Ильич", "20.07.2006", ["Гальперина Раиса Дмитриевна"], [["407 C", "3.4"], ["5154 B", "3.4"], ["307 C", "3.5"], ["207 C", "3.6"], ["109 C", "3.8"], ["5156 B", "3.9"]], "21.6"],
+  ["Кузнецов Евгений Владимирович", "12.04.1990", ["Гальперина Раиса Дмитриевна", "Тимошкина Светлана Алексеевна"], [["107 B", "3.1"], ["5154 B", "3.4"], ["207 C", "3.6"], ["407 C", "3.4"], ["307 C", "3.5"], ["109 C", "3.8"]], "20.8"],
+  ["Лапин Егор Сергеевич", "01.07.1997", ["Леонтьева Светлана Сергеевна"], [["407 C", "3.4"], ["205 B", "3.0"], ["5154 B", "3.4"], ["307 C", "3.5"], ["5337 D", "3.5"], ["109 C", "3.8"]], "20.6"],
+  ["Молчанов Илья Игоревич", "18.02.1997", [], [["205 B", "3.0"]], ""]
+];
+const draw = [
+  ["Лапин Егор Сергеевич", ["Леонтьева Светлана Сергеевна"], [["407 C", "3.4"], ["205 B", "3.0"], ["5154 B", "3.4"], ["307 C", "3.5"], ["5337 D", "3.5"], ["109 C", "3.8"]], "20.6"],
+  ["Молчанов Илья Игоревич", ["Николаева Марина Анатольевна"], [["205 B", "3.0"], ["5337 D", "3.0"], ["109 C", "3.8"], ["5156 B", "3.9"], ["407 C", "3.4"], ["307 C", "3.5"]], "21.1"],
+  ["Помощников Матвей Андреевич", ["Постников Михаил Васильевич"], [["405 B", "3.0"], ["107 B", "3.1"], ["5154 B", "3.4"], ["205 B", "3.5"], ["307 C", "3.5"], ["5156 B", "3.9"]], "19.9"],
+  ["Фокин Геннадий Денисович", ["Шлыков Дмитрий Юрьевич", "Моисеева Светлана Борисовна"], [["407 C", "3.4"], ["5154 B", "3.4"], ["207 C", "3.6"], ["5337 D", "3.5"], ["307 C", "3.5"], ["109 C", "3.8"]], "21.2"],
+  ["Шлейхер Никита Дмитриевич", [], [["407 C", "3.4"], ["205 B", "3.5"]], ""]
+];
+function table(rows, withDate, withEdit) {
+  const body = rows.map((row, i) => {
+    const name = row[0];
+    const born = withDate ? row[1] : "";
+    const coaches = withDate ? row[2] : row[1];
+    const program = withDate ? row[3] : row[2];
+    const total = withDate ? row[4] : row[3];
+    const people = person(name, "athlete", born) + coaches.map(c => person(c, "coach")).join("") + (withEdit ? `<a class="edit" href="#">Редактировать заявку</a>` : "");
+    const sum = total ? dives(program, total) : dives(program, "");
+    return `<tr><td class="no">${i + 1}</td><td>${people}</td><td>${total ? sum : dives(program, "—")}</td><td><span class="status">Жеребьёвка завершена</span></td></tr>`;
+  }).join("");
+  return `<table><thead><tr><th>№</th><th>Спортсмены</th><th class="stage">Финал<br>Произвольные</th><th>Статус заявки</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+document.getElementById("pz").innerHTML = table(pz, true, false);
+document.getElementById("draw").innerHTML = table(draw, false, true);
+document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => {
+  document.body.dataset.screen = btn.dataset.go;
+  document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("on", b === btn));
+}));
+</script>
+</body>
+</html>
