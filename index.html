@@ -89,7 +89,7 @@ const DIVES = [
   { round: "1/5", jump: "1/8", name: "Капшукова Валерия", height: "1.0m", code: "403B" },
   { round: "1/5", jump: "2/8", name: "Шмелева Екатерина", height: "1.0m", code: "201B" }
 ];
-const state = { view: "pick", role: "", min: null, max: null, slot: "min", dive: 0, judgeScore: null };
+const state = { view: "pick", role: "", min: null, max: null, slot: "min", dive: 0, judgeScore: null, guided: true };
 
 function num(value) {
   if (value == null) return "";
@@ -115,7 +115,20 @@ function tap(current, n) {
   return n;
 }
 function ready() {
-  return state.min != null && state.max != null && state.min <= state.max;
+  return state.min != null && state.max != null;
+}
+function enterBound(n) {
+  if (state.guided && state.slot === "min" && state.min != null && state.max == null) {
+    if (state.min === n && n < 10) {
+      state.min = n + 0.5;
+      state.slot = "max";
+      return;
+    }
+    state.slot = "max";
+    state.max = n;
+    return;
+  }
+  state[state.slot] = tap(state[state.slot], n);
 }
 
 const linkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M7 8H5a4 4 0 0 0 0 8h2M17 8h2a4 4 0 0 1 0 8h-2"/></svg>`;
@@ -191,7 +204,7 @@ function paint() {
 function connect() {
   if (!state.role) return;
   state.view = state.role === "referee" ? "range" : "judgeEntry";
-  state.min = null; state.max = null; state.slot = "min"; state.dive = 0; state.judgeScore = null;
+  state.min = null; state.max = null; state.slot = "min"; state.dive = 0; state.judgeScore = null; state.guided = true;
   paint();
 }
 function bind() {
@@ -200,11 +213,11 @@ function bind() {
   const mdns = document.getElementById("mdns");
   if (go) go.onclick = connect;
   if (mdns) mdns.onclick = connect;
-  document.querySelectorAll("[data-slot]").forEach(button => button.onclick = () => { state.slot = button.dataset.slot; paint(); });
+  document.querySelectorAll("[data-slot]").forEach(button => button.onclick = () => { state.slot = button.dataset.slot; state.guided = false; paint(); });
   document.querySelectorAll("[data-key]").forEach(button => button.onclick = () => {
     const n = Number(button.dataset.key);
     if (state.view === "judgeEntry") state.judgeScore = tap(state.judgeScore, n);
-    else state[state.slot] = tap(state[state.slot], n);
+    else enterBound(n);
     paint();
   });
   const send = document.getElementById("send");
@@ -215,7 +228,7 @@ function bind() {
   const toNext = document.getElementById("toNext");
   if (toJudge) toJudge.onclick = () => { state.view = "judgeSent"; paint(); };
   if (toNext) toNext.onclick = () => {
-    state.view = "range"; state.dive = 1; state.min = null; state.max = null; state.slot = "min"; paint();
+    state.view = "range"; state.dive = 1; state.min = null; state.max = null; state.slot = "min"; state.guided = true; paint();
   };
 }
 paint();
