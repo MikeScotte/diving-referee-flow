@@ -83,15 +83,15 @@
   .ref { display: flex; align-items: flex-end; gap: 8px; }
   .ref .slot { flex: 1; }
   .trash { width: 32px; height: 40px; border: 0; background: transparent; color: #718096; }
-  .sheet { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; overflow-x: auto; }
+  .sheet { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; overflow: hidden; }
   .sheet h2 { margin: 0; padding: 12px 16px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
-  .g { display: grid; grid-template-columns: minmax(0, 1.7fr) 56px 68px minmax(0, 1.25fr) minmax(0, 1fr) 56px 76px 88px; column-gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #edf2f7; font-size: 13px; }
-  .g > span, .g > b { min-width: 0; }
-  .g.head { background: #f7fafc; color: #718096; font-size: 12px; font-weight: 500; }
-  .g.head > span { white-space: nowrap; }
-  .g b, .g .place { line-height: 1.25; }
-  .g b { font-weight: 600; }
-  .g .num { white-space: nowrap; }
+  .sheet table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+  .sheet th, .sheet td { height: 36px; padding: 0 4px; vertical-align: middle; white-space: nowrap; text-align: center; }
+  .sheet th { font-weight: 500; color: #718096; font-size: 12px; background: #f7fafc; border-bottom: 1px solid #e2e8f0; }
+  .sheet td { border-bottom: 1px solid #edf2f7; }
+  .sheet tr.next td { border-top: 1px solid #e2e8f0; }
+  .sheet th.name, .sheet td.name { text-align: left; padding-left: 12px; }
+  .sheet td.who { font-weight: 600; }
   .sheet .delta { display: inline-grid; place-items: center; min-width: 48px; height: 22px; padding: 0 8px; border-radius: 6px; background: #fed7d7; color: #9b2c2c; font-weight: 700; }
   .sheet .note { margin: 0; padding: 8px 16px 12px; color: #718096; font-size: 13px; }
 </style>
@@ -191,15 +191,37 @@
           </div>
         </div>
         <section class="sheet">
-          <h2>Выходы за коридор · Финал</h2>
-          <div class="g head"><span>Судья</span><span>Раунд</span><span>Прыжок</span><span>Спортсмен</span><span>Регион</span><span>Оценка</span><span>Коридор</span><span>Отклонение</span></div>
-          <div class="g"><b>J1 Алтухова Алина Юрьевна</b><span class="num">1</span><span class="num">403B</span><span>Капшукова Валерия</span><span class="place">Москва</span><span class="num">5.0</span><span class="num">6.5–7</span><span class="delta">−1.5</span></div>
-          <div class="g"><b>J1 Алтухова Алина Юрьевна</b><span class="num">1</span><span class="num">105B</span><span>Шмелева Екатерина</span><span class="place">Санкт-Петербург</span><span class="num">5.5</span><span class="num">6.5–7.5</span><span class="delta">−1.0</span></div>
-          <div class="g"><b>J1 Алтухова Алина Юрьевна</b><span class="num">2</span><span class="num">305C</span><span>Новикова Полина</span><span class="place">Татарстан</span><span class="num">8.0</span><span class="num">6–7</span><span class="delta">+1.0</span></div>
-          <div class="g"><b>J3 Байбаков Дмитрий Александрович</b><span class="num">1</span><span class="num">203B</span><span>Белова Ксения</span><span class="place">Краснодар</span><span class="num">8.5</span><span class="num">7–7.5</span><span class="delta">+1.0</span></div>
-          <div class="g"><b>J6 Белов Валерий Геннадьевич</b><span class="num">2</span><span class="num">405C</span><span>Кузнецова Алина</span><span class="place">Новосибирск</span><span class="num">5.0</span><span class="num">6–7</span><span class="delta">−1.0</span></div>
-          <div class="g"><b>J6 Белов Валерий Геннадьевич</b><span class="num">2</span><span class="num">107C</span><span>Морозова Софья</span><span class="place">Самара</span><span class="num">5.5</span><span class="num">6–7</span><span class="delta">−0.5</span></div>
+          <h2>Бригада 1 · Финал</h2>
+          <table>
+            <colgroup><col style="width:35%"><col style="width:6%"><col style="width:8%"><col style="width:19%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:10%"></colgroup>
+            <thead>
+              <tr><th class="name">Судья</th><th>Раунд</th><th>Прыжок</th><th class="name">Спортсмен</th><th>Регион</th><th>Оценка</th><th>Коридор</th><th>Отклонение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="name who">J1 Алтухова Алина Юрьевна</td><td>1</td><td>403B</td><td class="name">Капшукова Валерия</td><td>МСК</td><td>5.0</td><td>6.5–7</td><td><span class="delta">−1.5</span></td></tr>
+              <tr><td class="name who">J3 Байбаков Дмитрий Александрович</td><td>1</td><td>203B</td><td class="name">Белова Ксения</td><td>КРД</td><td>8.5</td><td>7–7.5</td><td><span class="delta">+1.0</span></td></tr>
+              <tr><td class="name who">J1 Алтухова Алина Юрьевна</td><td>1</td><td>105B</td><td class="name">Шмелева Екатерина</td><td>СПБ</td><td>5.5</td><td>6.5–7.5</td><td><span class="delta">−1.0</span></td></tr>
+              <tr class="next"><td class="name who">J6 Белов Валерий Геннадьевич</td><td>2</td><td>405C</td><td class="name">Кузнецова Алина</td><td>НСК</td><td>5.0</td><td>6–7</td><td><span class="delta">−1.0</span></td></tr>
+              <tr><td class="name who">J6 Белов Валерий Геннадьевич</td><td>2</td><td>107C</td><td class="name">Морозова Софья</td><td>САМ</td><td>5.5</td><td>6–7</td><td><span class="delta">−0.5</span></td></tr>
+              <tr><td class="name who">J1 Алтухова Алина Юрьевна</td><td>2</td><td>305C</td><td class="name">Новикова Полина</td><td>ТАТ</td><td>8.0</td><td>6–7</td><td><span class="delta">+1.0</span></td></tr>
+            </tbody>
+          </table>
           <p class="note">В коридоре: J2, J4, J5, J7</p>
+        </section>
+        <section class="sheet">
+          <h2>Бригада 2 · Финал</h2>
+          <table>
+            <colgroup><col style="width:35%"><col style="width:6%"><col style="width:8%"><col style="width:19%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:10%"></colgroup>
+            <thead>
+              <tr><th class="name">Судья</th><th>Раунд</th><th>Прыжок</th><th class="name">Спортсмен</th><th>Регион</th><th>Оценка</th><th>Коридор</th><th>Отклонение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="name who">J1 Егорова Мария Сергеевна</td><td>1</td><td>201B</td><td class="name">Соколова Анна</td><td>МСК</td><td>4.5</td><td>6–7</td><td><span class="delta">−1.5</span></td></tr>
+              <tr><td class="name who">J4 Орлов Павел Игоревич</td><td>1</td><td>103B</td><td class="name">Лебедева Ольга</td><td>СПБ</td><td>8.0</td><td>6.5–7.5</td><td><span class="delta">+0.5</span></td></tr>
+              <tr class="next"><td class="name who">J1 Егорова Мария Сергеевна</td><td>2</td><td>305C</td><td class="name">Соколова Анна</td><td>МСК</td><td>5.0</td><td>6–7</td><td><span class="delta">−1.0</span></td></tr>
+            </tbody>
+          </table>
+          <p class="note">В коридоре: J2, J3, J5, J6, J7</p>
         </section>
       </div>
     </div>
