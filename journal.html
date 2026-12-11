@@ -17,39 +17,34 @@
   .end { gap: 11px; color: #4a5568; font-size: 14px; }
   .hnav { gap: 22px; font-size: 14px; font-weight: 500; color: #4a5568; }
   .ava { width: 28px; height: 28px; border-radius: 99px; background: #edf0f2; }
-  .page { max-width: 880px; padding: 20px 16px 40px; }
-  h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
-  .lead { margin: 6px 0 0; color: #4a5568; font-size: 14px; }
-  .filters { margin-top: 16px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; }
-  .dates { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 8px; align-items: center; }
-  .dates span { color: #718096; font-size: 13px; }
-  input, select {
-    height: 36px; width: 100%; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff;
-    color: #2d3748; font-size: 14px; padding: 0 12px;
-  }
-  input::placeholder { color: #a0aec0; }
-  .card { margin-top: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
-  .day { margin: 0; padding: 16px 16px 6px; color: #718096; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
-  .row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; padding: 10px 16px 12px; border-top: 1px solid #edf2f7; }
-  .day + .row { border-top: 0; }
-  time { color: #718096; font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 1px; }
-  .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font-size: 14px; line-height: 1.45; }
-  .who { font-weight: 700; }
-  .role { color: #2c7a7b; font-weight: 600; }
-  .verb { color: #4a5568; }
-  .verb.bad { color: #c53030; font-weight: 600; }
-  .sec { color: #718096; }
-  .obj { font-weight: 700; }
-  .diff { margin-top: 2px; color: #4a5568; font-size: 13px; line-height: 1.45; }
-  .empty { display: none; padding: 28px 16px; color: #718096; font-size: 14px; }
+  .page { padding: 12px 16px 24px; }
+  h1 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; }
+  .lead { margin: 2px 0 0; color: #4a5568; font-size: 13px; }
+  .tools { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .search, .pick, .when { height: 32px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #2d3748; font-size: 13px; padding: 0 10px; }
+  .search { width: 240px; }
+  .search::placeholder { color: #a0aec0; }
+  .pick { width: 180px; }
+  .when { width: 148px; color: #4a5568; }
+  .lab { color: #718096; font-size: 13px; }
+  .card { margin-top: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px; }
+  .scroll { overflow: auto; border: 1px solid #e2e8f0; border-radius: 4px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 1180px; font-size: 12px; line-height: 1.5; }
+  th { position: sticky; top: 0; text-align: left; font-weight: 700; color: #4a5568; font-size: 12px; background: #edf2f7; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  td { padding: 10px 14px; border-bottom: 1px solid #edf2f7; vertical-align: top; background: #fff; }
+  tr.row:hover td { background: #e0ecff; }
+  tr.day td { background: #f7fafc; color: #718096; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 8px 14px; }
+  td.time, td.role, td.verb, td.sec { white-space: nowrap; }
+  td.time { color: #718096; font-variant-numeric: tabular-nums; }
+  td.who { font-weight: 700; white-space: nowrap; }
+  td.role { color: #2c7a7b; font-weight: 600; }
+  td.verb.bad { color: #c53030; font-weight: 600; }
+  td.obj { font-weight: 700; }
+  .empty { display: none; padding: 28px 14px; color: #718096; font-size: 13px; }
   .card.is-empty .empty { display: block; }
-  .more { display: block; margin: 14px auto 0; border: 0; background: transparent; color: #2b6cb0; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .card.is-empty .scroll { display: none; }
+  .more { display: block; width: 100%; margin: 0; padding: 12px; border: 0; border-top: 1px solid #edf2f7; background: #fff; color: #2b6cb0; font-size: 13px; font-weight: 600; cursor: pointer; }
   .more[hidden] { display: none; }
-  @media (max-width: 720px) {
-    .filters { grid-template-columns: 1fr; }
-    .hnav { display: none; }
-    h1 { font-size: 24px; }
-  }
 </style>
 </head>
 <body>
@@ -65,9 +60,9 @@
 <main class="page">
   <h1>Журнал</h1>
   <p class="lead">Кто, когда и что поменял. Свежие записи сверху</p>
-  <div class="filters">
-    <input id="q" type="search" placeholder="Найти: фамилия, мероприятие" aria-label="Найти">
-    <select id="section" aria-label="Раздел">
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Найти: фамилия, мероприятие" aria-label="Найти">
+    <select class="pick" id="section" aria-label="Раздел">
       <option value="">Все разделы</option>
       <option>Мероприятия</option>
       <option>Заявки</option>
@@ -78,148 +73,104 @@
       <option>Документы</option>
       <option>Модерация</option>
     </select>
-    <select id="person" aria-label="Человек">
+    <select class="pick" id="person" aria-label="Человек">
       <option value="">Все люди</option>
       <option>Справедливов Л. А.</option>
       <option>Иванов И. И.</option>
       <option>Алтухова А. Ю.</option>
       <option>Леонтьева С. С.</option>
     </select>
-    <div class="dates">
-      <span>с</span>
-      <input id="from" type="date" aria-label="С даты">
-      <span>по</span>
-      <input id="to" type="date" aria-label="По дату">
-    </div>
+    <span class="lab">с</span>
+    <input class="when" id="from" type="date" aria-label="С даты">
+    <span class="lab">по</span>
+    <input class="when" id="to" type="date" aria-label="По дату">
   </div>
   <div class="card" id="log">
     <p class="empty">Нет записей</p>
-
-    <h2 class="day">11 декабря 2026</h2>
-    <article class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Пользователи">
-      <time>20:41</time>
-      <div>
-        <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">вход</span></div>
-      </div>
-    </article>
-    <article class="row" data-date="2026-12-11" data-person="Алтухова А. Ю." data-section="Судейство">
-      <time>19:16</time>
-      <div>
-        <div class="line"><span class="who">Алтухова А. Ю.</span><span class="role">судья</span><span class="verb">изменено</span><span class="sec">Судейство</span><span class="obj">Кубок Иркутска IV</span></div>
-        <div class="diff">Раунд 2, 305C, Новикова П. А. · J1: 8,0</div>
-      </div>
-    </article>
-    <article class="row" data-date="2026-12-11" data-person="Иванов И. И." data-section="Судейство">
-      <time>19:14</time>
-      <div>
-        <div class="line"><span class="who">Иванов И. И.</span><span class="role">рефери</span><span class="verb">изменено</span><span class="sec">Судейство</span><span class="obj">Кубок Иркутска IV</span></div>
-        <div class="diff">Раунд 2, 305C, Новикова П. А. · минимум: 6,0 · максимум: 7,0</div>
-      </div>
-    </article>
-    <article class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Судьи">
-      <time>18:05</time>
-      <div>
-        <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">изменено</span><span class="sec">Судьи</span><span class="obj">Кубок Иркутска IV</span></div>
-        <div class="diff">Бригада 1, раунды 1–2: + Иванов И. И.</div>
-      </div>
-    </article>
-    <article class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Мероприятия">
-      <time>17:48</time>
-      <div>
-        <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">изменено</span><span class="sec">Мероприятия</span><span class="obj">Кубок Иркутска IV</span></div>
-        <div class="diff">Статус: Черновик → Опубликовано</div>
-      </div>
-    </article>
-    <article class="row" data-date="2026-12-11" data-person="Леонтьева С. С." data-section="Заявки">
-      <time>16:33</time>
-      <div>
-        <div class="line"><span class="who">Леонтьева С. С.</span><span class="role">тренер</span><span class="verb">изменено</span><span class="sec">Заявки</span><span class="obj">Кубок Северной Столицы LVI</span></div>
-        <div class="diff">Лапин Е. С. · статус заявки: Подана → Отклонена</div>
-      </div>
-    </article>
-    <article class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Жеребьёвка">
-      <time>16:02</time>
-      <div>
-        <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">изменено</span><span class="sec">Жеребьёвка</span><span class="obj">Кубок Северной Столицы LV</span></div>
-        <div class="diff">Финал · порядок проведён ещё раз</div>
-      </div>
-    </article>
-    <article class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Документы">
-      <time>15:40</time>
-      <div>
-        <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">скачан документ</span><span class="sec">Документы</span><span class="obj">Кубок Северной Столицы LV</span></div>
-        <div class="diff">Стартовый лист</div>
-      </div>
-    </article>
-    <article class="row" data-date="2026-12-11" data-person="" data-section="Пользователи">
-      <time>15:11</time>
-      <div>
-        <div class="line"><span class="who">ivanov@example.com</span><span class="verb bad">неудачный вход</span></div>
-        <div class="diff">почта заведена — неверный пароль</div>
-      </div>
-    </article>
-
-    <div id="older" hidden>
-      <h2 class="day">10 декабря 2026</h2>
-      <article class="row" data-date="2026-12-10" data-person="Справедливов Л. А." data-section="Мероприятия">
-        <time>18:20</time>
-        <div>
-          <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">изменено</span><span class="sec">Мероприятия</span><span class="obj">Кубок Иркутска III</span></div>
-          <div class="diff">Дата окончания: 12.12.2026 → 13.12.2026</div>
-        </div>
-      </article>
-      <article class="row" data-date="2026-12-10" data-person="Справедливов Л. А." data-section="Модерация">
-        <time>14:05</time>
-        <div>
-          <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">изменено</span><span class="sec">Модерация</span><span class="obj">Леонтьева С. С.</span></div>
-          <div class="diff">Профиль принят · уровень доступа: Тренер</div>
-        </div>
-      </article>
-      <article class="row" data-date="2026-12-10" data-person="Справедливов Л. А." data-section="Мероприятия">
-        <time>11:47</time>
-        <div>
-          <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">заведено</span><span class="sec">Мероприятия</span><span class="obj">Кубок Иркутска IV</span></div>
-          <div class="diff">Вид мероприятия: Спортивные соревнования</div>
-        </div>
-      </article>
-      <article class="row" data-date="2026-12-10" data-person="Иванов И. И." data-section="Пользователи">
-        <time>09:30</time>
-        <div>
-          <div class="line"><span class="who">Иванов И. И.</span><span class="role">судья</span><span class="verb">смена пароля</span><span class="sec">Пользователи</span></div>
-        </div>
-      </article>
-
-      <h2 class="day">9 декабря 2026</h2>
-      <article class="row" data-date="2026-12-09" data-person="Леонтьева С. С." data-section="Заявки">
-        <time>17:12</time>
-        <div>
-          <div class="line"><span class="who">Леонтьева С. С.</span><span class="role">тренер</span><span class="verb">изменено</span><span class="sec">Заявки</span><span class="obj">Кубок Северной Столицы LVI</span></div>
-          <div class="diff">Лапин Е. С. · статус заявки: Черновик → Подана</div>
-        </div>
-      </article>
-      <article class="row" data-date="2026-12-09" data-person="Справедливов Л. А." data-section="Жеребьёвка">
-        <time>16:40</time>
-        <div>
-          <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">заведено</span><span class="sec">Жеребьёвка</span><span class="obj">Кубок Северной Столицы LV</span></div>
-          <div class="diff">Финал · порядок проведён</div>
-        </div>
-      </article>
-      <article class="row" data-date="2026-12-09" data-person="Справедливов Л. А." data-section="Мероприятия">
-        <time>12:18</time>
-        <div>
-          <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">удалено</span><span class="sec">Мероприятия</span><span class="obj">Кубок Иркутска IV</span></div>
-        </div>
-      </article>
-      <article class="row" data-date="2026-12-09" data-person="Справедливов Л. А." data-section="Документы">
-        <time>10:04</time>
-        <div>
-          <div class="line"><span class="who">Справедливов Л. А.</span><span class="role">администратор</span><span class="verb">скачан документ</span><span class="sec">Документы</span><span class="obj">Кубок Северной Столицы LV</span></div>
-          <div class="diff">Результаты</div>
-        </div>
-      </article>
+    <div class="scroll">
+      <table>
+        <colgroup>
+          <col style="width:72px">
+          <col style="width:200px">
+          <col style="width:130px">
+          <col style="width:150px">
+          <col style="width:130px">
+          <col style="width:250px">
+          <col>
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>Кто</th>
+            <th>Роль</th>
+            <th>Действие</th>
+            <th>Раздел</th>
+            <th>Объект</th>
+            <th>Изменение</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="day" data-date="2026-12-11"><td colspan="7">11 декабря 2026</td></tr>
+          <tr class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Пользователи">
+            <td class="time">20:41</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">вход</td><td class="sec">Пользователи</td><td></td><td></td>
+          </tr>
+          <tr class="row" data-date="2026-12-11" data-person="Алтухова А. Ю." data-section="Судейство">
+            <td class="time">19:16</td><td class="who">Алтухова А. Ю.</td><td class="role">судья</td><td class="verb">изменено</td><td class="sec">Судейство</td><td class="obj">Кубок Иркутска IV</td><td>Раунд 2, 305C, Новикова П. А. · J1: 8,0</td>
+          </tr>
+          <tr class="row" data-date="2026-12-11" data-person="Иванов И. И." data-section="Судейство">
+            <td class="time">19:14</td><td class="who">Иванов И. И.</td><td class="role">рефери</td><td class="verb">изменено</td><td class="sec">Судейство</td><td class="obj">Кубок Иркутска IV</td><td>Раунд 2, 305C, Новикова П. А. · минимум: 6,0 · максимум: 7,0</td>
+          </tr>
+          <tr class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Судьи">
+            <td class="time">18:05</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Судьи</td><td class="obj">Кубок Иркутска IV</td><td>Бригада 1, раунды 1–2: + Иванов И. И.</td>
+          </tr>
+          <tr class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Мероприятия">
+            <td class="time">17:48</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Иркутска IV</td><td>Статус: Черновик → Опубликовано</td>
+          </tr>
+          <tr class="row" data-date="2026-12-11" data-person="Леонтьева С. С." data-section="Заявки">
+            <td class="time">16:33</td><td class="who">Леонтьева С. С.</td><td class="role">тренер</td><td class="verb">изменено</td><td class="sec">Заявки</td><td class="obj">Кубок Северной Столицы LVI</td><td>Лапин Е. С. · статус заявки: Подана → Отклонена</td>
+          </tr>
+          <tr class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Жеребьёвка">
+            <td class="time">16:02</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Жеребьёвка</td><td class="obj">Кубок Северной Столицы LV</td><td>Финал · порядок проведён ещё раз</td>
+          </tr>
+          <tr class="row" data-date="2026-12-11" data-person="Справедливов Л. А." data-section="Документы">
+            <td class="time">15:40</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">скачан документ</td><td class="sec">Документы</td><td class="obj">Кубок Северной Столицы LV</td><td>Стартовый лист</td>
+          </tr>
+          <tr class="row" data-date="2026-12-11" data-person="" data-section="Пользователи">
+            <td class="time">15:11</td><td class="who">ivanov@example.com</td><td class="role"></td><td class="verb bad">неудачный вход</td><td class="sec">Пользователи</td><td></td><td>почта заведена — неверный пароль</td>
+          </tr>
+        </tbody>
+        <tbody id="older" hidden>
+          <tr class="day" data-date="2026-12-10"><td colspan="7">10 декабря 2026</td></tr>
+          <tr class="row" data-date="2026-12-10" data-person="Справедливов Л. А." data-section="Мероприятия">
+            <td class="time">18:20</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Иркутска III</td><td>Дата окончания: 12.12.2026 → 13.12.2026</td>
+          </tr>
+          <tr class="row" data-date="2026-12-10" data-person="Справедливов Л. А." data-section="Модерация">
+            <td class="time">14:05</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Модерация</td><td class="obj">Леонтьева С. С.</td><td>Профиль принят · уровень доступа: Тренер</td>
+          </tr>
+          <tr class="row" data-date="2026-12-10" data-person="Справедливов Л. А." data-section="Мероприятия">
+            <td class="time">11:47</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">заведено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Иркутска IV</td><td>Вид мероприятия: Спортивные соревнования</td>
+          </tr>
+          <tr class="row" data-date="2026-12-10" data-person="Иванов И. И." data-section="Пользователи">
+            <td class="time">09:30</td><td class="who">Иванов И. И.</td><td class="role">судья</td><td class="verb">смена пароля</td><td class="sec">Пользователи</td><td></td><td></td>
+          </tr>
+          <tr class="day" data-date="2026-12-09"><td colspan="7">9 декабря 2026</td></tr>
+          <tr class="row" data-date="2026-12-09" data-person="Леонтьева С. С." data-section="Заявки">
+            <td class="time">17:12</td><td class="who">Леонтьева С. С.</td><td class="role">тренер</td><td class="verb">изменено</td><td class="sec">Заявки</td><td class="obj">Кубок Северной Столицы LVI</td><td>Лапин Е. С. · статус заявки: Черновик → Подана</td>
+          </tr>
+          <tr class="row" data-date="2026-12-09" data-person="Справедливов Л. А." data-section="Жеребьёвка">
+            <td class="time">16:40</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">заведено</td><td class="sec">Жеребьёвка</td><td class="obj">Кубок Северной Столицы LV</td><td>Финал · порядок проведён</td>
+          </tr>
+          <tr class="row" data-date="2026-12-09" data-person="Справедливов Л. А." data-section="Мероприятия">
+            <td class="time">12:18</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">удалено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Иркутска IV</td><td></td>
+          </tr>
+          <tr class="row" data-date="2026-12-09" data-person="Справедливов Л. А." data-section="Документы">
+            <td class="time">10:04</td><td class="who">Справедливов Л. А.</td><td class="role">администратор</td><td class="verb">скачан документ</td><td class="sec">Документы</td><td class="obj">Кубок Северной Столицы LV</td><td>Результаты</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+    <button class="more" id="more" type="button">Показать ещё</button>
   </div>
-  <button class="more" id="more" type="button">Показать ещё</button>
 </main>
 <script>
   const q = document.getElementById("q");
@@ -234,21 +185,26 @@
   function apply() {
     const query = q.value.trim().toLowerCase();
     let visible = 0;
-    document.querySelectorAll(".row").forEach((row) => {
+    document.querySelectorAll("tr.row").forEach((row) => {
       const text = row.textContent.toLowerCase();
       const ok =
         (!query || text.includes(query)) &&
         (!section.value || row.dataset.section === section.value) &&
         (!person.value || row.dataset.person === person.value) &&
         (!from.value || row.dataset.date >= from.value) &&
-        (!to.value || row.dataset.date <= to.value);
+        (!to.value || row.dataset.date <= to.value) &&
+        !(older.hidden && older.contains(row));
       row.hidden = !ok;
       if (ok) visible += 1;
     });
-    document.querySelectorAll(".day").forEach((day) => {
+    document.querySelectorAll("tr.day").forEach((day) => {
+      if (older.hidden && older.contains(day)) {
+        day.hidden = true;
+        return;
+      }
       let sibling = day.nextElementSibling;
       let any = false;
-      while (sibling && !sibling.classList.contains("day") && sibling.id !== "older") {
+      while (sibling && !sibling.classList.contains("day")) {
         if (sibling.classList.contains("row") && !sibling.hidden) any = true;
         sibling = sibling.nextElementSibling;
       }
