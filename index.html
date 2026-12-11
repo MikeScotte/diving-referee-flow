@@ -40,9 +40,13 @@
   .sub { margin-top: 2px; font-size: 22px; color: #e6e6e6; }
   .mark { width: 3px; height: 34px; background: #fff; margin: 18px 0 0; }
   .score-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
-  .choices { width: 100%; display: flex; justify-content: space-between; color: #8b9198; font-size: 18px; }
-  .choices button { border: 0; background: transparent; color: inherit; font: inherit; padding: 0; }
-  .choices button[aria-pressed="true"] { color: #fff; font-weight: 700; }
+  .bounds { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bound { height: 112px; border-radius: 16px; border: 2px solid #3a3f46; background: transparent; color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px 14px 14px; text-align: left; }
+  .bound[aria-pressed="true"] { border-color: #f0b000; }
+  .bound .cap { font-size: 16px; font-weight: 500; color: #8b9198; }
+  .bound[aria-pressed="true"] .cap { color: #f0b000; }
+  .bound .val { font-size: 48px; font-weight: 500; line-height: 1; min-height: 48px; display: flex; align-items: flex-end; }
+  .caret { width: 3px; height: 40px; background: #fff; }
   .big { font-size: 72px; font-weight: 500; line-height: 1; min-height: 72px; }
   .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .pad button { height: 74px; border-radius: 16px; border: 2px solid #f0b000; background: transparent; color: #f0b000; font-size: 36px; font-weight: 500; }
@@ -117,13 +121,13 @@ function ready() {
 const linkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M7 8H5a4 4 0 0 0 0 8h2M17 8h2a4 4 0 0 1 0 8h-2"/></svg>`;
 const plugIcon = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h2v6H8V3zm6 0h2v6h-2V3zM7 9h10v3a5 5 0 0 1-4 4.9V21h-2v-4.1A5 5 0 0 1 7 12V9z"/></svg>`;
 
-function header(title) {
+function header(title, withMark = true) {
   const dive = DIVES[state.dive];
   return `<div class="head"><i class="dot"></i><span>${title}</span><span class="spacer"></span><span class="switch"><i></i></span><span class="flag"></span><span class="ru">RU</span></div>
     <div class="line"><span>Раунд ${dive.round}</span><span>Прыжок ${dive.jump}</span></div>
     <div class="athlete">${dive.name}</div>
     <div class="line sub"><span>${dive.height}</span><span>${dive.code}</span></div>
-    <div class="mark"></div>`;
+    ${withMark ? '<div class="mark"></div>' : ""}`;
 }
 function pad() {
   const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-key="${n}">${n}</button>`).join("");
@@ -148,16 +152,21 @@ function pick() {
     <div class="or">или поиск в сети</div>
     <button class="wide" type="button" id="mdns" ${on ? "" : "disabled"}>${plugIcon}Поиск mDNS</button>`;
 }
+function refereeHead(withMark = true) {
+  return header('<b>J0</b> <span class="name">Иванов И. И.</span>', withMark);
+}
+function bound(slot, label) {
+  const value = num(state[slot]);
+  const active = state.slot === slot;
+  const shown = value || (active ? '<i class="caret"></i>' : "");
+  return `<button class="bound" type="button" data-slot="${slot}" aria-pressed="${active}"><span class="cap">${label}</span><span class="val">${shown}</span></button>`;
+}
 function range() {
-  const active = state.slot === "min" ? state.min : state.max;
-  return `${header("<b>J0</b>")}<div class="score-wrap">
-      <div class="choices"><button type="button" data-slot="min" aria-pressed="${state.slot === "min"}">Минимум</button><button type="button" data-slot="max" aria-pressed="${state.slot === "max"}">Максимум</button></div>
-      <div class="big">${num(active)}</div>
-    </div>${pad()}<button class="send" type="button" id="send" ${ready() ? "" : "disabled"}>Отправить</button>`;
+  return `${refereeHead(false)}<div class="score-wrap"><div class="bounds">${bound("min", "Минимум")}${bound("max", "Максимум")}</div></div>${pad()}<button class="send" type="button" id="send" ${ready() ? "" : "disabled"}>Отправить</button>`;
 }
 function sent() {
   const text = state.min == null ? "" : `${num(state.min)}–${num(state.max)}`;
-  return `${header("<b>J0</b>")}<div class="score-wrap"><div class="big">${text}</div></div>${pills(0, true)}<button class="send" type="button">Отправить</button>`;
+  return `${refereeHead()}<div class="score-wrap"><div class="big">${text}</div></div>${pills(0, true)}<button class="send" type="button">Отправить</button>`;
 }
 function judgeEntry() {
   return `${header('<b>J1</b> <span class="name">Богданов А....</span>')}<div class="score-wrap"><div class="big">${num(state.judgeScore)}</div></div>${pad()}<button class="send" type="button" id="judgeSend" ${state.judgeScore == null ? "disabled" : ""}>Отправить</button>`;
