@@ -26,6 +26,8 @@
   .dd { position: relative; }
   .dd.open { z-index: 30; }
   .pick { width: 180px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; }
+  .pick span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.wide { width: 220px; }
   .pick svg { flex: none; }
   .dd.open .pick { border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
   .menu { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; margin: 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 24px rgba(45, 55, 72, 0.12); }
@@ -83,6 +85,23 @@
         <li><button type="button" role="option" data-value="Заявки">Заявки</button></li>
         <li><button type="button" role="option" data-value="Жеребьёвка">Жеребьёвка</button></li>
         <li><button type="button" role="option" data-value="Судейство">Судейство</button></li>
+      </ul>
+    </div>
+    <div class="dd" id="role" data-value="">
+      <button class="pick wide" type="button" aria-label="Роль" aria-expanded="false">
+        <span>Все роли</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#718096" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="menu" hidden role="listbox">
+        <li><button type="button" role="option" data-value="" aria-selected="true">Все роли</button></li>
+        <li><button type="button" role="option" data-value="администратор">администратор</button></li>
+        <li><button type="button" role="option" data-value="национальная федерация">национальная федерация</button></li>
+        <li><button type="button" role="option" data-value="региональная федерация">региональная федерация</button></li>
+        <li><button type="button" role="option" data-value="главный судья">главный судья</button></li>
+        <li><button type="button" role="option" data-value="секретарь">секретарь</button></li>
+        <li><button type="button" role="option" data-value="судья">судья</button></li>
+        <li><button type="button" role="option" data-value="тренер">тренер</button></li>
+        <li><button type="button" role="option" data-value="спортсмен">спортсмен</button></li>
       </ul>
     </div>
     <div class="dd" id="person" data-value="">
@@ -248,6 +267,7 @@
 <script>
   const q = document.getElementById("q");
   const section = document.getElementById("section");
+  const role = document.getElementById("role");
   const person = document.getElementById("person");
   const from = document.getElementById("from");
   const to = document.getElementById("to");
@@ -318,6 +338,7 @@
       const ok =
         (!query || text.includes(query)) &&
         (!section.dataset.value || row.dataset.section === section.dataset.value) &&
+        (!role.dataset.value || row.querySelector(".role").textContent.trim() === role.dataset.value) &&
         (!person.dataset.value || row.dataset.person === person.dataset.value) &&
         (!from.value || row.dataset.date >= from.value) &&
         (!to.value || row.dataset.date <= to.value) &&
