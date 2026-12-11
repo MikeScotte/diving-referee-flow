@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рефери нулевой — сценарий</title>
+<style>
+  :root {
+    --bg: #e7edf2;
+    --ink: #17202a;
+    --muted: #5c6b78;
+    --line: #d5dee6;
+    --card: #fff;
+    --blue: #1a73e8;
+    --blue-soft: #e8f1fd;
+    --green: #1faa59;
+    --orange: #f0a202;
+    --red: #d93025;
+    --phone: #0d0f12;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 "Segoe UI", Roboto, sans-serif; }
+  header.top { padding: 22px 28px 8px; }
+  header.top h1 { margin: 0 0 4px; font-size: 22px; }
+  header.top p { margin: 0; color: var(--muted); max-width: 46rem; }
+  .layout { display: grid; grid-template-columns: 340px 1fr; gap: 28px; padding: 18px 28px 40px; align-items: start; }
+  .journey { display: flex; flex-direction: column; gap: 8px; }
+  .step { text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+  .step[aria-current="step"] { border-color: var(--blue); background: var(--blue-soft); }
+  .step b { display: block; font-size: 14px; }
+  .step span { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+  .stage { display: flex; gap: 28px; align-items: flex-start; }
+  .phone-wrap { width: 360px; flex: none; }
+  .bezel { background: #1c1e22; border-radius: 36px; padding: 12px; }
+  .screen { height: 720px; border-radius: 26px; overflow: hidden; position: relative; background: #fff; display: flex; flex-direction: column; }
+  .screen.dark { background: var(--phone); color: #fff; }
+  .status { height: 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 12px; font-weight: 600; }
+  .screen.dark .status { color: #fff; }
+  .body { flex: 1; padding: 8px 16px 16px; display: flex; flex-direction: column; min-height: 0; }
+  .pick h2 { text-align: center; font-size: 22px; margin: 18px 0 16px; font-weight: 700; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .nums button, .role { height: 54px; border-radius: 12px; border: 1.5px solid #cfd6dd; background: #fff; font-size: 22px; font-weight: 650; }
+  .nums button[aria-pressed="true"], .role[aria-pressed="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .role { width: 100%; margin-top: 10px; font-size: 18px; }
+  .ip-label { text-align: center; margin: 22px 0 8px; font-weight: 700; }
+  .ip { height: 48px; border: 1.5px solid #cfd6dd; border-radius: 12px; display: grid; place-items: center; color: #8b98a5; }
+  .connect, .mdns, .send { height: 52px; border-radius: 14px; font-size: 18px; font-weight: 700; }
+  .connect { margin-top: 14px; border: 1.5px solid #b9c3cc; background: #f4f7f9; color: #9aa6b1; }
+  .connect:enabled { border-color: var(--blue); color: var(--blue); background: #fff; }
+  .or { text-align: center; color: #8b98a5; margin: 12px 0; font-size: 14px; }
+  .mdns { border: 1.5px solid #cfd6dd; background: #fff; color: var(--blue); }
+  .who { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .dot { width: 8px; height: 8px; border-radius: 99px; background: #3ddc6e; }
+  .meta { display: flex; justify-content: space-between; margin-top: 18px; color: #d5dbe2; }
+  .athlete { font-size: 22px; font-weight: 700; margin-top: 8px; }
+  .dive { display: flex; justify-content: space-between; margin-top: 4px; color: #c5ced6; }
+  .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .slot { border: 1px solid #3a414a; background: #171b20; color: #fff; border-radius: 12px; padding: 8px 10px; text-align: left; }
+  .slot small { display: block; color: #9aa6b1; font-size: 12px; }
+  .slot b { font-size: 22px; }
+  .slot[aria-pressed="true"] { border-color: var(--orange); }
+  .big { flex: 1; display: grid; place-items: center; font-size: 64px; font-weight: 700; letter-spacing: -0.03em; }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pad button { height: 58px; border-radius: 12px; border: 1.5px solid var(--orange); background: transparent; color: var(--orange); font-size: 28px; font-weight: 650; }
+  .pad .zero { grid-column: 1; }
+  .pad .ten { grid-column: 3; }
+  .send { margin-top: 10px; border: 0; background: #1c6b40; color: #8fb9a0; }
+  .send:enabled { background: var(--green); color: #fff; }
+  .hint { min-height: 18px; margin: 6px 0 0; text-align: center; color: #f0a2a2; font-size: 13px; }
+  .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .cell { min-height: 72px; border-radius: 12px; background: #f4f6f8; color: #17202a; padding: 8px 10px; display: flex; flex-direction: column; justify-content: center; }
+  .cell .n { font-size: 13px; color: #5c6b78; }
+  .cell .s { font-size: 22px; font-weight: 750; }
+  .cell .d { font-size: 13px; font-weight: 700; color: var(--red); }
+  .cell.wait { background: #23282e; color: #9aa6b1; }
+  .cell.wait .n, .cell.wait .s { color: #9aa6b1; }
+  .cell.mine { background: var(--green); color: #fff; }
+  .cell.mine .n { color: #e7fff1; }
+  .corridor { margin-top: 14px; color: #d5dbe2; }
+  .corridor b { color: #fff; }
+  .note { margin-top: auto; color: #9aa6b1; font-size: 13px; }
+  .aside { max-width: 420px; }
+  .aside h2 { margin: 0 0 8px; font-size: 18px; }
+  .aside p { margin: 0 0 10px; }
+  .rule { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .rule + .rule { margin-top: 8px; }
+  .rule b { display: block; margin-bottom: 2px; }
+  button { font: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+  @media (max-width: 980px) {
+    .layout, .stage { display: block; }
+    .phone-wrap { margin: 0 auto 20px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Рефери нулевой</h1>
+  <p>Тот же телефон, что у судьи. Рефери задаёт коридор из двух оценок. Судьи этот коридор не видят.</p>
+</header>
+<div class="layout">
+  <nav class="journey" id="journey" aria-label="Шаги сценария"></nav>
+  <div class="stage">
+    <div class="phone-wrap">
+      <div class="bezel">
+        <div class="screen" id="screen">
+          <div class="status"><span>13:18</span><span>Wi‑Fi</span></div>
+          <div class="body" id="app"></div>
+        </div>
+      </div>
+    </div>
+    <div class="aside" id="aside"></div>
+  </div>
+</div>
+<script>
+const STEPS = [
+  { id: "pick", title: "1. Выбор", text: "Рефери нажимает «Рефери», не номер судьи. «Подключиться» становится активной." },
+  { id: "link", title: "2. Подключение", text: "Дальше тот же mDNS, что у судьи. Секретарь находится, соединение проходит." },
+  { id: "range", title: "3. Коридор", text: "На прыжке две оценки: минимум и максимум. Одно нажатие — целое, второе на ту же цифру — половина." },
+  { id: "sent", title: "4. Чужие оценки", text: "После «Отправить» рефери видит судей, которые уже отправили. Выход за коридор подписан." },
+  { id: "judge", title: "5. Экран судьи", text: "Судья видит оценки других судей. Коридора рефери на его экране нет." },
+  { id: "next", title: "6. Следующий", text: "Секретарь нажимает «Следующий». У рефери новый спортсмен и пустой коридор." }
+];
+const JUDGES = [
+  { n: 1, score: 5 },
+  { n: 2, score: 6 },
+  { n: 3, score: 6 },
+  { n: 4, score: 6.5 },
+  { n: 5, score: 7 },
+  { n: 6, score: 8 },
+  { n: 7, score: null }
+];
+const DIVES = [
+  { round: "1/5", jump: "1/8", name: "Капшукова Валерия", height: "1.0m", code: "403B" },
+  { round: "1/5", jump: "2/8", name: "Шмелева Екатерина", height: "1.0m", code: "403B" }
+];
+const state = { step: "pick", role: "", min: null, max: null, slot: "min", dive: 0 };
+
+function fmt(value) {
+  if (value == null) return "—";
+  const text = Number.isInteger(value) ? String(value) : String(value).replace(".", ",");
+  return text;
+}
+function delta(score, min, max) {
+  if (score == null || min == null || max == null) return 0;
+  if (score < min) return score - min;
+  if (score > max) return score - max;
+  return 0;
+}
+function fmtDelta(value) {
+  const sign = value > 0 ? "+" : "−";
+  return sign + fmt(Math.abs(value));
+}
+function go(step) {
+  state.afterNext = false;
+  state.step = step;
+  if ((step === "sent" || step === "judge") && (state.min == null || state.max == null || state.min > state.max)) {
+    state.min = 6;
+    state.max = 7;
+  }
+  if (step === "link") state.role = "referee";
+  if (step === "next") {
+    state.dive = 1;
+    state.min = null;
+    state.max = null;
+    state.slot = "min";
+    state.step = "range";
+    state.afterNext = true;
+  }
+  if (step === "range") state.dive = 0;
+  paint();
+}
+function selectRole(role) {
+  state.role = role;
+  paint();
+}
+function connect() {
+  if (!state.role) return;
+  state.step = state.role === "referee" ? "range" : "judgeEntry";
+  state.min = null;
+  state.max = null;
+  state.slot = "min";
+  state.dive = 0;
+  paint();
+}
+function pressScore(n) {
+  const key = state.slot;
+  const current = state[key];
+  if (current === n && n < 10) state[key] = n + 0.5;
+  else state[key] = n;
+  paint();
+}
+function canSend() {
+  return state.min != null && state.max != null && state.min <= state.max;
+}
+function sendRange() {
+  if (!canSend()) return;
+  state.step = "sent";
+  paint();
+}
+function judgePress(n) {
+  state.judgeScore = state.judgeScore === n && n < 10 ? n + 0.5 : n;
+  paint();
+}
+function judgeSend() {
+  if (state.judgeScore == null) return;
+  state.step = "judge";
+  state.min = 6;
+  state.max = 7;
+  paint();
+}
+
+function journey() {
+  document.getElementById("journey").innerHTML = STEPS.map(step => {
+    const current = state.step === step.id || (state.step === "judgeEntry" && step.id === "judge") || (state.afterNext && step.id === "next");
+    return `<button class="step" type="button" data-step="${step.id}" ${current ? 'aria-current="step"' : ""}><b>${step.title}</b><span>${step.text}</span></button>`;
+  }).join("");
+  document.querySelectorAll(".step").forEach(button => button.onclick = () => go(button.dataset.step));
+}
+
+function connectScreen() {
+  const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n =>
+    `<button type="button" data-num="${n}" aria-pressed="${state.role === "j" + n}">${n}</button>`
+  ).join("");
+  return `<div class="pick"><h2>Выберите № судьи</h2><div class="nums">${nums}</div>
+    <button class="role" type="button" id="referee" aria-pressed="${state.role === "referee"}">Рефери</button>
+    <div class="ip-label">IP Секретаря</div><div class="ip">Пример: 192.168.x.x</div>
+    <button class="connect" type="button" id="connect" ${state.role ? "" : "disabled"}>Подключиться</button>
+    <div class="or">или поиск в сети</div>
+    <button class="mdns" type="button" id="mdns" ${state.role ? "" : "disabled"}>Поиск mDNS</button>
+    ${state.step === "link" ? `<p class="or" style="color:#1faa59">Секретарь найден</p>` : ""}</div>`;
+}
+
+function scoreGrid(showDelta) {
+  return `<div class="scores">${JUDGES.map(judge => {
+    if (judge.score == null) return `<div class="cell wait"><span class="n">${judge.n}</span><span class="s">ждёт</span></div>`;
+    const diff = delta(judge.score, state.min, state.max);
+    const mine = state.step === "judge" && judge.n === 1 ? " mine" : "";
+    const extra = showDelta && diff !== 0 ? `<span class="d">${fmtDelta(diff)}</span>` : "";
+    return `<div class="cell${mine}"><span class="n">${judge.n}</span><span class="s">${fmt(judge.score)}</span>${extra}</div>`;
+  }).join("")}</div>`;
+}
+
+function diveHead(title) {
+  const dive = DIVES[state.dive];
+  return `<div class="who"><i class="dot"></i><span>${title}</span><span style="margin-left:auto">RU</span></div>
+    <div class="meta"><span>Раунд ${dive.round}</span><span>Прыжок ${dive.jump}</span></div>
+    <div class="athlete">${dive.name}</div>
+    <div class="dive"><span>${dive.height}</span><span>${dive.code}</span></div>`;
+}
+
+function rangeScreen() {
+  const active = state.slot === "min" ? state.min : state.max;
+  const warn = state.min != null && state.max != null && state.min > state.max ? "Минимум больше максимума" : "";
+  return `${diveHead("Рефери")}
+    <div class="slots">
+      <button class="slot" type="button" data-slot="min" aria-pressed="${state.slot === "min"}"><small>Минимум</small><b>${fmt(state.min)}</b></button>
+      <button class="slot" type="button" data-slot="max" aria-pressed="${state.slot === "max"}"><small>Максимум</small><b>${fmt(state.max)}</b></button>
+    </div>
+    <div class="big">${fmt(active)}</div>
+    ${padHtml()}
+    <p class="hint">${warn}</p>
+    <button class="send" type="button" id="sendRange" ${canSend() ? "" : "disabled"}>Отправить</button>`;
+}
+
+function padHtml() {
+  const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  return `<div class="pad">${keys.map(n => `<button type="button" data-key="${n}">${n}</button>`).join("")}
+    <button class="zero" type="button" data-key="0">0</button><button class="ten" type="button" data-key="10">10</button></div>`;
+}
+
+function sentScreen() {
+  return `${diveHead("Рефери")}
+    <div class="corridor">Коридор <b>${fmt(state.min)}–${fmt(state.max)}</b></div>
+    ${scoreGrid(true)}
+    <p class="note">Граница и оценка внутри коридора без пометки. Ждёт, пока секретарь нажмёт «Следующий».</p>`;
+}
+
+function judgeScreen() {
+  return `${diveHead("J1 Богданов А….")}
+    <div class="big">${fmt(state.step === "judgeEntry" ? state.judgeScore : 5)}</div>
+    ${state.step === "judgeEntry" ? padHtml() + `<button class="send" type="button" id="judgeSend" ${state.judgeScore == null ? "disabled" : ""}>Отправить</button>` : scoreGrid(false) + `<p class="note">Оценки других судей. Коридора рефери здесь нет.</p>`}`;
+}
+
+function paint() {
+  const screen = document.getElementById("screen");
+  const app = document.getElementById("app");
+  const dark = state.step !== "pick" && state.step !== "link";
+  screen.classList.toggle("dark", dark);
+  if (state.step === "pick" || state.step === "link") app.innerHTML = connectScreen();
+  else if (state.step === "range") app.innerHTML = rangeScreen();
+  else if (state.step === "sent") app.innerHTML = sentScreen();
+  else app.innerHTML = judgeScreen();
+  bind();
+  journey();
+  document.getElementById("aside").innerHTML = aside();
+}
+function bind() {
+  document.querySelectorAll("[data-num]").forEach(button => button.onclick = () => selectRole("j" + button.dataset.num));
+  const referee = document.getElementById("referee");
+  if (referee) referee.onclick = () => selectRole("referee");
+  const connectBtn = document.getElementById("connect");
+  const mdns = document.getElementById("mdns");
+  if (connectBtn) connectBtn.onclick = connect;
+  if (mdns) mdns.onclick = connect;
+  document.querySelectorAll("[data-slot]").forEach(button => button.onclick = () => { state.slot = button.dataset.slot; paint(); });
+  document.querySelectorAll("[data-key]").forEach(button => button.onclick = () => {
+    const n = Number(button.dataset.key);
+    if (state.step === "judgeEntry") judgePress(n);
+    else pressScore(n);
+  });
+  const sendRangeBtn = document.getElementById("sendRange");
+  if (sendRangeBtn) sendRangeBtn.onclick = sendRange;
+  const judgeSendBtn = document.getElementById("judgeSend");
+  if (judgeSendBtn) judgeSendBtn.onclick = judgeSend;
+}
+function aside() {
+  const step = STEPS.find(item => item.id === (state.step === "judgeEntry" ? "judge" : state.step)) || STEPS[0];
+  const rules = [
+    ["Кто", "Рефери на том же устройстве. Судьи остаются на номерах 1–11."],
+    ["Коридор", "Две оценки на прыжок. В сумму прыжка они не входят."],
+    ["Сравнение", "Внутри и на границе — без отметки. Ниже минимума или выше максимума — прыжок, судья и величина выхода."],
+    ["Видимость", "Рефери видит оценки судей. Судьи оценки рефери не видят."]
+  ];
+  return `<h2>${step.title}</h2><p>${step.text}</p>${rules.map(([name, text]) => `<div class="rule"><b>${name}</b>${text}</div>`).join("")}
+    ${state.step === "sent" ? `<div class="rule"><button class="connect" type="button" id="asJudge" style="width:100%">Показать экран судьи</button></div>` : ""}
+    ${state.step === "sent" || state.step === "judge" ? `<div class="rule"><button class="mdns" type="button" id="asNext" style="width:100%">Секретарь нажал «Следующий»</button></div>` : ""}`;
+}
+document.getElementById("aside").addEventListener("click", (event) => {
+  if (event.target.id === "asJudge") go("judge");
+  if (event.target.id === "asNext") go("next");
+});
+paint();
+</script>
+</body>
+</html>
