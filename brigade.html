@@ -75,17 +75,16 @@
   .ref { display: flex; align-items: flex-end; gap: 8px; }
   .ref .slot { flex: 1; }
   .trash { width: 32px; height: 40px; border: 0; background: transparent; color: #718096; }
-  .sheet { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+  .sheet { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; overflow-x: auto; }
   .sheet h2 { margin: 0; padding: 12px 16px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
-  .sheet table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-  .sheet th { text-align: left; font-weight: 500; color: #718096; font-size: 12px; padding: 8px 10px; background: #f7fafc; border-bottom: 1px solid #e2e8f0; }
-  .sheet td { padding: 8px 10px; border-bottom: 1px solid #edf2f7; vertical-align: middle; }
-  .sheet tr.group td { border-top: 1px solid #e2e8f0; }
-  .sheet tr:last-child td { border-bottom: 0; }
-  .sheet td.who { font-weight: 600; }
-  .sheet td.n, .sheet th.n { white-space: nowrap; }
-  .sheet .delta { display: inline-grid; place-items: center; min-width: 48px; height: 24px; padding: 0 8px; border-radius: 6px; background: #e07a7a; color: #fff; font-weight: 700; }
-  .sheet .note { margin: 0; padding: 8px 16px 12px; color: #a0aec0; font-size: 12px; }
+  .g { display: grid; grid-template-columns: minmax(0, 1.45fr) 58px minmax(0, 1fr) 52px 76px 92px; column-gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #edf2f7; font-size: 13px; }
+  .g > span, .g > b { min-width: 0; }
+  .g.head { background: #f7fafc; color: #718096; font-size: 12px; font-weight: 500; }
+  .g.head > span { white-space: nowrap; }
+  .g b { font-weight: 600; line-height: 1.25; }
+  .g > span { white-space: nowrap; }
+  .sheet .delta { display: inline-grid; place-items: center; min-width: 52px; height: 24px; padding: 0 8px; border-radius: 6px; background: #e07a7a; color: #fff; font-weight: 700; }
+  .sheet .note { margin: 0; padding: 8px 16px 12px; color: #718096; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -181,40 +180,13 @@
         </div>
         <section class="sheet">
           <h2>Выходы за коридор · Финал</h2>
-          <table>
-            <colgroup>
-              <col style="width:28%"><col style="width:9%"><col style="width:22%"><col style="width:11%"><col style="width:14%"><col style="width:16%">
-            </colgroup>
-            <thead>
-              <tr><th>Судья</th><th class="n">Прыжок</th><th>Спортсмен</th><th class="n">Оценка</th><th class="n">Коридор</th><th class="n">Отклонение</th></tr>
-            </thead>
-            <tbody>
-              <tr class="group">
-                <td class="who">J1 Алтухова Алина Юрьевна</td>
-                <td class="n">1</td><td>Капшукова Валерия</td><td class="n">5.0</td><td class="n">6.5–7</td><td class="n"><span class="delta">−1.5</span></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td class="n">4</td><td>Шмелева Екатерина</td><td class="n">5.5</td><td class="n">6.5–7.5</td><td class="n"><span class="delta">−1.0</span></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td class="n">6</td><td>Новикова Полина</td><td class="n">8.0</td><td class="n">6–7</td><td class="n"><span class="delta">+1.0</span></td>
-              </tr>
-              <tr class="group">
-                <td class="who">J3 Байбаков Дмитрий Александрович</td>
-                <td class="n">2</td><td>Белова Ксения</td><td class="n">8.5</td><td class="n">7–7.5</td><td class="n"><span class="delta">+1.0</span></td>
-              </tr>
-              <tr class="group">
-                <td class="who">J6 Белов Валерий Геннадьевич</td>
-                <td class="n">3</td><td>Кузнецова Алина</td><td class="n">5.0</td><td class="n">6–7</td><td class="n"><span class="delta">−1.0</span></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td class="n">5</td><td>Морозова Софья</td><td class="n">5.5</td><td class="n">6–7</td><td class="n"><span class="delta">−0.5</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="g head"><span>Судья</span><span>Прыжок</span><span>Спортсмен</span><span>Оценка</span><span>Коридор</span><span>Отклонение</span></div>
+          <div class="g"><b>J1 Алтухова Алина Юрьевна</b><span>1</span><span>Капшукова Валерия</span><span>5.0</span><span>6.5–7</span><span class="delta">−1.5</span></div>
+          <div class="g"><b>J1 Алтухова Алина Юрьевна</b><span>4</span><span>Шмелева Екатерина</span><span>5.5</span><span>6.5–7.5</span><span class="delta">−1.0</span></div>
+          <div class="g"><b>J1 Алтухова Алина Юрьевна</b><span>6</span><span>Новикова Полина</span><span>8.0</span><span>6–7</span><span class="delta">+1.0</span></div>
+          <div class="g"><b>J3 Байбаков Дмитрий Александрович</b><span>2</span><span>Белова Ксения</span><span>8.5</span><span>7–7.5</span><span class="delta">+1.0</span></div>
+          <div class="g"><b>J6 Белов Валерий Геннадьевич</b><span>3</span><span>Кузнецова Алина</span><span>5.0</span><span>6–7</span><span class="delta">−1.0</span></div>
+          <div class="g"><b>J6 Белов Валерий Геннадьевич</b><span>5</span><span>Морозова Софья</span><span>5.5</span><span>6–7</span><span class="delta">−0.5</span></div>
           <p class="note">В коридоре: J2, J4, J5, J7</p>
         </section>
       </div>
