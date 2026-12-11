@@ -68,6 +68,7 @@
   .ath { display: flex; align-items: flex-start; gap: 4px; }
   .ava { width: 24px; height: 24px; border-radius: 99px; object-fit: cover; flex: none; border: 1px solid #e2e8f0; }
   .name { color: #3182ce; text-decoration: underline; text-underline-offset: 2px; }
+  .zoom { position: fixed; z-index: 30; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 10px rgba(45, 55, 72, 0.18); pointer-events: none; }
   .born { margin-left: auto; padding-left: 12px; white-space: nowrap; color: #2d3748; }
   .trainers { margin-left: 16px; display: flex; flex-direction: column; gap: 2px; }
   .trainer { display: flex; align-items: flex-start; gap: 4px; color: #a0aec0; }
@@ -179,7 +180,7 @@ const sport = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true
 function people(name, born, coaches) {
   const date = born ? `<span class="born">${born}</span>` : "";
   const trainers = coaches.map(c => `<div class="trainer">${sport}<span class="name">${c}</span></div>`).join("");
-  return `<div class="ath"><img class="ava" src="${photos[name]}" alt=""><span class="name">${name}</span>${date}</div><div class="trainers">${trainers}</div>`;
+  return `<div class="ath"><img class="ava" src="${photos[name]}" alt=""><span class="name" data-photo="${photos[name]}">${name}</span>${date}</div><div class="trainers">${trainers}</div>`;
 }
 function jumps(rows) {
   const lines = rows.map(([code, dd]) => `<div class="jump"><span>${code}</span><span>3 м</span><span>${dd}</span></div>`).join("");
@@ -211,6 +212,29 @@ document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("clic
   document.body.dataset.screen = btn.dataset.go;
   document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("on", b === btn));
 }));
+const zoom = document.createElement("img");
+zoom.className = "zoom";
+zoom.hidden = true;
+zoom.alt = "";
+document.body.appendChild(zoom);
+function athleteName(target) {
+  const name = target && target.closest ? target.closest(".ath .name") : null;
+  return name && name.dataset.photo ? name : null;
+}
+document.body.addEventListener("mouseover", (event) => {
+  const name = athleteName(event.target);
+  if (!name) return;
+  const box = name.getBoundingClientRect();
+  zoom.src = name.dataset.photo;
+  zoom.hidden = false;
+  zoom.style.left = (box.right + 8) + "px";
+  zoom.style.top = (box.top + box.height / 2 - 48) + "px";
+});
+document.body.addEventListener("mouseout", (event) => {
+  const name = athleteName(event.target);
+  if (!name || name.contains(event.relatedTarget)) return;
+  zoom.hidden = true;
+});
 </script>
 </body>
 </html>
