@@ -24,7 +24,16 @@
   .search, .pick, .when { height: 32px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #2d3748; font-size: 13px; padding: 0 10px; }
   .search { width: 240px; }
   .search::placeholder { color: #a0aec0; }
-  .pick { width: 180px; }
+  .dd { position: relative; }
+  .dd.open { z-index: 30; }
+  .pick { width: 180px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; }
+  .pick svg { flex: none; }
+  .dd.open .pick { border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
+  .menu { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; margin: 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 24px rgba(45, 55, 72, 0.12); }
+  .menu[hidden] { display: none; }
+  .menu button { display: block; width: 100%; border: 0; background: transparent; color: #2d3748; font-size: 13px; line-height: 1.4; text-align: left; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+  .menu button:hover, .menu button:focus { background: #edf2f7; outline: none; }
+  .menu button[aria-selected="true"] { background: #d9e7ff; }
   .when { width: 148px; color: #4a5568; }
   .lab { color: #718096; font-size: 13px; }
   .card { margin-top: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px; }
@@ -62,24 +71,36 @@
   <p class="lead">Кто, когда и что поменял. Свежие записи сверху</p>
   <div class="tools">
     <input class="search" id="q" type="search" placeholder="Найти: фамилия, мероприятие" aria-label="Найти">
-    <select class="pick" id="section" aria-label="Раздел">
-      <option value="">Все разделы</option>
-      <option>Мероприятия</option>
-      <option>Заявки</option>
-      <option>Жеребьёвка</option>
-      <option>Судьи</option>
-      <option>Судейство</option>
-      <option>Пользователи</option>
-      <option>Документы</option>
-      <option>Модерация</option>
-    </select>
-    <select class="pick" id="person" aria-label="Человек">
-      <option value="">Все люди</option>
-      <option>Справедливов Л. А.</option>
-      <option>Иванов И. И.</option>
-      <option>Алтухова А. Ю.</option>
-      <option>Леонтьева С. С.</option>
-    </select>
+    <div class="dd" id="section" data-value="">
+      <button class="pick" type="button" aria-label="Раздел" aria-expanded="false">
+        <span>Все разделы</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#718096" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="menu" hidden role="listbox">
+        <li><button type="button" role="option" data-value="" aria-selected="true">Все разделы</button></li>
+        <li><button type="button" role="option" data-value="Мероприятия">Мероприятия</button></li>
+        <li><button type="button" role="option" data-value="Заявки">Заявки</button></li>
+        <li><button type="button" role="option" data-value="Жеребьёвка">Жеребьёвка</button></li>
+        <li><button type="button" role="option" data-value="Судьи">Судьи</button></li>
+        <li><button type="button" role="option" data-value="Судейство">Судейство</button></li>
+        <li><button type="button" role="option" data-value="Пользователи">Пользователи</button></li>
+        <li><button type="button" role="option" data-value="Документы">Документы</button></li>
+        <li><button type="button" role="option" data-value="Модерация">Модерация</button></li>
+      </ul>
+    </div>
+    <div class="dd" id="person" data-value="">
+      <button class="pick" type="button" aria-label="Человек" aria-expanded="false">
+        <span>Все люди</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#718096" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="menu" hidden role="listbox">
+        <li><button type="button" role="option" data-value="" aria-selected="true">Все люди</button></li>
+        <li><button type="button" role="option" data-value="Справедливов Л. А.">Справедливов Л. А.</button></li>
+        <li><button type="button" role="option" data-value="Иванов И. И.">Иванов И. И.</button></li>
+        <li><button type="button" role="option" data-value="Алтухова А. Ю.">Алтухова А. Ю.</button></li>
+        <li><button type="button" role="option" data-value="Леонтьева С. С.">Леонтьева С. С.</button></li>
+      </ul>
+    </div>
     <span class="lab">с</span>
     <input class="when" id="from" type="date" aria-label="С даты">
     <span class="lab">по</span>
@@ -178,6 +199,44 @@
   const person = document.getElementById("person");
   const from = document.getElementById("from");
   const to = document.getElementById("to");
+
+  function closeMenus(except) {
+    document.querySelectorAll(".dd.open").forEach((dd) => {
+      if (dd === except) return;
+      dd.classList.remove("open");
+      dd.querySelector(".pick").setAttribute("aria-expanded", "false");
+      dd.querySelector(".menu").hidden = true;
+    });
+  }
+  document.querySelectorAll(".dd").forEach((dd) => {
+    const trigger = dd.querySelector(".pick");
+    const menu = dd.querySelector(".menu");
+    trigger.addEventListener("click", () => {
+      const open = menu.hidden;
+      closeMenus(dd);
+      menu.hidden = !open;
+      dd.classList.toggle("open", open);
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    menu.addEventListener("click", (event) => {
+      const option = event.target.closest("button");
+      if (!option) return;
+      dd.dataset.value = option.dataset.value;
+      trigger.querySelector("span").textContent = option.textContent;
+      menu.querySelectorAll("button").forEach((item) => item.removeAttribute("aria-selected"));
+      option.setAttribute("aria-selected", "true");
+      menu.hidden = true;
+      dd.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+      apply();
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".dd")) closeMenus();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenus();
+  });
   const log = document.getElementById("log");
   const older = document.getElementById("older");
   const more = document.getElementById("more");
@@ -189,8 +248,8 @@
       const text = row.textContent.toLowerCase();
       const ok =
         (!query || text.includes(query)) &&
-        (!section.value || row.dataset.section === section.value) &&
-        (!person.value || row.dataset.person === person.value) &&
+        (!section.dataset.value || row.dataset.section === section.dataset.value) &&
+        (!person.dataset.value || row.dataset.person === person.dataset.value) &&
         (!from.value || row.dataset.date >= from.value) &&
         (!to.value || row.dataset.date <= to.value) &&
         !(older.hidden && older.contains(row));
@@ -213,7 +272,7 @@
     log.classList.toggle("is-empty", visible === 0);
   }
 
-  [q, section, person, from, to].forEach((el) => el.addEventListener("input", apply));
+  [q, from, to].forEach((el) => el.addEventListener("input", apply));
   more.addEventListener("click", () => {
     older.hidden = false;
     more.hidden = true;
