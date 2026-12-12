@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сидней 2000 — Лос-Анджелес 2028</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; color: #315975; background: #f9fafc; font-family: Roboto, Arial, sans-serif; }
+    main { width: min(100%, 360px); margin-inline: auto; }
+    .sheet { margin: 0; width: 100%; background: #fff; container-type: inline-size; border-radius: 2.2% / 1%; overflow: hidden; box-shadow: 0 0 0 1px #dce9ef; }
+    .drawing { position: relative; width: 100%; aspect-ratio: 1 / 2; }
+    .drawing img { display: block; width: 100%; height: auto; }
+    .phases { padding: 0; margin: 0; list-style: none; }
+    .phase { position: absolute; display: flex; align-items: baseline; gap: 1.5cqw; font-weight: 500; font-size: 3.75cqw; line-height: 1.1; color: #355a72; white-space: nowrap; }
+    .number { font-size: .79em; font-weight: 400; color: #3c7287; font-variant-numeric: tabular-nums; }
+    .start { top: 19.8%; left: 10.2%; }
+    .takeoff { top: 28.9%; left: 14.5%; }
+    .tuck { top: 52.6%; left: 46%; }
+    .entry { top: 85.4%; left: 28.5%; }
+    .plaque { position: absolute; top: 28.3%; right: 7%; display: grid; align-content: center; justify-items: start; gap: 1.7cqw; min-height: 44px; padding: 1.4cqw 2.2cqw; cursor: pointer; color: #355a72; background: transparent; border: 0; font: 500 3.6cqw/1.1 Roboto, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    .plaque::before { content: ''; position: absolute; top: 0; right: 0; width: 3cqw; height: 3cqw; border-top: 1px solid #87a7b5; border-right: 1px solid #87a7b5; }
+    .plaque:hover, .plaque:focus-visible { background: #e2eff5; }
+    :focus-visible { outline: 2px solid #176a9b; outline-offset: 3px; }
+    .rivets { display: flex; gap: 1.3cqw; }
+    .rivet { display: block; width: 1.8cqw; height: 1.8cqw; border: 1px solid #49708070; border-radius: 50%; box-shadow: inset 0 1px 0 #ffffff80; }
+    .gold { background: #c6a253; } .silver { background: #a4b7c3; } .bronze { background: #bd8c70; }
+    .history { inset: 50% max(14px,1.3vw) auto auto; transform: translateY(-50%); width: min(358px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; margin: 0; padding: 24px; color: #203d50; border: 1px solid #b8cfdc; border-radius: 14px; background: #f9fcff; box-shadow: 0 9px 36px #214c6626; }
+    .history::backdrop { background: #20394c28; }
+    .history form { margin: 0; }
+    .close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: #406178; border: 0; border-radius: 50%; cursor: pointer; font: 400 26px/1 Roboto,Arial,sans-serif; }
+    .close:hover { background: #e2eff5; }
+    .city { margin: 0 38px 8px 0; color: #49687b; font-size: 13px; font-weight: 500; }
+    .history h2 { display: block; font-size: 26px; letter-spacing: -.025em; }
+    .history h2::after { display: none; }
+    .intro, .record { margin: 10px 0 14px; font-size: 15px; line-height: 1.46; }
+    .medals { list-style: none; margin: 0; padding: 0; border-top: 1px solid #d5e2ea; }
+    .medals li { display: grid; grid-template-columns: 11px 62px 1fr; align-items: baseline; gap: 8px; padding: 9px 0; font-size: 13px; line-height: 1.4; border-bottom: 1px solid #d5e2ea; }
+    .medals .rivet { width: 9px; height: 9px; }
+    .medals strong { font-weight: 500; }
+    .medals small { display: block; color: #4a6578; font-size: 12px; }
+    .record { margin: 16px 0 10px; }
+    .source { color: #1c6086; display: inline-flex; min-height: 32px; align-items: center; text-underline-offset: .21em; font-size: 13px; }
+    @media (max-width: 760px) { .history { right: 50%; transform: translate(50%, -50%); padding: 20px; } }
+    .judging { padding: 2.8cqw 6.4cqw 3.2cqw; background: linear-gradient(180deg,#f3fbfd,#eaf5fa); }
+    h2 { display: flex; align-items: center; gap: 2.8cqw; margin: 0; font-size: 3.65cqw; line-height: 1.3; font-weight: 500; }
+    h2::after { content: ''; flex: 1; height: 1px; background: #b7d1df; }
+    .scores { list-style: none; display: grid; grid-template-columns: repeat(5,1fr); gap: 2.4cqw; margin: 2.75cqw 0 0; padding: 0; }
+    .scores li { position: relative; display: grid; place-items: center; height: 9.4cqw; color: #2e5672; border: .29cqw solid #749bad; border-radius: 1.55cqw; background: #f7fcfd; box-shadow: inset 0 -.48cqw 0 #e0edf3; font-size: 5.7cqw; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+    .scores li::after { content: ''; position: absolute; top: 100%; width: .9cqw; height: 2.45cqw; border: .2cqw solid #749bad; border-radius: 0 0 .45cqw .45cqw; background: #d7e8ef; }
+    .podium { display: flex; align-items: baseline; gap: 1.8cqw; margin: 4.3cqw 0 2.8cqw; color: #36586e; font-size: 3.65cqw; line-height: 1.24; }
+    .podium::before { content: ''; align-self: center; width: 1.65cqw; height: 1.65cqw; border-radius: 50%; border: .2cqw solid #a68a48; background: #d7b967; }
+    .podium strong { margin-inline-start: auto; font-size: 4.55cqw; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .next-games { position: relative; display: grid; gap: .55cqw; padding-top: 2.7cqw; border-top: 1px solid #a8c5d3; color: #325e75; text-decoration: none; }
+    .next-games span { color: #476776; font-size: 3.55cqw; line-height: 1.2; }
+    .next-games strong { font-size: 4.65cqw; line-height: 1.15; font-weight: 500; }
+    .next-games::after { content: '↗'; position: absolute; right: 0; bottom: -.2cqw; font-size: 5.2cqw; color: #447482; }
+    .next-games:hover strong, .next-games:focus-visible strong { text-decoration: underline; text-underline-offset: .18em; }
+    .protocol { margin: 12px 0 2px; font-size: 14px; line-height: 1.4; }
+
+    .history { inset-inline: 50% auto; transform: translate(-50%, -50%); }
+  </style>
+</head>
+<body>
+  <main>
+      <figure class="sheet" aria-label="Четыре фазы прыжка. От Сиднея-2000 до Лос-Анджелеса-2028">
+        <div class="drawing">
+          <img alt="Один прыгун в четырёх последовательных позах. От вышки справа пунктир ведёт через отрыв и группировку до входа руками в воду слева. Дуги показывают углы 30 и 90 градусов." width="887" height="1774" src="assets/diving-sequence.webp">
+          <button type="button" class="plaque" id="plaque" aria-label="Сидней, 2000. Открыть историю четырёх медалей" aria-controls="history" aria-haspopup="dialog">
+            Сидней · 2000
+            <span class="rivets" aria-hidden="true"><i class="rivet gold"></i><i class="rivet silver"></i><i class="rivet bronze"></i><i class="rivet bronze"></i></span>
+          </button>
+          <ol class="phases" aria-label="Фазы прыжка">
+            <li class="phase start"><span class="number" aria-hidden="true">01</span>Старт</li>
+            <li class="phase takeoff"><span class="number" aria-hidden="true">02</span>Отрыв</li>
+            <li class="phase tuck"><span class="number" aria-hidden="true">03</span>Группировка</li>
+            <li class="phase entry"><span class="number" aria-hidden="true">04</span>Вход в воду</li>
+          </ol>
+        </div>
+        <figcaption class="judging">
+          <h2>Первый прыжок · Синхронность</h2>
+          <ol class="scores" aria-label="Оценки пяти судей за синхронность первого прыжка Дмитрия Саутина и Игоря Лукашина в финале Сиднея с вышки 10 метров">
+            <li>10</li><li>10</li><li>10</li><li>9</li><li>9,5</li>
+          </ol>
+          <p class="podium"><span>Золото за пять прыжков</span><strong>365,04</strong></p>
+          <a class="next-games" href="https://la28.org/en.html" target="_blank" rel="noopener noreferrer">
+            <span>Следующие летние Игры</span>
+            <strong>Лос-Анджелес · 2028</strong>
+          </a>
+        </figcaption>
+      </figure>
+  </main>
+  <dialog id="history" class="history" aria-labelledby="name">
+    <form method="dialog"><button class="close" aria-label="Закрыть историю" autofocus>×</button></form>
+    <p class="city">Олимпийские игры · Сидней, 2000</p>
+    <h2 id="name">Дмитрий Саутин</h2>
+    <p class="intro">За одни Игры он завоевал медали во всех четырёх дисциплинах мужской программы.</p>
+    <ul class="medals">
+      <li><i class="rivet gold" aria-hidden="true"></i><strong>Золото</strong><span>Вышка, 10 м · синхронно<small>с Игорем Лукашиным</small></span></li>
+      <li><i class="rivet silver" aria-hidden="true"></i><strong>Серебро</strong><span>Трамплин, 3 м · синхронно<small>с Александром Доброскоком</small></span></li>
+      <li><i class="rivet bronze" aria-hidden="true"></i><strong>Бронза</strong><span>Трамплин, 3 м · лично</span></li>
+      <li><i class="rivet bronze" aria-hidden="true"></i><strong>Бронза</strong><span>Вышка, 10 м · лично</span></li>
+    </ul>
+    <p class="protocol">В первом прыжке финала с вышки трое судей поставили Саутину и Лукашину десятки за синхронность. За этот прыжок пара получила 58,20 балла, за все пять — 365,04.</p>
+    <a class="source" href="https://digital.la84.org/digital/api/collection/p17103coll8/id/50324/page/0/inline/p17103coll8_50324_0#page=59" target="_blank" rel="noopener noreferrer">Судейский протокол, с. 59</a>
+    <p class="record">С 1992 по 2008 год Саутин собрал восемь олимпийских медалей. Это рекорд среди мужчин в прыжках в воду.</p>
+    <a class="source" href="https://www.worldaquatics.com/athletes/1025866/dmitry-sautin/medals" target="_blank" rel="noopener noreferrer">Результаты World Aquatics</a>
+  </dialog>
+  <script>
+    const plaque = document.getElementById('plaque');
+    const historyDialog = document.getElementById('history');
+    plaque.addEventListener('click', () => historyDialog.showModal());
+    historyDialog.addEventListener('close', () => plaque.focus({preventScroll:true}));
+    historyDialog.addEventListener('click', event => {
+      if (event.target !== historyDialog) return;
+      const box = historyDialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) historyDialog.close();
+    });
+  </script>
+</body>
+</html>
