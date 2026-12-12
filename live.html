@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live-табло</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #e7eef5;
+    --bg: #d5e0ea;
+  --plate: #0f4d82;
+  --tile: #1b6aab;
+  --foam: #d7e8f5;
     --paper: #fff;
     --ink: #16324a;
     --blue: #1868a8;
@@ -43,83 +46,72 @@
     overflow: hidden;
     box-shadow: 0 22px 50px rgba(22, 50, 74, 0.12);
   }
-  .band {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    min-height: 72px;
-    padding: 12px 28px;
-    background: var(--blue);
+  .plate {
+    background: var(--plate);
     color: #fff;
+    padding: 22px 28px 28px;
   }
+  .plate-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
   .brand img { width: 20px; height: 28px; filter: brightness(0) invert(1); }
-  .event { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
-  .phase { margin: 2px 0 0; font-size: 14px; font-weight: 400; }
+  .event { margin: 0; font-size: 18px; font-weight: 500; }
+  .phase { margin: 2px 0 0; color: var(--foam); font-size: 14px; }
   .figs { display: flex; gap: 28px; }
   .figs p { margin: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
   .figs b {
-    font-size: 28px;
+    font-family: "Roboto Condensed", Roboto, sans-serif;
+    font-size: 32px;
     font-weight: 500;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums lining-nums;
   }
-  .figs span { font-size: 14px; font-weight: 400; }
-  .hero { padding: 26px 32px 0; }
-  .who { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .figs span { color: var(--foam); font-size: 14px; }
+  .who { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 22px; }
   h1 {
     margin: 0;
-    font-size: 60px;
-    line-height: 0.95;
+    font-family: "Roboto Condensed", Roboto, sans-serif;
+    font-size: 68px;
+    line-height: 0.9;
     font-weight: 500;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
   }
-  .region {
-    margin: 0;
-    color: var(--blue-bright);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
-  .dive { display: flex; align-items: baseline; gap: 18px; margin: 12px 0 0; font-size: 20px; }
-  .dive b { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
-  .dive span { color: var(--muted); }
+  .region { margin: 0; color: var(--foam); font-size: 22px; font-weight: 700; letter-spacing: 0.12em; }
+  .dive { display: flex; align-items: baseline; gap: 18px; margin: 10px 0 0; font-size: 20px; }
+  .dive b { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .dive span { color: var(--foam); }
   .result {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 132px 196px;
-    align-items: stretch;
-    margin: 22px -32px 0;
-    border-top: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr) 150px 210px;
+    align-items: end;
+    gap: 18px;
+    margin-top: 22px;
   }
-  .scores { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .scores { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
   .score {
-    height: 96px;
+    height: 76px;
     display: grid;
     place-items: center;
+    background: var(--tile);
+    border-radius: 12px;
+    color: #fff;
+    font-family: "Roboto Condensed", Roboto, sans-serif;
     font-size: 32px;
     font-weight: 500;
     font-variant-numeric: tabular-nums lining-nums;
-    border-right: 1px solid #e4eef5;
   }
-  .award, .sum {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
-    padding: 0 28px 0 16px;
-  }
-  .award { border-left: 1px solid var(--line); }
-  .sum { border-left: 3px solid var(--blue-bright); }
+  .award, .sum { text-align: right; padding-bottom: 4px; }
+  .sum { padding-left: 18px; border-left: 1px solid rgba(215, 232, 245, 0.45); }
   .award b, .sum b {
+    display: block;
+    font-family: "Roboto Condensed", Roboto, sans-serif;
     font-variant-numeric: tabular-nums lining-nums;
     letter-spacing: -0.04em;
     font-weight: 500;
-    line-height: 0.9;
+    line-height: 0.85;
   }
-  .award b { font-size: 28px; }
-  .sum b { font-size: 52px; }
-  .award span, .sum span { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .award b { font-size: 32px; }
+  .sum b { font-size: 64px; }
+  .award span, .sum span { display: block; margin-top: 8px; color: var(--foam); font-size: 13px; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) 250px; }
   .sheet-head, .rank {
     display: grid;
@@ -193,18 +185,17 @@
   }
   @media (max-width: 800px) {
     .stage { padding: 12px 12px 32px; }
-    .band { align-items: flex-start; flex-direction: column; gap: 10px; padding: 14px 16px; }
+    .plate { padding: 16px 16px 18px; }
+    .plate-top { align-items: flex-start; flex-direction: column; gap: 10px; }
     .figs { width: 100%; justify-content: space-between; }
-    .hero { padding: 18px 16px 0; }
-    h1 { font-size: 36px; }
+    h1 { font-size: 40px; }
     .region { font-size: 16px; }
-    .result { grid-template-columns: 1fr 1fr; margin-left: -16px; margin-right: -16px; }
-    .scores { grid-column: 1 / -1; }
-    .score { height: 52px; font-size: 18px; }
-    .award, .sum { align-items: flex-start; padding: 14px 16px; }
-    .sum { border-left: 0; border-top: 1px solid var(--line); }
-    .award { border-left: 0; border-top: 1px solid var(--line); }
-    .sum b { font-size: 40px; }
+    .result { grid-template-columns: 1fr 1fr; gap: 0; }
+    .scores { grid-column: 1 / -1; gap: 4px; }
+    .score { height: 48px; font-size: 18px; border-radius: 8px; }
+    .award, .sum { text-align: left; padding: 14px 4px 0; }
+    .sum { border-left: 0; padding-left: 4px; }
+    .sum b { font-size: 44px; }
     .split { grid-template-columns: 1fr; }
     .order { border-left: 0; border-top: 1px solid var(--line); }
     .sheet-head, .rank {
@@ -232,20 +223,20 @@
     <button class="replay" id="replay" type="button">Показать приход результата</button>
   </div>
   <article class="board" aria-labelledby="athlete-name">
-    <header class="band">
-      <div class="brand">
-        <img src="assets/logo.svg" alt="">
-        <div>
-          <p class="event">Мужчины, вышка 10 м</p>
-          <p class="phase">Предварительный</p>
+    <section class="plate">
+      <div class="plate-top">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="">
+          <div>
+            <p class="event">Мужчины, вышка 10 м</p>
+            <p class="phase">Предварительный</p>
+          </div>
+        </div>
+        <div class="figs">
+          <p><b>5</b><span>раунд из 6</span></p>
+          <p><b id="seat">3</b><span>спортсмен из 12</span></p>
         </div>
       </div>
-      <div class="figs">
-        <p><b>5</b><span>раунд из 6</span></p>
-        <p><b id="seat">3</b><span>спортсмен из 12</span></p>
-      </div>
-    </header>
-    <section class="hero">
       <div class="who">
         <h1 id="athlete-name">Кирилл Козинов</h1>
         <p class="region" id="athlete-region">РОС</p>
