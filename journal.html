@@ -28,13 +28,15 @@
   .pick { width: 180px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; }
   .pick span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pick.wide { width: 220px; }
+  .pick.event { width: 240px; }
   .pick svg { flex: none; }
   .dd.open .pick { border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
   .menu { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; margin: 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 24px rgba(45, 55, 72, 0.12); }
   .menu[hidden] { display: none; }
-  .menu.people { width: 260px; padding: 6px; }
+  .menu.people, .menu.events { width: 260px; padding: 6px; }
+  .menu.events { width: 300px; }
   .menu-q { width: 100%; height: 32px; margin-bottom: 4px; }
-  .menu.people ul { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow: auto; }
+  .menu.people ul, .menu.events ul { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow: auto; }
   .menu button { display: block; width: 100%; border: 0; background: transparent; color: #2d3748; font-size: 13px; line-height: 1.4; text-align: left; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
   .menu button:hover, .menu button:focus { background: #edf2f7; outline: none; }
   .menu button[aria-selected="true"] { background: #d9e7ff; }
@@ -74,6 +76,24 @@
   <h1>Журнал действий</h1>
   <div class="tools">
     <input class="search" id="q" type="search" placeholder="Найти: фамилия, мероприятие" aria-label="Найти">
+    <div class="dd" id="event" data-value="">
+      <button class="pick event" type="button" aria-label="Мероприятие" aria-expanded="false">
+        <span>Все мероприятия</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#718096" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="menu events" hidden>
+        <input class="menu-q" id="event-q" type="search" placeholder="Найти" aria-label="Найти мероприятие">
+        <ul role="listbox" id="event-list">
+          <li><button type="button" role="option" data-value="" aria-selected="true">Все мероприятия</button></li>
+          <li><button type="button" role="option" data-value="Суперфинал">Суперфинал</button></li>
+          <li><button type="button" role="option" data-value="Кубок Молодежи, 6–8 декабря">Кубок Молодежи, 6–8 декабря</button></li>
+          <li><button type="button" role="option" data-value="Кубок Молодежи, 1–4 декабря">Кубок Молодежи, 1–4 декабря</button></li>
+          <li><button type="button" role="option" data-value="Любительский Кубок «Мастерс»">Любительский Кубок «Мастерс»</button></li>
+          <li><button type="button" role="option" data-value="На призы Гальперина">На призы Гальперина</button></li>
+          <li><button type="button" role="option" data-value="Спартакиада">Спартакиада</button></li>
+        </ul>
+      </div>
+    </div>
     <div class="dd" id="section" data-value="">
       <button class="pick" type="button" aria-label="Раздел" aria-expanded="false">
         <span>Все разделы</span>
@@ -85,6 +105,8 @@
         <li><button type="button" role="option" data-value="Заявки">Заявки</button></li>
         <li><button type="button" role="option" data-value="Жеребьёвка">Жеребьёвка</button></li>
         <li><button type="button" role="option" data-value="Судейство">Судейство</button></li>
+        <li><button type="button" role="option" data-value="Пользователи">Пользователи</button></li>
+        <li><button type="button" role="option" data-value="Справочники">Справочники</button></li>
       </ul>
     </div>
     <div class="dd" id="role" data-value="">
@@ -173,7 +195,7 @@
           <col style="width:148px">
           <col style="width:196px">
           <col style="width:92px">
-          <col style="width:112px">
+          <col style="width:128px">
           <col style="width:210px">
           <col>
         </colgroup>
@@ -189,52 +211,123 @@
           </tr>
         </thead>
         <tbody>
+          <tr class="day"><td colspan="7">12 декабря 2026</td></tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-12" data-person="Смирнова М. В." data-section="Судейство">
+            <td class="time">16:40</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">изменено</td><td class="sec">Судейство</td><td class="obj">Суперфинал, вышка 10м, мужчины синхрон, финал</td><td>Оценка пары Киселев М. / Косимов К., прыжок 3, была 7,0, стала 7,5. Ввёл секретарь</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-12" data-person="Бояркин С. А." data-section="Судейство">
+            <td class="time">15:10</td><td class="who">Бояркин С. А.</td><td class="role">судья</td><td class="verb">заведено</td><td class="sec">Судейство</td><td class="obj">Суперфинал, вышка 10м, мужчины синхрон, финал</td><td>Оценка пары Киселев М. / Косимов К., прыжок 3, поставлена 7,0. Ввёл судья с пульта</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-12" data-person="Смирнова М. В." data-section="Судейство">
+            <td class="time">14:05</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">изменено</td><td class="sec">Судейство</td><td class="obj">Суперфинал, вышка 10м, женщины, финал</td><td>Прыжок Кудрявцевой К. А. отправлен на повтор. Прежняя оценка 5,5 снята</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-12" data-person="Гриднев Е. В." data-section="Судейство">
+            <td class="time">11:30</td><td class="who">Гриднев Е. В.</td><td class="role">главный судья</td><td class="verb">изменено</td><td class="sec">Судейство</td><td class="obj">Суперфинал, трамплин 3м, мужчины, финал</td><td>В бригаде 2 Бояркин С. А. заменён на Доброскока Д. М.</td>
+          </tr>
+          <tr class="day"><td colspan="7">11 декабря 2026</td></tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-11" data-person="Смирнова М. В." data-section="Судейство">
+            <td class="time">18:20</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">заведено</td><td class="sec">Судейство</td><td class="obj">Суперфинал, вышка 10м, женщины, предварительный</td><td>Оценка Кудрявцевой К. А., прыжок 1, поставлена 6,5. Ввёл секретарь</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-11" data-person="Смирнова М. В." data-section="Жеребьёвка">
+            <td class="time">10:15</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">проведена</td><td class="sec">Жеребьёвка</td><td class="obj">Суперфинал</td><td>Вышка 10м, мужчины, синхрон, финал. Жеребьёвку провела Смирнова М. В., повторно, 2-й раз</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-11" data-person="Смирнова М. В." data-section="Жеребьёвка">
+            <td class="time">10:02</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">проведена</td><td class="sec">Жеребьёвка</td><td class="obj">Суперфинал</td><td>Вышка 10м, мужчины, синхрон, финал. Жеребьёвку провела Смирнова М. В., 1-й раз</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-11" data-person="Смирнова М. В." data-section="Жеребьёвка">
+            <td class="time">09:40</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">проведена</td><td class="sec">Жеребьёвка</td><td class="obj">Суперфинал</td><td>Вышка 10м, женщины, финал. Жеребьёвку провела Смирнова М. В., 1-й раз</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-11" data-person="Гриднев Е. В." data-section="Судейство">
+            <td class="time">09:10</td><td class="who">Гриднев Е. В.</td><td class="role">главный судья</td><td class="verb">заведено</td><td class="sec">Судейство</td><td class="obj">Суперфинал, вышка 10м, женщины, финал</td><td>Бригада 1 сформирована: Гриднев Е. В., Бояркин С. А., Доброскок Д. М. Секретарь — Смирнова М. В.</td>
+          </tr>
+          <tr class="day"><td colspan="7">10 декабря 2026</td></tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-10" data-person="Лукьянова Ю. И." data-section="Заявки">
+            <td class="time">19:05</td><td class="who">Лукьянова Ю. И.</td><td class="role">региональная федерация</td><td class="verb">изменено</td><td class="sec">Заявки</td><td class="obj">Суперфинал, Пензенская область</td><td>Прыжок Киселева М. был 405B, стал 407C</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-10" data-person="Лукьянова Ю. И." data-section="Заявки">
+            <td class="time">18:40</td><td class="who">Лукьянова Ю. И.</td><td class="role">региональная федерация</td><td class="verb">подана</td><td class="sec">Заявки</td><td class="obj">Суперфинал, Пензенская область</td><td>Заявка подана. Спортсменов 8, среди них пара Киселев М. / Косимов К.</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-10" data-person="Байбаков Д. А." data-section="Заявки">
+            <td class="time">16:20</td><td class="who">Байбаков Д. А.</td><td class="role">тренер</td><td class="verb bad">отклонена</td><td class="sec">Заявки</td><td class="obj">Суперфинал, Самарская область</td><td>Заявка спортсмена Косимова К. отклонена: не проходит по возрасту в выбранную категорию</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-10" data-person="Бурченков Д. А." data-section="Заявки">
+            <td class="time">14:00</td><td class="who">Бурченков Д. А.</td><td class="role">тренер</td><td class="verb">заведено</td><td class="sec">Заявки</td><td class="obj">Суперфинал, Самарская область</td><td>Черновик заявки. Спортсмен Косимов К. добавлен в вышку 10м, мужчины</td>
+          </tr>
+          <tr class="day"><td colspan="7">9 декабря 2026</td></tr>
+          <tr class="row" data-date="2026-12-09" data-person="Админов А. А." data-section="Справочники">
+            <td class="time">12:15</td><td class="who">Админов А. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Справочники</td><td class="obj">Регион «Самарская область»</td><td>Краткое название было «САМАР», стало «САМ»</td>
+          </tr>
           <tr class="day"><td colspan="7">8 декабря 2026</td></tr>
-          <tr class="row" data-date="2026-12-08" data-person="Гриднев Е. В." data-section="Мероприятия">
+          <tr class="row" data-event="Кубок Молодежи, 6–8 декабря" data-date="2026-12-08" data-person="Смирнова М. В." data-section="Судейство">
+            <td class="time">17:45</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">изменено</td><td class="sec">Судейство</td><td class="obj">Кубок Молодежи, трамплин 3м, девушки, финал</td><td>Оценка Немчиновой А. А., прыжок 4, была 6,0, стала 6,5. Ввёл секретарь</td>
+          </tr>
+          <tr class="row" data-event="Кубок Молодежи, 6–8 декабря" data-date="2026-12-08" data-person="Гриднев Е. В." data-section="Мероприятия">
             <td class="time">13:10</td><td class="who">Гриднев Е. В.</td><td class="role">главный судья</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Молодежи, 6–8 декабря</td><td>Краткое название объекта спорта было «Плавательный бассейн «Кристалл»», стало «Плавательный бассейн «Кристалл» им. Т. Н. Покровской». На карточке соревнования поле «Объект спорта» из-за этого пустое</td>
           </tr>
+          <tr class="day"><td colspan="7">7 декабря 2026</td></tr>
+          <tr class="row" data-event="Кубок Молодежи, 6–8 декабря" data-date="2026-12-07" data-person="Смирнова М. В." data-section="Жеребьёвка">
+            <td class="time">11:00</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">проведена</td><td class="sec">Жеребьёвка</td><td class="obj">Кубок Молодежи</td><td>Трамплин 3м, девушки, финал. Жеребьёвку провела Смирнова М. В., 1-й раз</td>
+          </tr>
+          <tr class="day"><td colspan="7">6 декабря 2026</td></tr>
+          <tr class="row" data-event="Кубок Молодежи, 6–8 декабря" data-date="2026-12-06" data-person="Гриднев Е. В." data-section="Судейство">
+            <td class="time">09:30</td><td class="who">Гриднев Е. В.</td><td class="role">главный судья</td><td class="verb">заведено</td><td class="sec">Судейство</td><td class="obj">Кубок Молодежи, трамплин 3м, девушки, предварительный</td><td>Бригада 1 сформирована: Гриднев Е. В., Бояркин С. А. Секретарь — Смирнова М. В.</td>
+          </tr>
+          <tr class="day"><td colspan="7">5 декабря 2026</td></tr>
+          <tr class="row" data-date="2026-12-05" data-person="Админов А. А." data-section="Пользователи">
+            <td class="time">15:20</td><td class="who">Админов А. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Пользователи</td><td class="obj">Бояркин С. А.</td><td>Роль «судья» выдана Бояркину С. А.</td>
+          </tr>
+          <tr class="day"><td colspan="7">4 декабря 2026</td></tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-04" data-person="Креопалов А. В." data-section="Мероприятия">
+            <td class="time">19:10</td><td class="who">Креопалов А. В.</td><td class="role">национальная федерация</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Суперфинал</td><td>В судьи добавлены Гриднев Е. В., Бояркин С. А. и Доброскок Д. М. В секретари добавлена Смирнова М. В.</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-04" data-person="Креопалов А. В." data-section="Мероприятия">
+            <td class="time">18:40</td><td class="who">Креопалов А. В.</td><td class="role">национальная федерация</td><td class="verb">заведено</td><td class="sec">Мероприятия</td><td class="obj">Суперфинал</td><td>Добавлены дисциплины: вышка 10м женщины, вышка 10м мужчины синхрон. На финал назначена программа из 6 прыжков</td>
+          </tr>
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-04" data-person="Лукьянова Ю. И." data-section="Заявки">
+            <td class="time">16:05</td><td class="who">Лукьянова Ю. И.</td><td class="role">региональная федерация</td><td class="verb">заведено</td><td class="sec">Заявки</td><td class="obj">Суперфинал, Москва</td><td>Черновик заявки. Добавлены Кузнецов Е. В. и Минибаев В. Э.</td>
+          </tr>
           <tr class="day"><td colspan="7">3 декабря 2026</td></tr>
-          <tr class="row" data-date="2026-12-03" data-person="Креопалов А. В." data-section="Мероприятия">
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-03" data-person="Креопалов А. В." data-section="Мероприятия">
             <td class="time">03:01</td><td class="who">Креопалов А. В.</td><td class="role">национальная федерация</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Суперфинал</td><td>Статус был «Черновик», стал «Опубликовано». Дата начала была 12 декабря, стала 11 декабря. Дедлайн техзаявки стоял на день старта, поэтому тоже сдвинулся с 12 на 11 декабря</td>
           </tr>
-          <tr class="row" data-date="2026-12-03" data-person="Креопалов А. В." data-section="Мероприятия">
+          <tr class="row" data-event="Суперфинал" data-date="2026-12-03" data-person="Креопалов А. В." data-section="Мероприятия">
             <td class="time">02:57</td><td class="who">Креопалов А. В.</td><td class="role">национальная федерация</td><td class="verb">заведено</td><td class="sec">Мероприятия</td><td class="obj">Суперфинал</td><td>Черновик на 12–13 декабря. Дедлайн техзаявки в день старта, 12 декабря</td>
           </tr>
           <tr class="day"><td colspan="7">23 ноября 2026</td></tr>
-          <tr class="row" data-date="2026-11-23" data-person="Смирнова М. В." data-section="Мероприятия">
+          <tr class="row" data-event="Кубок Молодежи, 1–4 декабря" data-date="2026-11-23" data-person="Смирнова М. В." data-section="Мероприятия">
             <td class="time">20:30</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Молодежи, 1–4 декабря</td><td>Статус был «Черновик», стал «Опубликовано». Дедлайн техзаявки был за 2 дня до начала, стал за 1. Старт 1 декабря, дата сдвинулась с 29 ноября на 30 ноября</td>
           </tr>
-          <tr class="row" data-date="2026-11-23" data-person="Админов А. А." data-section="Мероприятия">
+          <tr class="row" data-event="Кубок Молодежи, 6–8 декабря" data-date="2026-11-23" data-person="Админов А. А." data-section="Мероприятия">
             <td class="time">19:06</td><td class="who">Админов А. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Молодежи, 6–8 декабря</td><td>Статус был «Черновик», стал «Опубликовано». Дедлайн техзаявки был за 5 дней до начала, стал в день старта. Старт 6 декабря, дата сдвинулась с 1 декабря на 6 декабря</td>
           </tr>
-          <tr class="row" data-date="2026-11-23" data-person="Смирнова М. В." data-section="Мероприятия">
+          <tr class="row" data-event="Кубок Молодежи, 6–8 декабря" data-date="2026-11-23" data-person="Смирнова М. В." data-section="Мероприятия">
             <td class="time">15:41</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">заведено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Молодежи, 6–8 декабря</td><td>Черновик на 6–8 декабря. Дедлайн техзаявки за 5 дней до начала, то есть 1 декабря</td>
           </tr>
-          <tr class="row" data-date="2026-11-23" data-person="Смирнова М. В." data-section="Мероприятия">
+          <tr class="row" data-event="Кубок Молодежи, 1–4 декабря" data-date="2026-11-23" data-person="Смирнова М. В." data-section="Мероприятия">
             <td class="time">15:41</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Молодежи, 1–4 декабря</td><td>Дедлайн техзаявки был за 3 дня до начала, стал за 2. Старт 1 декабря, дата сдвинулась с 28 ноября на 29 ноября</td>
           </tr>
-          <tr class="row" data-date="2026-11-23" data-person="Админов А. А." data-section="Мероприятия">
+          <tr class="row" data-event="Кубок Молодежи, 1–4 декабря" data-date="2026-11-23" data-person="Админов А. А." data-section="Мероприятия">
             <td class="time">13:46</td><td class="who">Админов А. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Молодежи, 1–4 декабря</td><td>В судьи добавлен Бояркин С. А. В секретари добавлен Бояркин С. А.</td>
           </tr>
-          <tr class="row" data-date="2026-11-23" data-person="Админов А. А." data-section="Мероприятия">
+          <tr class="row" data-event="Кубок Молодежи, 1–4 декабря" data-date="2026-11-23" data-person="Админов А. А." data-section="Мероприятия">
             <td class="time">13:44</td><td class="who">Админов А. А.</td><td class="role">администратор</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Молодежи, 1–4 декабря</td><td>В судьи добавлены Доброскок Д. М. и Смирнова М. В. В секретари добавлены Доброскок Д. М. и Лукьянова Ю. И.</td>
           </tr>
-          <tr class="row" data-date="2026-11-23" data-person="Смирнова М. В." data-section="Мероприятия">
+          <tr class="row" data-event="Кубок Молодежи, 1–4 декабря" data-date="2026-11-23" data-person="Смирнова М. В." data-section="Мероприятия">
             <td class="time">12:50</td><td class="who">Смирнова М. В.</td><td class="role">секретарь</td><td class="verb">заведено</td><td class="sec">Мероприятия</td><td class="obj">Кубок Молодежи, 1–4 декабря</td><td>Черновик на 1–4 декабря. Дедлайн техзаявки за 3 дня до начала, то есть 28 ноября</td>
           </tr>
           <tr class="day"><td colspan="7">26 октября 2026</td></tr>
-          <tr class="row" data-date="2026-10-26" data-person="Доброскок Д. М." data-section="Мероприятия">
+          <tr class="row" data-event="Любительский Кубок «Мастерс»" data-date="2026-10-26" data-person="Доброскок Д. М." data-section="Мероприятия">
             <td class="time">14:37</td><td class="who">Доброскок Д. М.</td><td class="role">администратор</td><td class="verb">заведено</td><td class="sec">Мероприятия</td><td class="obj">Любительский Кубок «Мастерс»</td><td>Сразу опубликовано, 1–3 ноября. Вид мероприятия — массовый спорт. Дедлайн техзаявки в день старта, 1 ноября</td>
           </tr>
           <tr class="day"><td colspan="7">5 октября 2026</td></tr>
-          <tr class="row" data-date="2026-10-05" data-person="Лукьянова Ю. И." data-section="Мероприятия">
+          <tr class="row" data-event="На призы Гальперина" data-date="2026-10-05" data-person="Лукьянова Ю. И." data-section="Мероприятия">
             <td class="time">15:41</td><td class="who">Лукьянова Ю. И.</td><td class="role">региональная федерация</td><td class="verb">изменено</td><td class="sec">Мероприятия</td><td class="obj">На призы Гальперина</td><td>Статус был «Черновик», стал «Опубликовано». В судьи к Креопалову А. В. добавлена Лукьянова Ю. И.</td>
           </tr>
-          <tr class="row" data-date="2026-10-05" data-person="Лукьянова Ю. И." data-section="Мероприятия">
+          <tr class="row" data-event="На призы Гальперина" data-date="2026-10-05" data-person="Лукьянова Ю. И." data-section="Мероприятия">
             <td class="time">12:36</td><td class="who">Лукьянова Ю. И.</td><td class="role">региональная федерация</td><td class="verb">заведено</td><td class="sec">Мероприятия</td><td class="obj">На призы Гальперина</td><td>Черновик на 28–31 октября. Дедлайн техзаявки за 7 дней до начала, то есть 21 октября. Судья — Креопалов А. В., секретарь — Лукьянова Ю. И.</td>
           </tr>
           <tr class="day"><td colspan="7">21 сентября 2026</td></tr>
-          <tr class="row" data-date="2026-09-21" data-person="Синиченкова Ю. С." data-section="Мероприятия">
+          <tr class="row" data-event="Спартакиада" data-date="2026-09-21" data-person="Синиченкова Ю. С." data-section="Мероприятия">
             <td class="time">11:41</td><td class="who">Синиченкова Ю. С.</td><td class="role">национальная федерация</td><td class="verb">заведено</td><td class="sec">Мероприятия</td><td class="obj">Спартакиада</td><td>Сразу опубликовано, 24–29 сентября</td>
           </tr>
         </tbody>
@@ -246,6 +339,7 @@
 </main>
 <script>
   const q = document.getElementById("q");
+  const eventFilter = document.getElementById("event");
   const section = document.getElementById("section");
   const role = document.getElementById("role");
   const person = document.getElementById("person");
@@ -269,11 +363,13 @@
       menu.hidden = !open;
       dd.classList.toggle("open", open);
       trigger.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open && dd.id === "person") {
-        const field = document.getElementById("person-q");
-        field.value = "";
-        field.dispatchEvent(new Event("input"));
-        field.focus();
+      if (open) {
+        const field = menu.querySelector(".menu-q");
+        if (field) {
+          field.value = "";
+          field.dispatchEvent(new Event("input"));
+          field.focus();
+        }
       }
     });
     menu.addEventListener("click", (event) => {
@@ -295,17 +391,21 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenus();
   });
-  document.getElementById("person-q").addEventListener("input", (event) => {
-    const query = event.target.value.trim().toLowerCase();
-    document.querySelectorAll("#person-list button").forEach((button) => {
-      const item = button.parentElement;
-      if (!button.dataset.value) {
-        item.hidden = false;
-        return;
-      }
-      item.hidden = query.length > 0 && !button.textContent.toLowerCase().includes(query);
+  function bindMenuSearch(inputId, listId) {
+    document.getElementById(inputId).addEventListener("input", (event) => {
+      const query = event.target.value.trim().toLowerCase();
+      document.querySelectorAll("#" + listId + " button").forEach((button) => {
+        const item = button.parentElement;
+        if (!button.dataset.value) {
+          item.hidden = false;
+          return;
+        }
+        item.hidden = query.length > 0 && !button.textContent.toLowerCase().includes(query);
+      });
     });
-  });
+  }
+  bindMenuSearch("person-q", "person-list");
+  bindMenuSearch("event-q", "event-list");
   const log = document.getElementById("log");
   const older = document.getElementById("older");
   const more = document.getElementById("more");
@@ -317,6 +417,7 @@
       const text = row.textContent.toLowerCase();
       const ok =
         (!query || text.includes(query)) &&
+        (!eventFilter.dataset.value || row.dataset.event === eventFilter.dataset.value) &&
         (!section.dataset.value || row.dataset.section === section.dataset.value) &&
         (!role.dataset.value || row.querySelector(".role").textContent.trim() === role.dataset.value) &&
         (!person.dataset.value || row.dataset.person === person.dataset.value) &&
