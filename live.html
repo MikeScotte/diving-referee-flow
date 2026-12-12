@@ -9,13 +9,13 @@
 <style>
   :root {
     --bg: #d5e0ea;
-  --plate: #0f4d82;
-  --tile: #1b6aab;
-  --foam: #d7e8f5;
+    --plate: #0f4d82;
+    --tile: #1b6aab;
+    --foam: #d7e8f5;
     --paper: #fff;
     --ink: #16324a;
     --blue: #1868a8;
-    --blue-bright: #3182ce;
+    --bright: #3182ce;
     --muted: #4e6474;
     --wait: #5c7182;
     --line: #d5e3ee;
@@ -28,14 +28,8 @@
   .stage { max-width: 1180px; margin: 0 auto; padding: 20px 24px 56px; }
   .tools { display: flex; justify-content: flex-end; margin-bottom: 10px; }
   .replay {
-    height: 40px;
-    padding: 0 4px;
-    border: 0;
-    background: transparent;
-    color: var(--blue);
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
+    height: 40px; padding: 0 4px; border: 0; background: transparent;
+    color: var(--blue); font-size: 14px; font-weight: 500; cursor: pointer;
   }
   .replay:hover { text-decoration: underline; }
   .replay:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -46,171 +40,153 @@
     overflow: hidden;
     box-shadow: 0 22px 50px rgba(22, 50, 74, 0.12);
   }
-  .plate {
-    background: var(--plate);
+  .mast {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 18px;
+    align-items: center;
+    padding: 16px 22px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; grid-row: 1 / span 2; }
+  .brand img { width: 22px; height: 30px; }
+  .meet { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .when { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: flex-end; }
+  .facts p { margin: 0; }
+  .facts span { display: block; color: var(--muted); font-size: 12px; }
+  .facts b { font-weight: 600; font-size: 15px; }
+  .plate { background: var(--plate); color: #fff; padding: 18px 22px 20px; }
+  .plate-meta { display: flex; justify-content: space-between; gap: 16px; color: var(--foam); font-size: 15px; }
+  .plate-meta b {
     color: #fff;
-    padding: 22px 28px 28px;
-  }
-  .plate-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-  .brand img { width: 20px; height: 28px; filter: brightness(0) invert(1); }
-  .event { margin: 0; font-size: 18px; font-weight: 500; }
-  .phase { margin: 2px 0 0; color: var(--foam); font-size: 14px; }
-  .figs { display: flex; gap: 28px; }
-  .figs p { margin: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
-  .figs b {
     font-family: "Roboto Condensed", Roboto, sans-serif;
-    font-size: 32px;
+    font-size: 22px;
     font-weight: 500;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums lining-nums;
   }
-  .figs span { color: var(--foam); font-size: 14px; }
-  .who { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 22px; }
-  h1 {
-    margin: 0;
-    font-family: "Roboto Condensed", Roboto, sans-serif;
-    font-size: 68px;
-    line-height: 0.9;
-    font-weight: 500;
-    letter-spacing: -0.03em;
+  .who { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+  .avatar {
+    width: 72px; height: 88px; flex: none; border-radius: 10px;
+    background: #0c3e68; display: grid; place-items: center;
   }
-  .region { margin: 0; color: var(--foam); font-size: 22px; font-weight: 700; letter-spacing: 0.12em; }
-  .dive { display: flex; align-items: baseline; gap: 18px; margin: 10px 0 0; font-size: 20px; }
-  .dive b { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
-  .dive span { color: var(--foam); }
+  .avatar svg { width: 40px; height: 52px; }
+  h1 { margin: 0; font-family: "Roboto Condensed", Roboto, sans-serif; font-weight: 500; letter-spacing: -0.03em; line-height: 0.92; }
+  h1 .sur { display: block; font-size: 52px; }
+  h1 .given { display: block; margin-top: 2px; font-size: 28px; font-weight: 500; }
+  .hero-region { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; color: var(--foam); font-size: 16px; font-weight: 500; }
+  .dive { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: 16px 0 0; }
+  .dive-kicker { margin: 0; color: var(--foam); font-size: 14px; }
+  .dive-kicker b { color: #fff; font-size: 22px; letter-spacing: -0.02em; margin-left: 6px; }
+  .dive-name { margin: 0; font-size: 18px; }
+  .dive-meta { margin: 0; color: var(--foam); font-size: 16px; }
+  .dive-meta span + span { margin-left: 16px; }
   .result {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 150px 210px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
     align-items: end;
-    gap: 18px;
-    margin-top: 22px;
+    margin-top: 16px;
   }
   .scores { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
   .score {
-    height: 76px;
-    display: grid;
-    place-items: center;
-    background: var(--tile);
-    border-radius: 12px;
-    color: #fff;
+    height: 78px; border-radius: 12px; background: var(--tile);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .score i { font-style: normal; color: var(--foam); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; }
+  .score b {
     font-family: "Roboto Condensed", Roboto, sans-serif;
-    font-size: 32px;
-    font-weight: 500;
+    font-size: 28px; font-weight: 500; line-height: 1;
     font-variant-numeric: tabular-nums lining-nums;
   }
-  .award, .sum { text-align: right; padding-bottom: 4px; }
-  .sum { padding-left: 18px; border-left: 1px solid rgba(215, 232, 245, 0.45); }
-  .award b, .sum b {
-    display: block;
+  .marks { display: flex; align-items: baseline; gap: 18px; padding: 0 4px 6px; }
+  .marks b {
     font-family: "Roboto Condensed", Roboto, sans-serif;
+    font-weight: 500; line-height: 0.85; letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums lining-nums;
-    letter-spacing: -0.04em;
-    font-weight: 500;
-    line-height: 0.85;
   }
-  .award b { font-size: 32px; }
-  .sum b { font-size: 64px; }
-  .award span, .sum span { display: block; margin-top: 8px; color: var(--foam); font-size: 13px; }
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) 250px; }
+  #award { font-size: 32px; }
+  #total { font-size: 56px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 232px; }
   .sheet-head, .rank {
     display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) 108px 96px;
+    grid-template-columns: 48px minmax(140px, 1fr) 220px 88px 84px;
     align-items: center;
-    column-gap: 12px;
-    padding: 0 24px 0 18px;
+    column-gap: 10px;
+    padding: 0 16px 0 14px;
   }
   .sheet-head {
-    height: 40px;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 500;
-    border-top: 1px solid var(--line);
+    height: 36px; color: var(--muted); font-size: 13px; font-weight: 500;
+    border-bottom: 1px solid var(--line);
   }
-  .sheet-head span:nth-child(n + 3),
-  .rank span:nth-child(n + 3) { text-align: right; }
-  .athlete { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
-  .nm { white-space: nowrap; }
-  .reg { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; }
+  .sheet-head span:nth-child(n + 4),
+  .rank span:nth-child(n + 4) { text-align: right; }
   .rank {
-    position: relative;
-    height: 48px;
-    font-size: 16px;
-    font-variant-numeric: tabular-nums lining-nums;
-    background: var(--paper);
-    border-bottom: 1px solid #eef3f7;
+    position: relative; min-height: 48px; height: 48px;
+    font-size: 15px; font-variant-numeric: tabular-nums lining-nums;
+    background: var(--paper); border-bottom: 1px solid #eef3f7;
   }
+  .athlete { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .athlete .sur { font-weight: 600; }
+  .regcell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .flag { width: 22px; height: 15px; flex: none; display: block; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(22, 50, 74, 0.18); }
+  .flag svg { display: block; width: 22px; height: 15px; }
+  .reg-name { font-size: 13px; line-height: 1.2; }
   .rank .place { font-size: 18px; font-weight: 500; }
   .rank .points { font-size: 18px; font-weight: 600; }
-  .rank.wait { color: var(--wait); font-weight: 400; }
-  .rank.wait .points { font-weight: 500; }
-  .rank.done { font-weight: 600; }
+  .rank.wait { color: var(--wait); }
+  .rank.wait .sur, .rank.wait .points { font-weight: 500; }
+  .rank.done .sur { font-weight: 700; }
   .rank.now {
-    z-index: 1;
-    background: var(--ice);
-    font-weight: 600;
-    box-shadow: inset 4px 0 0 var(--blue-bright);
+    z-index: 1; background: var(--ice); font-weight: 600;
+    box-shadow: inset 4px 0 0 var(--bright);
   }
   .rank.now .place, .rank.now .points { color: var(--blue); }
-  .rank.now .reg { color: var(--blue); }
-  .order {
-    background: #f5f9fc;
-    border-left: 1px solid var(--line);
-    padding: 14px 10px 16px;
-  }
-  .order h2 { margin: 2px 12px 10px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .order { background: #f5f9fc; border-left: 1px solid var(--line); padding: 12px 8px 14px; }
+  .order h2 { margin: 2px 10px 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
   .order ol { list-style: none; margin: 0; padding: 0; }
   .order li {
-    display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 8px;
-    align-items: center;
-    min-height: 34px;
-    padding: 4px 12px;
-    border-radius: 8px;
-    font-size: 14px;
+    display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px;
+    align-items: center; min-height: 32px; padding: 3px 10px; border-radius: 8px; font-size: 14px;
   }
-  .order li span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .order li span { color: var(--muted); font-variant-numeric: tabular-nums; }
   .order li.wait { color: var(--wait); }
   .order li.done { font-weight: 600; }
-  .order li.now {
-    background: var(--ice);
-    font-weight: 600;
-    box-shadow: inset 3px 0 0 var(--blue-bright);
-  }
-  .order li.now span { color: var(--blue); font-size: 16px; font-weight: 700; }
+  .order li.now { background: var(--ice); font-weight: 600; box-shadow: inset 3px 0 0 var(--bright); }
+  .order li.now span { color: var(--blue); font-weight: 700; }
   .sr {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
   @media (max-width: 800px) {
     .stage { padding: 12px 12px 32px; }
-    .plate { padding: 16px 16px 18px; }
-    .plate-top { align-items: flex-start; flex-direction: column; gap: 10px; }
-    .figs { width: 100%; justify-content: space-between; }
-    h1 { font-size: 40px; }
-    .region { font-size: 16px; }
-    .result { grid-template-columns: 1fr 1fr; gap: 0; }
-    .scores { grid-column: 1 / -1; gap: 4px; }
-    .score { height: 48px; font-size: 18px; border-radius: 8px; }
-    .award, .sum { text-align: left; padding: 14px 4px 0; }
-    .sum { border-left: 0; padding-left: 4px; }
-    .sum b { font-size: 44px; }
+    .mast { grid-template-columns: 1fr; }
+    .brand { grid-row: auto; }
+    .facts { justify-content: flex-start; }
+    .plate { padding: 14px; }
+    h1 .sur { font-size: 36px; }
+    h1 .given { font-size: 22px; }
+    .result { grid-template-columns: 1fr; gap: 12px; }
+    .scores { gap: 4px; }
+    .score { height: 54px; border-radius: 8px; }
+    .score i { font-size: 10px; }
+    .score b { font-size: 16px; }
+    .marks { justify-content: flex-end; }
+    #total { font-size: 44px; }
     .split { grid-template-columns: 1fr; }
     .order { border-left: 0; border-top: 1px solid var(--line); }
     .sheet-head, .rank {
-      grid-template-columns: 32px minmax(0, 1fr) 72px 68px;
-      column-gap: 8px;
-      height: auto;
-      min-height: 46px;
-      padding: 8px 12px;
-      font-size: 14px;
+      grid-template-columns: 28px minmax(0, 1fr) 62px 54px;
+      column-gap: 6px; height: auto; min-height: 58px; padding: 6px 8px; font-size: 13px;
     }
-    .sheet-head { font-size: 12px; }
-    .sheet-head span { white-space: nowrap; }
-    .nm { white-space: normal; }
-    .athlete { flex-wrap: wrap; gap: 4px 8px; }
-    .rank .points { font-size: 15px; }
+    .sheet-head { font-size: 11px; }
+    .sheet-head span:nth-child(3) { display: none; }
+    .rank .place { grid-column: 1; grid-row: 1 / span 2; }
+    .rank .athlete { grid-column: 2; grid-row: 1; }
+    .rank .regcell { grid-column: 2; grid-row: 2; }
+    .rank .points { grid-column: 3; grid-row: 1 / span 2; }
+    .rank .gap { grid-column: 4; grid-row: 1 / span 2; }
+    .reg-name { font-size: 12px; }
+    .rank .points { font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .rank { transition: none !important; }
@@ -222,39 +198,49 @@
   <div class="tools">
     <button class="replay" id="replay" type="button">Показать приход результата</button>
   </div>
-  <article class="board" aria-labelledby="athlete-name">
+  <article class="board" aria-labelledby="surname">
+    <header class="mast">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="">
+        <div>
+          <p class="meet">Суперфинал</p>
+          <p class="when">12 декабря 2026, 10:46</p>
+        </div>
+      </div>
+      <div class="facts">
+        <p><span>Возраст</span><b>Мужчины</b></p>
+        <p><span>Дисциплина</span><b>Вышка 10 м</b></p>
+        <p><span>Этап</span><b>Предварительный</b></p>
+        <p><span>Место</span><b>Южно-Сахалинск</b></p>
+      </div>
+    </header>
     <section class="plate">
-      <div class="plate-top">
-        <div class="brand">
-          <img src="assets/logo.svg" alt="">
-          <div>
-            <p class="event">Мужчины, вышка 10 м</p>
-            <p class="phase">Предварительный</p>
-          </div>
-        </div>
-        <div class="figs">
-          <p><b>5</b><span>раунд из 6</span></p>
-          <p><b id="seat">3</b><span>спортсмен из 12</span></p>
-        </div>
+      <div class="plate-meta">
+        <p>Раунд <b>5</b> из 6</p>
+        <p>Спортсмен <b id="seat">3</b> из 12</p>
       </div>
       <div class="who">
-        <h1 id="athlete-name">Кирилл Козинов</h1>
-        <p class="region" id="athlete-region">РОС</p>
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 40 52" fill="none">
+            <circle cx="20" cy="14" r="8" fill="#d7e8f5"/>
+            <path d="M6 48c2-14 8-20 14-20s12 6 14 20" fill="#d7e8f5"/>
+          </svg>
+        </div>
+        <div>
+          <h1><span class="sur" id="surname">Козинов</span><span class="given" id="given">Кирилл</span></h1>
+          <p class="hero-region" id="athlete-region"></p>
+        </div>
       </div>
-      <p class="dive">
-        <b id="code">207C</b>
-        <span id="height">10 м</span>
-        <span id="dd">КТ 3,3</span>
-      </p>
+      <div class="dive">
+        <p class="dive-kicker">Прыжок <b id="code">207C</b></p>
+        <p class="dive-name" id="dive-name">Назад, 3,5 оборота, группировка</p>
+        <p class="dive-meta"><span id="height">10 м</span><span id="dd">КТ 3,3</span></p>
+      </div>
       <div class="result">
         <div class="scores" id="scores" aria-label="Оценки судей"></div>
-        <div class="award">
+        <div class="marks" aria-label="Баллы за прыжок и сумма">
           <b id="award">57,75</b>
-          <span>за прыжок</span>
-        </div>
-        <div class="sum">
           <b id="total">307,45</b>
-          <span>сумма</span>
         </div>
       </div>
     </section>
@@ -263,6 +249,7 @@
         <div class="sheet-head" role="row">
           <span role="columnheader">Место</span>
           <span role="columnheader">Спортсмен</span>
+          <span role="columnheader">Регион</span>
           <span role="columnheader">Сумма</span>
           <span role="columnheader">Отрыв</span>
         </div>
@@ -277,19 +264,34 @@
   <p class="sr" id="live" aria-live="polite"></p>
 </div>
 <script>
+const FLAGS = {
+  msk: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#8e1b2c"/></svg>`,
+  mo: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c1272d"/><rect width="8" height="8" fill="#f4f1ea"/></svg>`,
+  spb: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c1272d"/></svg>`,
+  penza: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="6" height="20" fill="#1f7a3a"/><rect x="6" width="24" height="20" fill="#e0b000"/></svg>`,
+  samara: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#d52b1e"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#5aa6e0"/></svg>`,
+  krasnodar: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="5" fill="#1f4e9b"/><rect y="5" width="30" height="10" fill="#c23b78"/><rect y="15" width="30" height="5" fill="#1f7a3a"/></svg>`,
+  tatarstan: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="9.3" fill="#1f8a4c"/><rect y="9.3" width="30" height="1.4" fill="#fff"/><rect y="10.7" width="30" height="9.3" fill="#d52b1e"/></svg>`,
+  sverdlovsk: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="9" fill="#1f4e9b"/><rect y="16" width="30" height="1" fill="#fff"/><rect y="17" width="30" height="3" fill="#1f7a3a"/></svg>`,
+  nnov: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#f7f4ee" stroke="#c4a15a" stroke-width="1"/></svg>`,
+  nsk: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="8.3" height="20" fill="#d52b1e"/><rect x="8.3" width="5" height="20" fill="#fff"/><rect x="13.3" width="3.4" height="20" fill="#1f4e9b"/><rect x="16.7" width="5" height="20" fill="#fff"/><rect x="21.7" width="8.3" height="20" fill="#1f7a3a"/></svg>`,
+  krasnoyarsk: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#d21f1f"/></svg>`,
+  rostov: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="6" height="20" fill="#fff"/><rect x="6" width="24" height="6.67" fill="#1f4e9b"/><rect x="6" y="6.67" width="24" height="6.66" fill="#f0c400"/><rect x="6" y="13.33" width="24" height="6.67" fill="#d52b1e"/></svg>`
+};
+
 const PEOPLE = {
-  bowshire: ["Джаксон Боушир", "АВС"],
-  rodriguez: ["Хорхе Родригес", "ИСП"],
-  kozinov: ["Кирилл Козинов", "РОС"],
-  kiselev: ["Мирослав Киселев", "РОС"],
-  forsyth: ["Арчи Форсайт", "АВС"],
-  brown: ["Нейтан Браун", "НЗЛ"],
-  tessier: ["Бенджамин Тессье", "КАН"],
-  ternovoi: ["Руслан Терновой", "РОС"],
-  brackley: ["Хейден Брэкли", "АВС"],
-  mercieca: ["Джона Мерсьека", "АВС"],
-  makarar: ["Зафар Макарар", "АВС"],
-  rousseau: ["Кассиэль Руссо", "АВС"]
+  bowshire: ["Боушир", "Джаксон", "mo", "Московская область"],
+  rodriguez: ["Родригес", "Хорхе", "msk", "Москва"],
+  kozinov: ["Козинов", "Кирилл", "penza", "Пензенская область"],
+  kiselev: ["Киселев", "Мирослав", "samara", "Самарская область"],
+  forsyth: ["Форсайт", "Арчи", "krasnoyarsk", "Красноярский край"],
+  brown: ["Браун", "Нейтан", "rostov", "Ростовская область"],
+  tessier: ["Тессье", "Бенджамин", "tatarstan", "Республика Татарстан"],
+  ternovoi: ["Терновой", "Руслан", "sverdlovsk", "Свердловская область"],
+  brackley: ["Брэкли", "Хейден", "nnov", "Нижегородская область"],
+  mercieca: ["Мерсьека", "Джона", "krasnodar", "Краснодарский край"],
+  makarar: ["Макарар", "Зафар", "nsk", "Новосибирская область"],
+  rousseau: ["Руссо", "Кассиэль", "spb", "Санкт-Петербург"]
 };
 
 const START = ["bowshire", "rodriguez", "kozinov", "kiselev", "forsyth", "brown", "tessier", "ternovoi", "brackley", "mercieca", "makarar", "rousseau"];
@@ -298,6 +300,7 @@ const RODRIGUEZ = {
   id: "rodriguez",
   seat: "2",
   code: "307C",
+  dive: "Обратное, 3,5 оборота, группировка",
   dd: "КТ 3,4",
   scores: ["8", "8,5", "8,5", "9", "8,5", "8,5", "9"],
   award: "86,70",
@@ -322,6 +325,7 @@ const KOZINOV = {
   id: "kozinov",
   seat: "3",
   code: "207C",
+  dive: "Назад, 3,5 оборота, группировка",
   dd: "КТ 3,3",
   scores: ["7", "6", "6", "5,5", "5,5", "6", "5,5"],
   award: "57,75",
@@ -349,6 +353,18 @@ const scoresEl = document.getElementById("scores");
 const live = document.getElementById("live");
 const replay = document.getElementById("replay");
 
+function personName(id) {
+  const p = PEOPLE[id];
+  return p[0] + " " + p[1];
+}
+
+function flagNode(id) {
+  const holder = document.createElement("span");
+  holder.className = "flag";
+  holder.innerHTML = FLAGS[id];
+  return holder;
+}
+
 function tops() {
   const map = new Map();
   ranksEl.querySelectorAll(".rank").forEach((row) => {
@@ -365,29 +381,35 @@ function paintOrder(currentId) {
     const li = document.createElement("li");
     const tone = id === currentId ? "now" : done.has(id) ? "done" : "wait";
     li.className = tone;
-    li.dataset.id = id;
     const num = document.createElement("span");
     num.textContent = String(index + 1);
-    li.append(num, document.createTextNode(PEOPLE[id][0]));
+    li.append(num, document.createTextNode(personName(id)));
     orderEl.append(li);
   });
 }
 
 function paint(state, animate) {
   const before = animate ? tops() : null;
-  document.getElementById("seat").textContent = state.seat;
   const person = PEOPLE[state.id];
-  document.getElementById("athlete-name").textContent = person[0];
-  document.getElementById("athlete-region").textContent = person[1];
+  document.getElementById("seat").textContent = state.seat;
+  document.getElementById("surname").textContent = person[0];
+  document.getElementById("given").textContent = person[1];
+  const region = document.getElementById("athlete-region");
+  region.replaceChildren(flagNode(person[2]), document.createTextNode(person[3]));
   document.getElementById("code").textContent = state.code;
+  document.getElementById("dive-name").textContent = state.dive;
   document.getElementById("dd").textContent = state.dd;
   document.getElementById("award").textContent = state.award;
   document.getElementById("total").textContent = state.total;
   scoresEl.replaceChildren();
-  state.scores.forEach((value) => {
+  state.scores.forEach((value, index) => {
     const cell = document.createElement("div");
     cell.className = "score";
-    cell.textContent = value;
+    const judge = document.createElement("i");
+    judge.textContent = "J" + (index + 1);
+    const mark = document.createElement("b");
+    mark.textContent = value;
+    cell.append(judge, mark);
     scoresEl.append(cell);
   });
 
@@ -403,27 +425,34 @@ function paint(state, animate) {
     place.setAttribute("role", "cell");
     place.textContent = String(index + 1);
     const athlete = document.createElement("span");
-    athlete.setAttribute("role", "cell");
     athlete.className = "athlete";
-    const nm = document.createElement("span");
-    nm.className = "nm";
-    nm.textContent = PEOPLE[id][0];
-    const region = document.createElement("span");
-    region.className = "reg";
-    region.textContent = PEOPLE[id][1];
-    athlete.append(nm, region);
+    athlete.setAttribute("role", "cell");
+    const sur = document.createElement("span");
+    sur.className = "sur";
+    sur.textContent = PEOPLE[id][0];
+    const given = document.createElement("span");
+    given.textContent = PEOPLE[id][1];
+    athlete.append(sur, given);
+    const regionCell = document.createElement("span");
+    regionCell.className = "regcell";
+    regionCell.setAttribute("role", "cell");
+    const regName = document.createElement("span");
+    regName.className = "reg-name";
+    regName.textContent = PEOPLE[id][3];
+    regionCell.append(flagNode(PEOPLE[id][2]), regName);
     const sum = document.createElement("span");
     sum.className = "points";
     sum.setAttribute("role", "cell");
     sum.textContent = total;
     const diff = document.createElement("span");
+    diff.className = "gap";
     diff.setAttribute("role", "cell");
     diff.textContent = gap;
-    line.append(place, athlete, sum, diff);
+    line.append(place, athlete, regionCell, sum, diff);
     ranksEl.append(line);
   });
   paintOrder(state.id);
-  live.textContent = person[0] + ", " + state.code + ", сумма " + state.total;
+  live.textContent = personName(state.id) + ", " + person[3] + ", прыжок " + state.code + ", сумма " + state.total;
 
   if (!before) return;
   const after = tops();
