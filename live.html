@@ -8,250 +8,218 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f4f7f8;
+    --bg: #e7eef5;
     --paper: #fff;
-    --ink: #1c2b33;
-    --muted: #5c6b73;
-    --wait: #4f5d64;
-    --line: #e4eaec;
-    --cell: #f2f5f6;
-    --ice: #e5f6f8;
-    --mark: #1aa35a;
-    --focus: #0e7c66;
+    --ink: #16324a;
+    --blue: #1868a8;
+    --blue-bright: #3182ce;
+    --muted: #4e6474;
+    --wait: #5c7182;
+    --line: #d5e3ee;
+    --ice: #e7f3fb;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body {
-    font-family: Roboto, "Segoe UI", sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
-  }
+  body { font-family: Roboto, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.4; }
   button { font-family: inherit; }
-  .stage {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 28px 24px 48px;
-  }
-  .tools {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 12px;
-  }
+  .stage { max-width: 1180px; margin: 0 auto; padding: 20px 24px 56px; }
+  .tools { display: flex; justify-content: flex-end; margin-bottom: 10px; }
   .replay {
     height: 40px;
-    padding: 0 14px;
-    border: 1px solid #cfe8dc;
-    border-radius: 8px;
-    background: var(--paper);
-    color: var(--focus);
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--blue);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
   }
-  .replay:hover { background: #f3fbf7; }
-  .replay:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .replay:disabled { color: #8aa399; cursor: default; background: var(--paper); }
+  .replay:hover { text-decoration: underline; }
+  .replay:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .replay:disabled { color: #8aa4b8; cursor: default; text-decoration: none; }
   .board {
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: 0 12px 40px rgba(28, 43, 51, 0.06);
+    border-radius: 18px;
     overflow: hidden;
+    box-shadow: 0 22px 50px rgba(22, 50, 74, 0.12);
   }
-  .hero { padding: 28px 32px 24px; }
-  .meta {
+  .band {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
+    gap: 24px;
+    min-height: 72px;
+    padding: 12px 28px;
+    background: var(--blue);
+    color: #fff;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .brand img { width: 20px; height: 28px; filter: brightness(0) invert(1); }
+  .event { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+  .phase { margin: 2px 0 0; font-size: 14px; font-weight: 400; }
+  .figs { display: flex; gap: 28px; }
+  .figs p { margin: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+  .figs b {
+    font-size: 28px;
     font-weight: 500;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums lining-nums;
   }
-  .meta-right { display: flex; gap: 20px; white-space: nowrap; }
-  .who {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 14px;
-  }
+  .figs span { font-size: 14px; font-weight: 400; }
+  .hero { padding: 26px 32px 0; }
+  .who { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   h1 {
     margin: 0;
-    font-size: 40px;
-    line-height: 1.1;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-size: 60px;
+    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: -0.035em;
   }
   .region {
     margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    color: var(--blue-bright);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
-  .dive {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin: 8px 0 0;
-    font-size: 18px;
-  }
-  .dive b { font-weight: 600; }
+  .dive { display: flex; align-items: baseline; gap: 18px; margin: 12px 0 0; font-size: 20px; }
+  .dive b { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
   .dive span { color: var(--muted); }
   .result {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 20px;
-    align-items: end;
-    margin-top: 22px;
-  }
-  .scores {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .score {
-    height: 64px;
-    display: grid;
-    place-items: center;
-    background: var(--cell);
-    border-radius: 8px;
-    font-size: 22px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums lining-nums;
-  }
-  .stat { text-align: right; min-width: 92px; }
-  .stat b {
-    display: block;
-    font-size: 28px;
-    line-height: 1;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums lining-nums;
-    letter-spacing: -0.02em;
-  }
-  .stat.sum b {
-    font-size: 46px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-  .stat span {
-    display: block;
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 248px;
+    grid-template-columns: minmax(0, 1fr) 132px 196px;
+    align-items: stretch;
+    margin: 22px -32px 0;
     border-top: 1px solid var(--line);
   }
+  .scores { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .score {
+    height: 96px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+    border-right: 1px solid #e4eef5;
+  }
+  .award, .sum {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 28px 0 16px;
+  }
+  .award { border-left: 1px solid var(--line); }
+  .sum { border-left: 3px solid var(--blue-bright); }
+  .award b, .sum b {
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    line-height: 0.9;
+  }
+  .award b { font-size: 28px; }
+  .sum b { font-size: 52px; }
+  .award span, .sum span { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 250px; }
   .sheet-head, .rank {
     display: grid;
-    grid-template-columns: 48px 220px 64px minmax(16px, 1fr) 92px 84px;
+    grid-template-columns: 52px minmax(0, 1fr) 108px 96px;
     align-items: center;
     column-gap: 12px;
-    padding: 0 20px 0 16px;
+    padding: 0 24px 0 18px;
   }
   .sheet-head {
-    height: 36px;
+    height: 40px;
     color: var(--muted);
     font-size: 13px;
     font-weight: 500;
+    border-top: 1px solid var(--line);
   }
-  .sheet-head span:nth-child(n + 5),
-  .rank span:nth-child(n + 5) { text-align: right; }
+  .sheet-head span:nth-child(n + 3),
+  .rank span:nth-child(n + 3) { text-align: right; }
+  .athlete { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
   .nm { white-space: nowrap; }
-  .nm-code { display: none; }
+  .reg { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; }
   .rank {
     position: relative;
-    height: 42px;
-    font-size: 15px;
+    height: 48px;
+    font-size: 16px;
     font-variant-numeric: tabular-nums lining-nums;
     background: var(--paper);
+    border-bottom: 1px solid #eef3f7;
   }
-  .rank.wait { color: var(--wait); }
+  .rank .place { font-size: 18px; font-weight: 500; }
+  .rank .points { font-size: 18px; font-weight: 600; }
+  .rank.wait { color: var(--wait); font-weight: 400; }
+  .rank.wait .points { font-weight: 500; }
   .rank.done { font-weight: 600; }
   .rank.now {
     z-index: 1;
     background: var(--ice);
     font-weight: 600;
-    box-shadow: inset 3px 0 0 var(--mark);
+    box-shadow: inset 4px 0 0 var(--blue-bright);
   }
+  .rank.now .place, .rank.now .points { color: var(--blue); }
+  .rank.now .reg { color: var(--blue); }
   .order {
+    background: #f5f9fc;
     border-left: 1px solid var(--line);
-    padding: 10px 8px 12px;
+    padding: 14px 10px 16px;
   }
-  .order h2 {
-    margin: 4px 12px 8px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-  }
+  .order h2 { margin: 2px 12px 10px; font-size: 13px; font-weight: 500; color: var(--muted); }
   .order ol { list-style: none; margin: 0; padding: 0; }
   .order li {
     display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-columns: 28px minmax(0, 1fr);
     gap: 8px;
     align-items: center;
-    height: 36px;
-    padding: 0 12px;
-    border-radius: 6px;
+    min-height: 34px;
+    padding: 4px 12px;
+    border-radius: 8px;
     font-size: 14px;
   }
-  .order li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .order li span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
   .order li.wait { color: var(--wait); }
   .order li.done { font-weight: 600; }
   .order li.now {
     background: var(--ice);
     font-weight: 600;
-    box-shadow: inset 3px 0 0 var(--mark);
+    box-shadow: inset 3px 0 0 var(--blue-bright);
   }
+  .order li.now span { color: var(--blue); font-size: 16px; font-weight: 700; }
   .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
   @media (max-width: 800px) {
-    .stage { padding: 16px 12px 32px; }
-    .hero { padding: 20px 16px 18px; }
-    h1 { font-size: 32px; }
-    .meta, .who { flex-wrap: wrap; }
-    .result { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stage { padding: 12px 12px 32px; }
+    .band { align-items: flex-start; flex-direction: column; gap: 10px; padding: 14px 16px; }
+    .figs { width: 100%; justify-content: space-between; }
+    .hero { padding: 18px 16px 0; }
+    h1 { font-size: 36px; }
+    .region { font-size: 16px; }
+    .result { grid-template-columns: 1fr 1fr; margin-left: -16px; margin-right: -16px; }
     .scores { grid-column: 1 / -1; }
-    .score { height: 48px; font-size: 16px; }
-    .stat.sum b { font-size: 36px; }
+    .score { height: 52px; font-size: 18px; }
+    .award, .sum { align-items: flex-start; padding: 14px 16px; }
+    .sum { border-left: 0; border-top: 1px solid var(--line); }
+    .award { border-left: 0; border-top: 1px solid var(--line); }
+    .sum b { font-size: 40px; }
     .split { grid-template-columns: 1fr; }
     .order { border-left: 0; border-top: 1px solid var(--line); }
     .sheet-head, .rank {
-      grid-template-columns: 52px minmax(0, 1fr) 64px 62px;
+      grid-template-columns: 32px minmax(0, 1fr) 72px 68px;
       column-gap: 8px;
       height: auto;
-      min-height: 44px;
-      padding: 8px 12px 8px 10px;
+      min-height: 46px;
+      padding: 8px 12px;
       font-size: 14px;
     }
     .sheet-head { font-size: 12px; }
     .sheet-head span { white-space: nowrap; }
     .nm { white-space: normal; }
-    .rank span:nth-child(2) { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .sheet-head span:nth-child(3),
-    .sheet-head span:nth-child(4),
-    .rank span:nth-child(3),
-    .rank span:nth-child(4) { display: none; }
-    .nm-code {
-      display: inline;
-      margin-left: 6px;
-      color: var(--muted);
-      font-weight: 500;
-      font-size: 12px;
-    }
+    .athlete { flex-wrap: wrap; gap: 4px 8px; }
+    .rank .points { font-size: 15px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .rank { transition: none !important; }
@@ -264,14 +232,20 @@
     <button class="replay" id="replay" type="button">Показать приход результата</button>
   </div>
   <article class="board" aria-labelledby="athlete-name">
-    <div class="hero">
-      <p class="meta">
-        <span>Мужчины, вышка 10 м, предварительный</span>
-        <span class="meta-right">
-          <span id="round">Раунд 5 из 6</span>
-          <span id="seat">Спортсмен 3 из 12</span>
-        </span>
-      </p>
+    <header class="band">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="">
+        <div>
+          <p class="event">Мужчины, вышка 10 м</p>
+          <p class="phase">Предварительный</p>
+        </div>
+      </div>
+      <div class="figs">
+        <p><b>5</b><span>раунд из 6</span></p>
+        <p><b id="seat">3</b><span>спортсмен из 12</span></p>
+      </div>
+    </header>
+    <section class="hero">
       <div class="who">
         <h1 id="athlete-name">Кирилл Козинов</h1>
         <p class="region" id="athlete-region">РОС</p>
@@ -283,23 +257,21 @@
       </p>
       <div class="result">
         <div class="scores" id="scores" aria-label="Оценки судей"></div>
-        <div class="stat">
+        <div class="award">
           <b id="award">57,75</b>
           <span>за прыжок</span>
         </div>
-        <div class="stat sum">
+        <div class="sum">
           <b id="total">307,45</b>
           <span>сумма</span>
         </div>
       </div>
-    </div>
+    </section>
     <div class="split">
       <div role="table" aria-label="Зачёт">
         <div class="sheet-head" role="row">
           <span role="columnheader">Место</span>
           <span role="columnheader">Спортсмен</span>
-          <span role="columnheader">Регион</span>
-          <span></span>
           <span role="columnheader">Сумма</span>
           <span role="columnheader">Отрыв</span>
         </div>
@@ -333,7 +305,7 @@ const START = ["bowshire", "rodriguez", "kozinov", "kiselev", "forsyth", "brown"
 
 const RODRIGUEZ = {
   id: "rodriguez",
-  seat: "Спортсмен 2 из 12",
+  seat: "2",
   code: "307C",
   dd: "КТ 3,4",
   scores: ["8", "8,5", "8,5", "9", "8,5", "8,5", "9"],
@@ -357,7 +329,7 @@ const RODRIGUEZ = {
 
 const KOZINOV = {
   id: "kozinov",
-  seat: "Спортсмен 3 из 12",
+  seat: "3",
   code: "207C",
   dd: "КТ 3,3",
   scores: ["7", "6", "6", "5,5", "5,5", "6", "5,5"],
@@ -436,29 +408,27 @@ function paint(state, animate) {
     line.dataset.id = id;
     line.setAttribute("role", "row");
     const place = document.createElement("span");
+    place.className = "place";
     place.setAttribute("role", "cell");
     place.textContent = String(index + 1);
     const athlete = document.createElement("span");
     athlete.setAttribute("role", "cell");
+    athlete.className = "athlete";
     const nm = document.createElement("span");
     nm.className = "nm";
     nm.textContent = PEOPLE[id][0];
-    const nmCode = document.createElement("span");
-    nmCode.className = "nm-code";
-    nmCode.textContent = PEOPLE[id][1];
-    athlete.append(nm, nmCode);
     const region = document.createElement("span");
-    region.setAttribute("role", "cell");
+    region.className = "reg";
     region.textContent = PEOPLE[id][1];
-    const spacer = document.createElement("span");
-    spacer.setAttribute("role", "cell");
+    athlete.append(nm, region);
     const sum = document.createElement("span");
+    sum.className = "points";
     sum.setAttribute("role", "cell");
     sum.textContent = total;
     const diff = document.createElement("span");
     diff.setAttribute("role", "cell");
     diff.textContent = gap;
-    line.append(place, athlete, region, spacer, sum, diff);
+    line.append(place, athlete, sum, diff);
     ranksEl.append(line);
   });
   paintOrder(state.id);
@@ -476,7 +446,7 @@ function paint(state, animate) {
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       rows.forEach((row) => {
-        row.style.transition = "transform 320ms cubic-bezier(.2, .7, .2, 1)";
+        row.style.transition = "transform 420ms cubic-bezier(.2, .8, .2, 1)";
         row.style.transform = "translateY(0)";
       });
     });
@@ -490,7 +460,7 @@ replay.addEventListener("click", async () => {
   paint(RODRIGUEZ, false);
   await new Promise((resolve) => setTimeout(resolve, reduced ? 0 : 700));
   paint(KOZINOV, !reduced);
-  await new Promise((resolve) => setTimeout(resolve, reduced ? 0 : 360));
+  await new Promise((resolve) => setTimeout(resolve, reduced ? 0 : 460));
   replay.disabled = false;
 });
 </script>
