@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live-табло</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f7f8;
+    --paper: #fff;
+    --ink: #1c2b33;
+    --muted: #5c6b73;
+    --wait: #4f5d64;
+    --line: #e4eaec;
+    --cell: #f2f5f6;
+    --ice: #e5f6f8;
+    --mark: #1aa35a;
+    --focus: #0e7c66;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: Roboto, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  button { font-family: inherit; }
+  .stage {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+  }
+  .tools {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+  }
+  .replay {
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #cfe8dc;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--focus);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .replay:hover { background: #f3fbf7; }
+  .replay:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .replay:disabled { color: #8aa399; cursor: default; background: var(--paper); }
+  .board {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(28, 43, 51, 0.06);
+    overflow: hidden;
+  }
+  .hero { padding: 28px 32px 24px; }
+  .meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .meta-right { display: flex; gap: 20px; white-space: nowrap; }
+  .who {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .region {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .dive {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 8px 0 0;
+    font-size: 18px;
+  }
+  .dive b { font-weight: 600; }
+  .dive span { color: var(--muted); }
+  .result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 20px;
+    align-items: end;
+    margin-top: 22px;
+  }
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .score {
+    height: 64px;
+    display: grid;
+    place-items: center;
+    background: var(--cell);
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .stat { text-align: right; min-width: 92px; }
+  .stat b {
+    display: block;
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
+  .stat.sum b {
+    font-size: 46px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .stat span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 248px;
+    border-top: 1px solid var(--line);
+  }
+  .sheet-head, .rank {
+    display: grid;
+    grid-template-columns: 48px 220px 64px minmax(16px, 1fr) 92px 84px;
+    align-items: center;
+    column-gap: 12px;
+    padding: 0 20px 0 16px;
+  }
+  .sheet-head {
+    height: 36px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .sheet-head span:nth-child(n + 5),
+  .rank span:nth-child(n + 5) { text-align: right; }
+  .nm { white-space: nowrap; }
+  .nm-code { display: none; }
+  .rank {
+    position: relative;
+    height: 42px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums lining-nums;
+    background: var(--paper);
+  }
+  .rank.wait { color: var(--wait); }
+  .rank.done { font-weight: 600; }
+  .rank.now {
+    z-index: 1;
+    background: var(--ice);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--mark);
+  }
+  .order {
+    border-left: 1px solid var(--line);
+    padding: 10px 8px 12px;
+  }
+  .order h2 {
+    margin: 4px 12px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .order ol { list-style: none; margin: 0; padding: 0; }
+  .order li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .order li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .order li.wait { color: var(--wait); }
+  .order li.done { font-weight: 600; }
+  .order li.now {
+    background: var(--ice);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--mark);
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 800px) {
+    .stage { padding: 16px 12px 32px; }
+    .hero { padding: 20px 16px 18px; }
+    h1 { font-size: 32px; }
+    .meta, .who { flex-wrap: wrap; }
+    .result { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .scores { grid-column: 1 / -1; }
+    .score { height: 48px; font-size: 16px; }
+    .stat.sum b { font-size: 36px; }
+    .split { grid-template-columns: 1fr; }
+    .order { border-left: 0; border-top: 1px solid var(--line); }
+    .sheet-head, .rank {
+      grid-template-columns: 52px minmax(0, 1fr) 64px 62px;
+      column-gap: 8px;
+      height: auto;
+      min-height: 44px;
+      padding: 8px 12px 8px 10px;
+      font-size: 14px;
+    }
+    .sheet-head { font-size: 12px; }
+    .sheet-head span { white-space: nowrap; }
+    .nm { white-space: normal; }
+    .rank span:nth-child(2) { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .sheet-head span:nth-child(3),
+    .sheet-head span:nth-child(4),
+    .rank span:nth-child(3),
+    .rank span:nth-child(4) { display: none; }
+    .nm-code {
+      display: inline;
+      margin-left: 6px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rank { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="tools">
+    <button class="replay" id="replay" type="button">Показать приход результата</button>
+  </div>
+  <article class="board" aria-labelledby="athlete-name">
+    <div class="hero">
+      <p class="meta">
+        <span>Мужчины, вышка 10 м, предварительный</span>
+        <span class="meta-right">
+          <span id="round">Раунд 5 из 6</span>
+          <span id="seat">Спортсмен 3 из 12</span>
+        </span>
+      </p>
+      <div class="who">
+        <h1 id="athlete-name">Кирилл Козинов</h1>
+        <p class="region" id="athlete-region">РОС</p>
+      </div>
+      <p class="dive">
+        <b id="code">207C</b>
+        <span id="height">10 м</span>
+        <span id="dd">КТ 3,3</span>
+      </p>
+      <div class="result">
+        <div class="scores" id="scores" aria-label="Оценки судей"></div>
+        <div class="stat">
+          <b id="award">57,75</b>
+          <span>за прыжок</span>
+        </div>
+        <div class="stat sum">
+          <b id="total">307,45</b>
+          <span>сумма</span>
+        </div>
+      </div>
+    </div>
+    <div class="split">
+      <div role="table" aria-label="Зачёт">
+        <div class="sheet-head" role="row">
+          <span role="columnheader">Место</span>
+          <span role="columnheader">Спортсмен</span>
+          <span role="columnheader">Регион</span>
+          <span></span>
+          <span role="columnheader">Сумма</span>
+          <span role="columnheader">Отрыв</span>
+        </div>
+        <div id="ranks"></div>
+      </div>
+      <aside class="order">
+        <h2>Стартовый порядок</h2>
+        <ol id="order"></ol>
+      </aside>
+    </div>
+  </article>
+  <p class="sr" id="live" aria-live="polite"></p>
+</div>
+<script>
+const PEOPLE = {
+  bowshire: ["Джаксон Боушир", "АВС"],
+  rodriguez: ["Хорхе Родригес", "ИСП"],
+  kozinov: ["Кирилл Козинов", "РОС"],
+  kiselev: ["Мирослав Киселев", "РОС"],
+  forsyth: ["Арчи Форсайт", "АВС"],
+  brown: ["Нейтан Браун", "НЗЛ"],
+  tessier: ["Бенджамин Тессье", "КАН"],
+  ternovoi: ["Руслан Терновой", "РОС"],
+  brackley: ["Хейден Брэкли", "АВС"],
+  mercieca: ["Джона Мерсьека", "АВС"],
+  makarar: ["Зафар Макарар", "АВС"],
+  rousseau: ["Кассиэль Руссо", "АВС"]
+};
+
+const START = ["bowshire", "rodriguez", "kozinov", "kiselev", "forsyth", "brown", "tessier", "ternovoi", "brackley", "mercieca", "makarar", "rousseau"];
+
+const RODRIGUEZ = {
+  id: "rodriguez",
+  seat: "Спортсмен 2 из 12",
+  code: "307C",
+  dd: "КТ 3,4",
+  scores: ["8", "8,5", "8,5", "9", "8,5", "8,5", "9"],
+  award: "86,70",
+  total: "381,05",
+  rows: [
+    ["rodriguez", "381,05", "0,00", "now"],
+    ["rousseau", "328,60", "−52,45", "wait"],
+    ["kiselev", "268,40", "−112,65", "wait"],
+    ["mercieca", "265,10", "−115,95", "wait"],
+    ["tessier", "261,20", "−119,85", "wait"],
+    ["bowshire", "259,65", "−121,40", "done"],
+    ["kozinov", "249,70", "−131,35", "wait"],
+    ["ternovoi", "232,90", "−148,15", "wait"],
+    ["brackley", "227,80", "−153,25", "wait"],
+    ["makarar", "215,60", "−165,45", "wait"],
+    ["forsyth", "213,10", "−167,95", "wait"],
+    ["brown", "192,55", "−188,50", "wait"]
+  ]
+};
+
+const KOZINOV = {
+  id: "kozinov",
+  seat: "Спортсмен 3 из 12",
+  code: "207C",
+  dd: "КТ 3,3",
+  scores: ["7", "6", "6", "5,5", "5,5", "6", "5,5"],
+  award: "57,75",
+  total: "307,45",
+  rows: [
+    ["rodriguez", "381,05", "0,00", "done"],
+    ["rousseau", "328,60", "−52,45", "wait"],
+    ["kozinov", "307,45", "−73,60", "now"],
+    ["kiselev", "268,40", "−112,65", "wait"],
+    ["mercieca", "265,10", "−115,95", "wait"],
+    ["tessier", "261,20", "−119,85", "wait"],
+    ["bowshire", "259,65", "−121,40", "done"],
+    ["ternovoi", "232,90", "−148,15", "wait"],
+    ["brackley", "227,80", "−153,25", "wait"],
+    ["makarar", "215,60", "−165,45", "wait"],
+    ["forsyth", "213,10", "−167,95", "wait"],
+    ["brown", "192,55", "−188,50", "wait"]
+  ]
+};
+
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ranksEl = document.getElementById("ranks");
+const orderEl = document.getElementById("order");
+const scoresEl = document.getElementById("scores");
+const live = document.getElementById("live");
+const replay = document.getElementById("replay");
+
+function tops() {
+  const map = new Map();
+  ranksEl.querySelectorAll(".rank").forEach((row) => {
+    map.set(row.dataset.id, row.getBoundingClientRect().top);
+  });
+  return map;
+}
+
+function paintOrder(currentId) {
+  const done = new Set(["bowshire"]);
+  if (currentId !== "rodriguez") done.add("rodriguez");
+  orderEl.replaceChildren();
+  START.forEach((id, index) => {
+    const li = document.createElement("li");
+    const tone = id === currentId ? "now" : done.has(id) ? "done" : "wait";
+    li.className = tone;
+    li.dataset.id = id;
+    const num = document.createElement("span");
+    num.textContent = String(index + 1);
+    li.append(num, document.createTextNode(PEOPLE[id][0]));
+    orderEl.append(li);
+  });
+}
+
+function paint(state, animate) {
+  const before = animate ? tops() : null;
+  document.getElementById("seat").textContent = state.seat;
+  const person = PEOPLE[state.id];
+  document.getElementById("athlete-name").textContent = person[0];
+  document.getElementById("athlete-region").textContent = person[1];
+  document.getElementById("code").textContent = state.code;
+  document.getElementById("dd").textContent = state.dd;
+  document.getElementById("award").textContent = state.award;
+  document.getElementById("total").textContent = state.total;
+  scoresEl.replaceChildren();
+  state.scores.forEach((value) => {
+    const cell = document.createElement("div");
+    cell.className = "score";
+    cell.textContent = value;
+    scoresEl.append(cell);
+  });
+
+  ranksEl.replaceChildren();
+  state.rows.forEach((row, index) => {
+    const [id, total, gap, tone] = row;
+    const line = document.createElement("div");
+    line.className = "rank " + tone;
+    line.dataset.id = id;
+    line.setAttribute("role", "row");
+    const place = document.createElement("span");
+    place.setAttribute("role", "cell");
+    place.textContent = String(index + 1);
+    const athlete = document.createElement("span");
+    athlete.setAttribute("role", "cell");
+    const nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = PEOPLE[id][0];
+    const nmCode = document.createElement("span");
+    nmCode.className = "nm-code";
+    nmCode.textContent = PEOPLE[id][1];
+    athlete.append(nm, nmCode);
+    const region = document.createElement("span");
+    region.setAttribute("role", "cell");
+    region.textContent = PEOPLE[id][1];
+    const spacer = document.createElement("span");
+    spacer.setAttribute("role", "cell");
+    const sum = document.createElement("span");
+    sum.setAttribute("role", "cell");
+    sum.textContent = total;
+    const diff = document.createElement("span");
+    diff.setAttribute("role", "cell");
+    diff.textContent = gap;
+    line.append(place, athlete, region, spacer, sum, diff);
+    ranksEl.append(line);
+  });
+  paintOrder(state.id);
+  live.textContent = person[0] + ", " + state.code + ", сумма " + state.total;
+
+  if (!before) return;
+  const after = tops();
+  const rows = [...ranksEl.querySelectorAll(".rank")];
+  rows.forEach((row) => {
+    const dy = (before.get(row.dataset.id) ?? 0) - (after.get(row.dataset.id) ?? 0);
+    if (!dy) return;
+    row.style.transition = "none";
+    row.style.transform = "translateY(" + dy + "px)";
+  });
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      rows.forEach((row) => {
+        row.style.transition = "transform 320ms cubic-bezier(.2, .7, .2, 1)";
+        row.style.transform = "translateY(0)";
+      });
+    });
+  });
+}
+
+paint(KOZINOV, false);
+
+replay.addEventListener("click", async () => {
+  replay.disabled = true;
+  paint(RODRIGUEZ, false);
+  await new Promise((resolve) => setTimeout(resolve, reduced ? 0 : 700));
+  paint(KOZINOV, !reduced);
+  await new Promise((resolve) => setTimeout(resolve, reduced ? 0 : 360));
+  replay.disabled = false;
+});
+</script>
+</body>
+</html>
