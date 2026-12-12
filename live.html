@@ -5,188 +5,274 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live-табло</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #d5e0ea;
-    --plate: #0f4d82;
-    --tile: #1b6aab;
-    --foam: #d7e8f5;
     --paper: #fff;
-    --ink: #16324a;
-    --blue: #1868a8;
-    --bright: #3182ce;
-    --muted: #4e6474;
-    --wait: #5c7182;
-    --line: #d5e3ee;
-    --ice: #e7f3fb;
+    --page: #f9fafc;
+    --ink: #203d50;
+    --body: #355a72;
+    --quiet: #49687b;
+    --faint: #3c7287;
+    --wait: #6d8796;
+    --line: #d5e2ea;
+    --rule: #b7d1df;
+    --tick: #87a7b5;
+    --card-line: #749bad;
+    --card: #f7fcfd;
+    --inset: #e0edf3;
+    --leg: #d7e8ef;
+    --ice-top: #f3fbfd;
+    --ice-bot: #eaf5fa;
+    --now: #e2eff5;
+    --link: #1c6086;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font-family: Roboto, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.4; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Roboto, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
   button { font-family: inherit; }
-  .stage { max-width: 1180px; margin: 0 auto; padding: 20px 24px 56px; }
-  .tools { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+  :focus-visible { outline: 2px solid #176a9b; outline-offset: 3px; }
+  .stage { width: min(1120px, calc(100% - 32px)); margin: 20px auto 48px; }
+  .tools { display: flex; justify-content: flex-end; margin-bottom: 8px; }
   .replay {
-    height: 40px; padding: 0 4px; border: 0; background: transparent;
-    color: var(--blue); font-size: 14px; font-weight: 500; cursor: pointer;
+    height: 36px; padding: 0; border: 0; background: transparent;
+    color: var(--link); font-size: 14px; font-weight: 500; cursor: pointer;
+    text-underline-offset: 0.21em;
   }
   .replay:hover { text-decoration: underline; }
-  .replay:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-  .replay:disabled { color: #8aa4b8; cursor: default; text-decoration: none; }
+  .replay:disabled { color: #8aa4b6; cursor: default; text-decoration: none; }
+
   .board {
     background: var(--paper);
-    border-radius: 18px;
+    border: 1px solid #dce9ef;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 22px 50px rgba(22, 50, 74, 0.12);
   }
+
   .mast {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 8px 18px;
-    align-items: center;
-    padding: 16px 22px 14px;
-    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 28px 18px;
   }
-  .brand { display: flex; align-items: center; gap: 12px; grid-row: 1 / span 2; }
-  .brand img { width: 22px; height: 30px; }
-  .meet { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-  .when { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: flex-end; }
-  .facts p { margin: 0; }
-  .facts span { display: block; color: var(--muted); font-size: 12px; }
-  .facts b { font-weight: 600; font-size: 15px; }
-  .plate { background: var(--plate); color: #fff; padding: 18px 22px 20px; }
-  .plate-meta { display: flex; justify-content: space-between; gap: 16px; color: var(--foam); font-size: 15px; }
-  .plate-meta b {
-    color: #fff;
-    font-family: "Roboto Condensed", Roboto, sans-serif;
-    font-size: 22px;
+  .brand { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
+  .brand > div { min-width: 0; }
+  .brand svg { width: 20px; height: 28px; flex: none; margin-top: 2px; }
+  .kicker { margin: 0; color: var(--quiet); font-size: 13px; font-weight: 500; }
+  .event {
+    margin: 3px 0 0;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .when { margin: 4px 0 0; color: var(--quiet); font-size: 14px; }
+  .facts {
+    margin: 2px 0 0;
+    color: var(--body);
+    font-size: 15px;
+    font-weight: 500;
+    text-align: right;
+    line-height: 1.45;
+  }
+
+  .who {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    gap: 18px 22px;
+    align-items: center;
+    padding: 6px 28px 8px;
+  }
+  .portrait {
+    width: 84px; height: 104px; position: relative;
+    background:
+      linear-gradient(var(--tick), var(--tick)) 0 0 / 14px 1px no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 0 0 / 1px 14px no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 100% 0 / 14px 1px no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 100% 0 / 1px 14px no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 0 100% / 14px 1px no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 0 100% / 1px 14px no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 100% 100% / 14px 1px no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 100% 100% / 1px 14px no-repeat;
+    display: grid; place-items: center;
+  }
+  .portrait svg { width: 52px; height: 72px; }
+  h1 { margin: 0; font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; color: var(--ink); }
+  h1 .sur { display: block; font-size: 40px; }
+  h1 .given { display: block; margin-top: 2px; font-size: 22px; font-weight: 500; color: var(--body); letter-spacing: -0.02em; }
+  .hero-region {
+    display: flex; align-items: center; gap: 8px;
+    margin: 8px 0 0; color: var(--quiet); font-size: 15px; font-weight: 500;
+  }
+  .round {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px 12px;
+    margin: 0;
+    justify-items: start;
+    color: var(--quiet);
+    font-size: 13px;
     font-weight: 500;
   }
-  .who { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
-  .avatar {
-    width: 72px; height: 88px; flex: none; border-radius: 10px;
-    background: #0c3e68; display: grid; place-items: center;
+  .round b { color: var(--ink); font-size: 18px; font-weight: 500; }
+
+  .dive { padding: 16px 28px 20px; }
+  .rule {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0; color: var(--body); font-size: 15px; font-weight: 500; line-height: 1.3;
   }
-  .avatar svg { width: 40px; height: 52px; }
-  h1 { margin: 0; font-family: "Roboto Condensed", Roboto, sans-serif; font-weight: 500; letter-spacing: -0.03em; line-height: 0.92; }
-  h1 .sur { display: block; font-size: 52px; }
-  h1 .given { display: block; margin-top: 2px; font-size: 28px; font-weight: 500; }
-  .hero-region { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; color: var(--foam); font-size: 16px; font-weight: 500; }
-  .dive { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: 16px 0 0; }
-  .dive-kicker { margin: 0; color: var(--foam); font-size: 14px; }
-  .dive-kicker b { color: #fff; font-size: 22px; letter-spacing: -0.02em; margin-left: 6px; }
-  .dive-name { margin: 0; font-size: 18px; }
-  .dive-meta { margin: 0; color: var(--foam); font-size: 16px; }
-  .dive-meta span + span { margin-left: 16px; }
+  .rule::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .dive-name { margin: 8px 0 0; color: var(--ink); font-size: 18px; font-weight: 500; letter-spacing: -0.015em; }
+  .dive-meta { margin: 4px 0 0; color: var(--quiet); font-size: 15px; font-weight: 500; }
+
+  .judging {
+    padding: 18px 28px 22px;
+    background: linear-gradient(180deg, var(--ice-top), var(--ice-bot));
+    border-top: 1px solid #d7e8ef;
+  }
   .result {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-top: 14px;
+  }
+  .scores {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 20px;
-    align-items: end;
-    margin-top: 16px;
+    grid-template-columns: repeat(7, 72px);
+    gap: 10px;
+    min-width: 0;
+    padding-bottom: 14px;
   }
-  .scores { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
   .score {
-    height: 78px; border-radius: 12px; background: var(--tile);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 68px;
+    padding-top: 10px;
+    color: #2e5672;
+    background: var(--card);
+    border: 1.5px solid var(--card-line);
+    border-radius: 8px;
+    box-shadow: inset 0 -3px 0 var(--inset);
   }
-  .score i { font-style: normal; color: var(--foam); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; }
-  .score b {
-    font-family: "Roboto Condensed", Roboto, sans-serif;
-    font-size: 28px; font-weight: 500; line-height: 1;
-    font-variant-numeric: tabular-nums lining-nums;
+  .score i {
+    position: absolute; top: 6px; left: 8px;
+    font-style: normal; font-weight: 400; font-size: 11px; color: var(--faint); letter-spacing: 0.02em;
   }
-  .marks { display: flex; align-items: baseline; gap: 18px; padding: 0 4px 6px; }
-  .marks b {
-    font-family: "Roboto Condensed", Roboto, sans-serif;
-    font-weight: 500; line-height: 0.85; letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums lining-nums;
+  .score b { font-size: 26px; font-weight: 500; line-height: 1; }
+  .score::after {
+    content: "";
+    position: absolute; top: 100%; left: 50%;
+    width: 7px; height: 11px; margin-left: -3.5px;
+    border: 1px solid var(--card-line);
+    border-radius: 0 0 3px 3px;
+    background: var(--leg);
   }
-  #award { font-size: 32px; }
-  #total { font-size: 56px; }
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) 232px; }
+  .totals { display: grid; grid-template-columns: auto auto; column-gap: 18px; row-gap: 2px; align-items: baseline; margin-bottom: 14px; }
+  .totals span { color: #476776; font-size: 13px; font-weight: 500; }
+  .totals strong { font-weight: 500; text-align: right; }
+  #award { font-size: 26px; color: #36586e; }
+  #total { font-size: 40px; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
+
+  .lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 248px;
+    gap: 8px 32px;
+    padding: 20px 28px 24px;
+  }
   .sheet-head, .rank {
     display: grid;
-    grid-template-columns: 48px minmax(140px, 1fr) 220px 88px 84px;
-    align-items: center;
+    grid-template-columns: 56px minmax(140px, 1fr) 220px 84px 80px;
     column-gap: 10px;
-    padding: 0 16px 0 14px;
+    align-items: center;
+    padding: 0 8px;
   }
   .sheet-head {
-    height: 36px; color: var(--muted); font-size: 13px; font-weight: 500;
+    height: 32px; margin-top: 8px;
+    color: var(--quiet); font-size: 13px; font-weight: 500;
     border-bottom: 1px solid var(--line);
   }
-  .sheet-head span:nth-child(n + 4),
-  .rank span:nth-child(n + 4) { text-align: right; }
+  .sheet-head span:nth-child(n + 4) { text-align: right; }
   .rank {
-    position: relative; min-height: 48px; height: 48px;
-    font-size: 15px; font-variant-numeric: tabular-nums lining-nums;
-    background: var(--paper); border-bottom: 1px solid #eef3f7;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
   }
+  .rank .place { color: var(--faint); font-size: 14px; }
   .athlete { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-  .athlete .sur { font-weight: 600; }
+  .athlete span:last-child { min-width: 0; }
+  .athlete .sur { font-weight: 500; }
   .regcell { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .flag { width: 22px; height: 15px; flex: none; display: block; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(22, 50, 74, 0.18); }
-  .flag svg { display: block; width: 22px; height: 15px; }
-  .reg-name { font-size: 13px; line-height: 1.2; }
-  .rank .place { font-size: 18px; font-weight: 500; }
-  .rank .points { font-size: 18px; font-weight: 600; }
+  .reg-name { min-width: 0; }
+  .flag { width: 20px; height: 14px; flex: none; display: block; box-shadow: inset 0 0 0 1px rgba(32, 61, 80, 0.18); }
+  .flag svg { display: block; width: 20px; height: 14px; }
+  .reg-name { font-size: 14px; color: var(--body); }
+  .points, .gap { text-align: right; font-weight: 500; }
+  .gap { color: var(--quiet); font-weight: 400; }
   .rank.wait { color: var(--wait); }
-  .rank.wait .sur, .rank.wait .points { font-weight: 500; }
-  .rank.done .sur { font-weight: 700; }
-  .rank.now {
-    z-index: 1; background: var(--ice); font-weight: 600;
-    box-shadow: inset 4px 0 0 var(--bright);
-  }
-  .rank.now .place, .rank.now .points { color: var(--blue); }
-  .order { background: #f5f9fc; border-left: 1px solid var(--line); padding: 12px 8px 14px; }
-  .order h2 { margin: 2px 10px 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
-  .order ol { list-style: none; margin: 0; padding: 0; }
+  .rank.wait .sur, .rank.wait .reg-name, .rank.wait .points { font-weight: 400; color: var(--wait); }
+  .rank.now { background: var(--now); }
+  .rank.now .place { color: var(--link); }
+  .order { list-style: none; margin: 8px 0 0; padding: 0; }
   .order li {
-    display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px;
-    align-items: center; min-height: 32px; padding: 3px 10px; border-radius: 8px; font-size: 14px;
+    display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px;
+    align-items: baseline; min-height: 34px; padding: 6px 8px;
+    border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink);
   }
-  .order li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .order li span { color: var(--faint); font-size: 13px; }
   .order li.wait { color: var(--wait); }
-  .order li.done { font-weight: 600; }
-  .order li.now { background: var(--ice); font-weight: 600; box-shadow: inset 3px 0 0 var(--bright); }
-  .order li.now span { color: var(--blue); font-weight: 700; }
+  .order li.done { font-weight: 500; }
+  .order li.now { background: var(--now); font-weight: 500; }
+  .order li.now span { color: var(--link); }
   .sr {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-  @media (max-width: 800px) {
-    .stage { padding: 12px 12px 32px; }
-    .mast { grid-template-columns: 1fr; }
-    .brand { grid-row: auto; }
-    .facts { justify-content: flex-start; }
-    .plate { padding: 14px; }
-    h1 .sur { font-size: 36px; }
-    h1 .given { font-size: 22px; }
-    .result { grid-template-columns: 1fr; gap: 12px; }
-    .scores { gap: 4px; }
-    .score { height: 54px; border-radius: 8px; }
-    .score i { font-size: 10px; }
+
+  @media (max-width: 860px) {
+    .stage { width: min(100% - 16px, 1120px); margin-top: 10px; }
+    .mast, .who, .dive, .judging, .lower { padding-left: 16px; padding-right: 16px; }
+    .tools { justify-content: flex-start; }
+    .event { font-size: 16px; }
+    .mast { flex-direction: column; gap: 10px; }
+    .facts { text-align: left; }
+    .who { grid-template-columns: 64px minmax(0, 1fr); }
+    .portrait { width: 64px; height: 80px; }
+    .portrait svg { width: 40px; height: 56px; }
+    .round { grid-column: 1 / -1; justify-items: start; }
+    h1 .sur { font-size: 30px; }
+    h1 .given { font-size: 18px; }
+    .result { flex-direction: column; align-items: stretch; gap: 16px; }
+    .scores { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; }
+    .totals { align-self: end; }
+    .score { height: 52px; border-radius: 6px; }
     .score b { font-size: 16px; }
-    .marks { justify-content: flex-end; }
-    #total { font-size: 44px; }
-    .split { grid-template-columns: 1fr; }
-    .order { border-left: 0; border-top: 1px solid var(--line); }
+    .score i { font-size: 9px; top: 4px; left: 4px; }
+    .totals { margin-bottom: 10px; justify-self: end; }
+    #total { font-size: 32px; }
+    .lower { grid-template-columns: 1fr; }
     .sheet-head, .rank {
-      grid-template-columns: 28px minmax(0, 1fr) 62px 54px;
-      column-gap: 6px; height: auto; min-height: 58px; padding: 6px 8px; font-size: 13px;
+      grid-template-columns: 48px minmax(0, 1fr) 64px 58px;
+      column-gap: 6px; padding: 0 4px;
     }
-    .sheet-head { font-size: 11px; }
     .sheet-head span:nth-child(3) { display: none; }
+    .rank { min-height: 56px; align-items: center; }
     .rank .place { grid-column: 1; grid-row: 1 / span 2; }
     .rank .athlete { grid-column: 2; grid-row: 1; }
     .rank .regcell { grid-column: 2; grid-row: 2; }
     .rank .points { grid-column: 3; grid-row: 1 / span 2; }
     .rank .gap { grid-column: 4; grid-row: 1 / span 2; }
     .reg-name { font-size: 12px; }
-    .rank .points { font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .rank { transition: none !important; }
@@ -201,63 +287,71 @@
   <article class="board" aria-labelledby="surname">
     <header class="mast">
       <div class="brand">
-        <img src="assets/logo.svg" alt="">
+        <svg viewBox="0 0 23 32" aria-hidden="true">
+          <path fill="#355a72" fill-rule="evenodd" d="M10.9594 0V12.492H16.0565V8.8237C16.0715 7.66237 15.8533 6.51005 15.4153 5.43646C14.9772 4.36287 14.3284 3.39034 13.508 2.57771L10.9594 0ZM7.0386 5.73045C6.46851 5.15321 5.74195 4.75997 4.95084 4.60048C4.15973 4.44098 3.33963 4.5224 2.59428 4.83443C1.84894 5.14647 1.21184 5.67509 0.763589 6.35343C0.315339 7.03177 0.076079 7.82934 0.076079 8.64524C0.076079 9.46115 0.315339 10.2587 0.763589 10.9371C1.21184 11.6154 1.84894 12.144 2.59428 12.4561C3.33963 12.7681 4.15973 12.8495 4.95084 12.69C5.74195 12.5305 6.46851 12.1373 7.0386 11.56C7.80237 10.7867 8.23139 9.73833 8.23139 8.64524C8.23139 7.55216 7.80237 6.50378 7.0386 5.73045ZM10.4497 30.9523L1.7651 22.1881C1.19512 21.6232 0.744768 20.947 0.441444 20.2004C0.138119 19.4539 -0.0118287 18.6527 0.000728249 17.8457V14.574H15.488C16.4186 14.5631 17.3417 14.7438 18.2011 15.1051C19.0605 15.4665 19.8383 16.0009 20.487 16.6758L22.5455 18.7578H16.0565V28.6721C16.0598 29.3306 15.8688 29.9751 15.5081 30.5234C15.1473 31.0716 14.6332 31.4985 14.0313 31.7497C13.4294 32.0009 12.7672 32.0648 12.1292 31.9334C11.4913 31.8019 10.9065 31.4811 10.4497 31.0118V30.9523ZM10.9594 18.7578H6.41127L10.9594 23.3382V18.7578Z"/>
+        </svg>
         <div>
-          <p class="meet">Суперфинал</p>
-          <p class="when">12 декабря 2026, 10:46</p>
+          <p class="kicker">Суперфинал</p>
+          <p class="event">Мужчины · Вышка 10 м · Предварительный</p>
+          <p class="when">12 декабря 2026, 10:46 · Южно-Сахалинск</p>
         </div>
-      </div>
-      <div class="facts">
-        <p><span>Возраст</span><b>Мужчины</b></p>
-        <p><span>Дисциплина</span><b>Вышка 10 м</b></p>
-        <p><span>Этап</span><b>Предварительный</b></p>
-        <p><span>Место</span><b>Южно-Сахалинск</b></p>
       </div>
     </header>
-    <section class="plate">
-      <div class="plate-meta">
-        <p>Раунд <b>5</b> из 6</p>
-        <p>Спортсмен <b id="seat">3</b> из 12</p>
+
+    <section class="who">
+      <div class="portrait" aria-hidden="true">
+        <svg viewBox="0 0 48 72" fill="none">
+          <circle cx="24" cy="12" r="4" stroke="#6d8ea3" stroke-width="1.15"/>
+          <path d="M24 16v3.2M17.2 23.2c1.8-3 4.2-4.4 6.8-4.4s5 1.4 6.8 4.4" stroke="#6d8ea3" stroke-width="1.15" stroke-linecap="round"/>
+          <path d="M19 22.2 15 9.2M29 22.2 33 9.2" stroke="#6d8ea3" stroke-width="1.15" stroke-linecap="round"/>
+          <path d="M18.6 25.2c0 9 .8 16 5.4 19.6 4.6-3.6 5.4-10.6 5.4-19.6" stroke="#6d8ea3" stroke-width="1.15" stroke-linecap="round"/>
+          <path d="M22 45 20.2 62M26 45 27.8 62" stroke="#6d8ea3" stroke-width="1.15" stroke-linecap="round"/>
+        </svg>
       </div>
-      <div class="who">
-        <div class="avatar" aria-hidden="true">
-          <svg viewBox="0 0 40 52" fill="none">
-            <circle cx="20" cy="14" r="8" fill="#d7e8f5"/>
-            <path d="M6 48c2-14 8-20 14-20s12 6 14 20" fill="#d7e8f5"/>
-          </svg>
-        </div>
-        <div>
-          <h1><span class="sur" id="surname">Козинов</span><span class="given" id="given">Кирилл</span></h1>
-          <p class="hero-region" id="athlete-region"></p>
-        </div>
+      <div>
+        <h1><span class="sur" id="surname">Козинов</span><span class="given" id="given">Кирилл</span></h1>
+        <p class="hero-region" id="athlete-region"></p>
       </div>
-      <div class="dive">
-        <p class="dive-kicker">Прыжок <b id="code">207C</b></p>
-        <p class="dive-name" id="dive-name">Назад, 3,5 оборота, группировка</p>
-        <p class="dive-meta"><span id="height">10 м</span><span id="dd">КТ 3,3</span></p>
-      </div>
+      <p class="round">
+        <span>Раунд</span><b>5 из 6</b>
+        <span>Спортсмен</span><b><span id="seat">3</span> из 12</b>
+      </p>
+    </section>
+
+    <section class="dive">
+      <h2 class="rule">Прыжок · <span id="code">207C</span></h2>
+      <p class="dive-name" id="dive-name">Назад, 3,5 оборота, группировка</p>
+      <p class="dive-meta"><span id="height">10 м</span> · <span id="dd">КТ 3,3</span></p>
+    </section>
+
+    <section class="judging">
+      <h2 class="rule">Оценки судей</h2>
       <div class="result">
         <div class="scores" id="scores" aria-label="Оценки судей"></div>
-        <div class="marks" aria-label="Баллы за прыжок и сумма">
-          <b id="award">57,75</b>
-          <b id="total">307,45</b>
+        <div class="totals" aria-label="Баллы за прыжок и сумма">
+          <span>За прыжок</span><strong id="award">57,75</strong>
+          <span>Сумма</span><strong id="total">307,45</strong>
         </div>
       </div>
     </section>
-    <div class="split">
-      <div role="table" aria-label="Зачёт">
-        <div class="sheet-head" role="row">
-          <span role="columnheader">Место</span>
-          <span role="columnheader">Спортсмен</span>
-          <span role="columnheader">Регион</span>
-          <span role="columnheader">Сумма</span>
-          <span role="columnheader">Отрыв</span>
+
+    <div class="lower">
+      <section>
+        <h2 class="rule">Зачёт</h2>
+        <div role="table" aria-label="Зачёт">
+          <div class="sheet-head" role="row">
+            <span role="columnheader">Место</span>
+            <span role="columnheader">Спортсмен</span>
+            <span role="columnheader">Регион</span>
+            <span role="columnheader">Сумма</span>
+            <span role="columnheader">Отрыв</span>
+          </div>
+          <div id="ranks"></div>
         </div>
-        <div id="ranks"></div>
-      </div>
-      <aside class="order">
-        <h2>Стартовый порядок</h2>
-        <ol id="order"></ol>
+      </section>
+      <aside>
+        <h2 class="rule">Стартовый порядок</h2>
+        <ol class="order" id="order"></ol>
       </aside>
     </div>
   </article>
@@ -382,7 +476,7 @@ function paintOrder(currentId) {
     const tone = id === currentId ? "now" : done.has(id) ? "done" : "wait";
     li.className = tone;
     const num = document.createElement("span");
-    num.textContent = String(index + 1);
+    num.textContent = String(index + 1).padStart(2, "0");
     li.append(num, document.createTextNode(personName(id)));
     orderEl.append(li);
   });
