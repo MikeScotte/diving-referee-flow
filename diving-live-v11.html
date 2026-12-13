@@ -82,6 +82,7 @@ h1{font-size:clamp(20px,min(1.76vw,3dvh),31px);line-height:1.18;font-weight:650;
 .details span{gap:6px}
 .details>span:first-child{gap:9px;color:#fff}
 .details i{width:1px;height:1em;background:#bee2ff50}
+.details .turn-side{display:none}
 .details b{color:#fff;font-weight:600}
 .flag{width:clamp(19px,1.52vw,25px);height:auto;border-radius:2px;box-shadow:0 0 0 1px #48649520;flex:none}
 .details .flag{width:1.51em;box-shadow:0 0 0 1px #ffffff42}
@@ -827,7 +828,8 @@ body:has(dialog[open]){overflow:hidden}
   #feature :is(.kind,.discipline-text,.category){white-space:nowrap}
   #feature .card-round{font-size:13px}
   #feature .card-round::before{display:none}
-  #feature .turn{margin-left:auto;font-size:13px}
+  #feature .turn-meta{display:none}
+  #feature .details .turn-side{display:flex;margin:0;font-size:13px;line-height:1.1}
   #feature .stats{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"who who who" "place sum total";justify-content:space-between;gap:8px 10px;white-space:normal;align-items:baseline}
   #feature .who{grid-area:who;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:8px;width:100%;min-width:0}
   #feature .now-diving{grid-column:1 / -1}
@@ -1466,7 +1468,9 @@ function featureView(state){
   const {s,active,people,person:p,code,dd,dive,round,team,pair,planned,live,pending}=state;
   const unit=team?roundMode(round)+' · '+(round>2?'10':'3')+tr(' м',' m'):discipline(s);
   const noun=team?tr('Команда','Team'):pair?tr('Пара','Pair'):s.women?tr('Спортсменка','Diver'):tr('Спортсмен','Diver');
-  const turn=live?`<span class="turn">${noun} <b>${active+1}${tr(' из ',' of ')}${people.length}</b></span>`:'';
+  const turnText=live?`${noun} <b>${active+1}${tr(' из ',' of ')}${people.length}</b>`:'';
+  const turn=turnText?`<span class="turn turn-meta">${turnText}</span>`:'';
+  const turnSide=turnText?`<span class="turn turn-side">${turnText}</span>`:'';
   const kind=team?tr('Командные','Team'):pair?tr('Синхронные','Synchronized'):tr('Индивидуальные','Individual');
   const roundInfo=planned?'':`<span class="card-round${team?' team-round':''}">${roundText(state)}</span>`;
   const tail=(roundInfo||turn)?`<span class="meta-break"></span>${roundInfo}${turn}`:'';
@@ -1479,7 +1483,7 @@ function featureView(state){
       <div class="who">
        ${teamLabel}
        <div class="identity"><span class="bib" aria-label="${tr('Стартовый номер ','Start number ')}${p.idx+1}"><small>${tr('№','#')}</small> ${p.idx+1}</span><h2 class="${divers.length>1?'duo':''}">${name}</h2></div>
-       <div class="details"><span>${tr('Прыжок','Dive')} <b>${code}</b></span><i></i><span>${tr('КТ','DD')} <b>${mark(dd)}</b></span></div>
+       <div class="details">${turnSide}<span>${tr('Прыжок','Dive')} <b>${code}</b></span><i></i><span>${tr('КТ','DD')} <b>${mark(dd)}</b></span></div>
       </div>
       ${placeView(state)}
       <dl class="score awarded"><dt>${tr('Сумма','Dive score')}</dt><dd>${pending?'—':number(dive)}</dd></dl>
