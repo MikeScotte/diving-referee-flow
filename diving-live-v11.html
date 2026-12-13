@@ -828,7 +828,7 @@ body:has(dialog[open]){overflow:hidden}
   #feature .card-round{font-size:13px}
   #feature .card-round::before{display:none}
   #feature .turn{margin-left:auto;font-size:13px}
-  #feature .stats{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:"who who who" "place sum total";gap:10px 8px;white-space:normal;align-items:end}
+  #feature .stats{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"who who who" "place sum total";justify-content:space-between;gap:8px 10px;white-space:normal;align-items:baseline}
   #feature .who{grid-area:who;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;min-width:0}
   #feature .now-diving{grid-column:1 / -1}
   #feature .identity{min-width:0;max-width:100%;width:auto}
@@ -839,12 +839,11 @@ body:has(dialog[open]){overflow:hidden}
   #feature .placing{grid-area:place}
   #feature .awarded{grid-area:sum}
   #feature .final{grid-area:total;padding:0}
-  #feature .stats .score{text-align:center}
-  #feature .stats .score+.score{border-left:1px solid #bee2ff50;padding-left:0}
-  #feature .score dt,#feature .score dd{width:100%}
-  #feature .stats .score dd{display:flex;justify-content:center;align-items:baseline}
+  #feature .stats .score{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;gap:5px;width:auto;text-align:left;border:0;padding:0;white-space:nowrap}
+  #feature .score dt,#feature .score dd{width:auto}
+  #feature .stats .score dd{display:flex;justify-content:flex-start;align-items:baseline;width:auto;margin-top:0}
   #feature .placing dd{flex-wrap:nowrap;white-space:nowrap}
-  #feature :is(.score dd){font-size:22px;margin-top:2px}
+  #feature :is(.score dd){font-size:20px;margin-top:0}
   #feature .judges{min-height:40px;margin-top:10px}
   #feature .judges b{font-size:15px}
   #feature .judges.split{gap:6px}
