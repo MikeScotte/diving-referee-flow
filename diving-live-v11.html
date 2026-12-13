@@ -832,10 +832,10 @@ body:has(dialog[open]){overflow:hidden}
   #feature .details .turn-side{display:flex;margin:0;font-size:13px;line-height:1.1}
   #feature .stats{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"who who who" "place sum total";justify-content:space-between;gap:8px 10px;white-space:normal;align-items:baseline}
   #feature .who{grid-area:who;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:8px;width:100%;min-width:0}
-  #feature .now-diving{grid-column:1 / -1}
-  #feature .identity{min-width:0;max-width:100%;width:auto}
+  #feature .now-diving{grid-column:1;grid-row:1}
+  #feature .identity{grid-column:1;min-width:0;max-width:100%;width:auto}
   #feature .identity h2{flex:1 1 auto;min-width:0;max-width:100%}
-  #feature .details{grid-column:2;margin:0;flex-direction:column;align-items:flex-end;gap:0;justify-self:end;align-self:start;line-height:1.1}
+  #feature .details{grid-column:2;grid-row:1;margin:-15px 0 0;flex-direction:column;align-items:flex-end;gap:0;justify-self:end;align-self:start;line-height:1.1}
   #feature .details > span{flex-direction:row-reverse;line-height:1.1}
   #feature .details i{display:none}
   #feature :is(.identity h2){font-size:20px}
@@ -1468,9 +1468,10 @@ function featureView(state){
   const {s,active,people,person:p,code,dd,dive,round,team,pair,planned,live,pending}=state;
   const unit=team?roundMode(round)+' · '+(round>2?'10':'3')+tr(' м',' m'):discipline(s);
   const noun=team?tr('Команда','Team'):pair?tr('Пара','Pair'):s.women?tr('Спортсменка','Diver'):tr('Спортсмен','Diver');
-  const turnText=live?`${noun} <b>${active+1}${tr(' из ',' of ')}${people.length}</b>`:'';
-  const turn=turnText?`<span class="turn turn-meta">${turnText}</span>`:'';
-  const turnSide=turnText?`<span class="turn turn-side">${turnText}</span>`:'';
+  const nounSide=team?tr('команд','teams'):pair?tr('пар','pairs'):s.women?tr('спортсменок','divers'):tr('спортсменов','divers');
+  const count=live?`<b>${active+1}${tr(' из ',' of ')}${people.length}</b>`:'';
+  const turn=count?`<span class="turn turn-meta">${noun} ${count}</span>`:'';
+  const turnSide=count?`<span class="turn turn-side">${nounSide} ${count}</span>`:'';
   const kind=team?tr('Командные','Team'):pair?tr('Синхронные','Synchronized'):tr('Индивидуальные','Individual');
   const roundInfo=planned?'':`<span class="card-round${team?' team-round':''}">${roundText(state)}</span>`;
   const tail=(roundInfo||turn)?`<span class="meta-break"></span>${roundInfo}${turn}`:'';
