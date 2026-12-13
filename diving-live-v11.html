@@ -31,7 +31,7 @@ button,a,input,select{font:inherit;color:inherit}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{border:0;background:transparent;padding:0;cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
 a{color:var(--accent);text-decoration:none}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #50bbff;outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:none}
 svg{display:block;flex-shrink:0;width:1em;height:1em;fill:currentColor}
 ol{list-style:none;padding:0}
 .page{height:100vh;height:100dvh;background:radial-gradient(ellipse at 62% 20%,#1051ae54,transparent 58%),linear-gradient(160deg,#04143b,#052260 47%,#021334 98%);isolation:isolate;position:relative}
@@ -213,7 +213,7 @@ body:has(dialog[open]){overflow:hidden}
 .annual{grid-template-rows:auto minmax(0,1fr);border-right:1px solid var(--rim)}
 .agenda{grid-template-rows:auto auto minmax(0,1fr)}
 .meet-scroll,.day-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-color:#97b1d378 transparent;scrollbar-width:thin;min-height:0}
-.calendar-shell button:focus-visible,.day-scroll:focus-visible{outline-offset:-3px}
+.calendar-shell button:focus-visible,.day-scroll:focus-visible{outline:none}
 .event-labels,.agenda-cols{background:var(--mist);color:var(--sub);font-size:clamp(12px,.96vw,15px);font-weight:550;min-height:clamp(36px,4.7dvh,56px);border-bottom:1px solid var(--faint)}
 .event-labels,.meet-line{gap:14px;padding-inline:var(--calendar-pad)}
 .event-labels>span:first-child,.when{width:clamp(68px,5.6vw,92px);flex:none}
@@ -410,7 +410,7 @@ body:has(dialog[open]){overflow:hidden}
 .back svg{font-size:21px;color:#0963ca}
 .back:hover{color:#052f69;background:#d7eeff;box-shadow:0 2px 10px #00102c45}
 .back:active{background:#c2e3ff}
-.back:focus-visible{outline:3px solid #6bdfff}
+.back:focus-visible{outline:none}
 :root,.board,[data-kind=individual],.stage-row.individual{--deep:#086f83;--wash:#edfdfd;--tone:#c4f1f9}
 [data-kind=synchro],.stage-row.synchro{--deep:#194a80;--wash:#fffce7;--tone:#fff1a4}
 [data-kind=team],.stage-row.team{--deep:#50548a;--wash:#f6f5ff;--tone:#e4e0ff}
