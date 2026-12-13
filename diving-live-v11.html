@@ -357,7 +357,6 @@ body:has(dialog[open]){overflow:hidden}
 .split>div{padding-inline:0;background:#d1eaff1f}
 .split>div:last-child{background:#75e0ff2b}
 .feature .judges.split ol li b{font-size:clamp(16px,2.38dvh,25px)}
-.judges.split[data-count="11"] ol b{font-size:clamp(13px,1.55dvh,20px)}
 .start-code,.order-region{margin-left:auto;color:var(--sub);flex-shrink:0}
 .start-code{font-size:.92em;letter-spacing:.022em;font-weight:550;min-width:3em;text-align:right}
 .order-region{font-size:clamp(12px,min(.95vw,1.47dvh),16px);font-weight:500}
@@ -981,7 +980,7 @@ const competitions=[
   stage(11,'10:00','individual',3,false,false),stage(12,'10:00','individual',3,true),stage(12,'15:00','synchro'),
   stage(13,'11:00','individual',10,false,false,'live'),stage(13,'15:00','team',0,false,true,'planned')]),
  meet('cup',12,12,13,'Кубок России','Russian Cup','Казань','Kazan','Дворец водных видов спорта','Aquatics Palace',[
-  stage(12,'10:00','individual',3,false),stage(12,'14:30','individual',3,true),Object.assign(stage(13,'10:00','synchro',3,false,true,'live'),{panel:11}),stage(13,'15:00','team',0,false,true,'planned')]),
+  stage(12,'10:00','individual',3,false),stage(12,'14:30','individual',3,true),stage(13,'10:00','synchro',3,false,true,'live'),stage(13,'15:00','team',0,false,true,'planned')]),
  meet('volga',12,11,13,'Всероссийские соревнования «Кубок Поволжья»','All-Russian Volga Cup','Пенза','Penza','Дворец спорта «Буртасы»','Burtasy Sports Palace',[
   stage(11,'11:00','individual',3,true),stage(12,'15:00','synchro'),stage(13,'11:00','team',0,false,true,'live')]),
  meet('penza',10,1,2,'Всероссийские соревнования «ПЕНЗА»','All-Russian Penza Meet','Пенза','Penza','Дворец спорта «Буртасы»','Burtasy Sports Palace',[
@@ -1250,11 +1249,6 @@ function currentState(){
     }else if(pair||(!live&&!s.women)){
       const rows=protocol[type][i];
       p.jump=rows[round-1];
-      if(pair&&s.panel===11&&p.jump&&p.jump[2].length===9){
-        const marks=p.jump[2], exec=marks.slice(0,4), sync=marks.slice(4);
-        const extra=[7.5,8,7,6.5,8,7.5];
-        p.jump=[p.jump[0],p.jump[1],[...exec,extra[i%6],extra[(i+2)%6],...sync],p.jump[3],p.jump[4]];
-      }
       p.total=rows[complete-1]?.[4]||0;
     }else if(live){
       p.total=f.people[i][3];
@@ -1294,9 +1288,7 @@ function judgeView({judges,pair,pending}){
   const marks=values=>'<ol>'+values.map(v=>'<li><b>'+(pending?'—':mark(v))+'</b></li>').join('')+'</ol>';
   const label=pending?tr('Ожидаем оценки судей','Awaiting marks'):tr('Оценки судей','Scores');
   if(!pair)return `<div class="judges" role="group" aria-label="${label}">${marks(judges)}</div>`;
-  const execCount=judges.length>9?6:4;
-  const exec=judges.slice(0,execCount), sync=judges.slice(execCount);
-  return `<div class="judges split" data-count="${judges.length}" style="grid-template-columns:${exec.length}fr ${sync.length}fr" role="group" aria-label="${label}"><div role="group" aria-label="${tr('Исполнение','Execution')}">${marks(exec)}</div><div role="group" aria-label="${tr('Синхронность','Synchronization')}">${marks(sync)}</div></div>`;
+  return `<div class="judges split" role="group" aria-label="${label}"><div role="group" aria-label="${tr('Исполнение','Execution')}">${marks(judges.slice(0,4))}</div><div role="group" aria-label="${tr('Синхронность','Synchronization')}">${marks(judges.slice(4))}</div></div>`;
 }
 function placeView({person,oldPlace,pending,live}){
   const changed=live&&!pending&&oldPlace!==person.place;
