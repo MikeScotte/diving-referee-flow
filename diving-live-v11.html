@@ -821,7 +821,7 @@ body:has(dialog[open]){overflow:hidden}
   .heading .stage{grid-column:2;grid-row:3;justify-self:end;align-self:center;margin:0}
   .heading :is(.live,.closed,.round){grid-column:2;grid-row:1;justify-self:end}
   .board{display:flex;flex-direction:column;height:auto;margin:0 10px 12px;gap:0;background:transparent;overflow:visible}
-  .feature{border-radius:16px;padding:12px;grid-template-rows:auto auto auto}
+  .feature,[data-kind=synchro] .feature,[data-kind=team] .feature{border-radius:16px;padding:12px;grid-template-rows:auto auto auto}
   #feature .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;white-space:normal;font-size:12.5px}
   #feature .meta-break{display:block;flex-basis:100%;width:0;height:0;overflow:hidden}
   #feature :is(.kind,.discipline-text,.category){white-space:nowrap}
@@ -836,16 +836,16 @@ body:has(dialog[open]){overflow:hidden}
   #feature .details{grid-column:2;margin:0;flex-direction:column;align-items:flex-end;gap:2px;justify-self:end}
   #feature :is(.identity h2){font-size:20px}
   #feature .duo{font-size:18px}
-  #feature .placing{grid-area:place;text-align:left}
-  #feature .awarded{grid-area:sum;text-align:center}
-  #feature .final{grid-area:total;text-align:right;border:0;padding:0}
+  #feature .placing{grid-area:place}
+  #feature .awarded{grid-area:sum}
+  #feature .final{grid-area:total;padding:0}
+  #feature .stats .score{text-align:center}
+  #feature .stats .score+.score{border-left:1px solid #bee2ff50;padding-left:0}
   #feature .score dt,#feature .score dd{width:100%}
-  #feature .placing dd{justify-content:flex-start}
-  #feature .awarded dd{display:flex;justify-content:center}
-  #feature .final dd{display:flex;justify-content:flex-end}
+  #feature .stats .score dd{display:flex;justify-content:center;align-items:baseline}
   #feature .placing dd{flex-wrap:nowrap;white-space:nowrap}
-  #feature :is(.score dd){font-size:22px;margin-top:2px;align-items:baseline}
-  #feature .judges{min-height:40px}
+  #feature :is(.score dd){font-size:22px;margin-top:2px}
+  #feature .judges{min-height:40px;margin-top:10px}
   #feature .judges b{font-size:15px}
   #feature .judges.split{gap:6px}
   #feature .judges.split>div{padding:4px 2px}
