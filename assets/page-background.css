@@ -1,0 +1,49 @@
+/* Фон публичной страницы из diving-live-v11.html.
+   Волна — page-wave.svg. Знак на шапке расписания — fvvsr-mark.png.
+   Оба файла лежат рядом с этим css. */
+
+body {
+  background: #031635;
+}
+
+.page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 62% 20%, #1051ae54, transparent 58%),
+    linear-gradient(160deg, #04143b, #052260 47%, #021334 98%);
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("page-wave.svg") 40% 15% / clamp(280px, 25vw, 450px) auto;
+  mix-blend-mode: luminosity;
+  opacity: 0.38;
+}
+
+.feature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("page-wave.svg") 54% 60% / 404px 257px;
+  mix-blend-mode: luminosity;
+  opacity: 0.36;
+  mask-image: linear-gradient(95deg, transparent 11%, black 58%, transparent 100%);
+  border-radius: inherit;
+}
+
+.agenda-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("fvvsr-mark.png") no-repeat right 6% center / auto 162%;
+  opacity: 0.11;
+  mask-image: linear-gradient(90deg, transparent 58%, #000 82%);
+}
