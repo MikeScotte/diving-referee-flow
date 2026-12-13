@@ -813,12 +813,12 @@ body:has(dialog[open]){overflow:hidden}
   .stage-row .phase{display:flex;align-items:center;flex:1;min-width:0;font-weight:450}
   .stage-row .phase .live{margin-left:auto}
   .stage-row svg{grid-area:arrow;align-self:center}
-  .heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:4px 14px 10px}
+  .heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:4px 14px 18px}
   .heading h1{grid-column:1;grid-row:1;font-size:20px;line-height:1.2}
   .heading .location{grid-column:1;grid-row:2;font-size:13px}
-  .heading .date{grid-column:1;grid-row:3;font-size:13px}
+  .heading .date{grid-column:1;grid-row:3;font-size:13px;align-self:center}
   .heading .broadcast{display:contents}
-  .heading .stage{grid-column:2;grid-row:3;justify-self:end;align-self:end}
+  .heading .stage{grid-column:2;grid-row:3;justify-self:end;align-self:center;margin:0}
   .heading :is(.live,.closed,.round){grid-column:2;grid-row:1;justify-self:end}
   .board{display:flex;flex-direction:column;height:auto;margin:0 10px 12px;gap:0;background:transparent;overflow:visible}
   .feature{border-radius:16px;padding:12px;grid-template-rows:auto auto auto}
@@ -839,7 +839,12 @@ body:has(dialog[open]){overflow:hidden}
   #feature .placing{grid-area:place;text-align:left}
   #feature .awarded{grid-area:sum;text-align:center}
   #feature .final{grid-area:total;text-align:right;border:0;padding:0}
-  #feature :is(.score dd){font-size:22px;margin-top:2px}
+  #feature .score dt,#feature .score dd{width:100%}
+  #feature .placing dd{justify-content:flex-start}
+  #feature .awarded dd{display:flex;justify-content:center}
+  #feature .final dd{display:flex;justify-content:flex-end}
+  #feature .placing dd{flex-wrap:nowrap;white-space:nowrap}
+  #feature :is(.score dd){font-size:22px;margin-top:2px;align-items:baseline}
   #feature .judges{min-height:40px}
   #feature .judges b{font-size:15px}
   #feature .judges.split{gap:6px}
