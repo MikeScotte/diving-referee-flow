@@ -89,6 +89,10 @@ h1{font-size:clamp(20px,min(1.76vw,3dvh),31px);line-height:1.18;font-weight:650;
 .score{text-align:right}
 .score dt{font-size:clamp(13px,min(1.08vw,1.69dvh),18px);font-weight:500;color:#dcedff}
 .score dd{font-size:clamp(28px,min(2.8vw,4.7dvh),51px);line-height:1.12;font-weight:650;letter-spacing:-.04em;margin-top:clamp(2px,.48dvh,6px)}
+.placing{text-align:center}
+.placing dd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center}
+.placing .rank-now{grid-column:2;grid-row:1}
+.placing .previous{grid-column:1;grid-row:1;justify-self:end;margin-inline-end:.15em}
 .final{border-left:1px solid #bed9ff5c;padding-left:clamp(16px,2vw,32px)}
 .final dd{color:#9df2ff}
 .judges{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:8px;background:#03295e68}
@@ -232,7 +236,8 @@ body:has(dialog[open]){overflow:hidden}
 .agenda-head h2{color:var(--head);font-size:clamp(17px,1.42vw,24px);font-weight:650;letter-spacing:-.027em}
 .agenda-head p{font-size:clamp(12px,.97vw,16px);color:var(--sub);margin-top:5px}
 .calendar-back{display:none}
-.agenda-cols,.stage-row,.break-row{width:100%;padding-inline:var(--calendar-pad);display:grid;grid-template-columns:11% minmax(0,1.2fr) minmax(0,.82fr) minmax(0,1.29fr) 15px;column-gap:8px;align-items:center;text-align:left}
+.agenda-cols,.stage-row,.break-row{width:100%;padding-inline:var(--calendar-pad);display:grid;grid-template-columns:11% minmax(0,1.2fr) minmax(0,.82fr) max-content minmax(5.2em,1fr) 15px;column-gap:8px;align-items:center;text-align:left}
+.live-cell,.live-head{display:grid;place-items:center;min-width:0}
 .agenda-cols{border-top:1px solid var(--faint)}
 .day-scroll h3{display:flex;gap:12px;align-items:baseline;color:var(--accent);background:var(--hover);padding:clamp(7px,1.15dvh,14px) var(--calendar-pad);font-size:clamp(12px,.98vw,16px);font-weight:600;border-bottom:1px solid var(--faint);letter-spacing:-.01em}
 .day-scroll h3 span{color:var(--sub);font-weight:400;font-size:.94em}
@@ -241,14 +246,14 @@ body:has(dialog[open]){overflow:hidden}
 .break-row span{grid-column:2/-1}
 .stage-row svg{font-size:17px;color:var(--accent)}
 .class-group,.phase{font-size:.94em}
-.phase{gap:8px;flex-wrap:wrap;font-weight:500}
-.phase .live{font-size:10px;letter-spacing:.03em;padding:5px 7px;gap:5px;border-radius:5px}
+.phase{gap:8px;flex-wrap:nowrap;font-weight:500;white-space:nowrap}
+.phase .live,.live-cell .live{font-size:10px;letter-spacing:.03em;padding:5px 7px;gap:5px;border-radius:5px}
 .on-air .phase{font-weight:600}
 .on-air .race b,.on-air time{color:var(--accent)}
 .no-matches{text-align:center;padding:40px 10px;font-size:14px}
 .calendar-shell.empty .annual{grid-column:1/-1;border-right:none}
 @media(min-width:761px) and (max-width:1220px){
-  .agenda-cols,.stage-row,.break-row{grid-template-columns:10% minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1.19fr) 13px;column-gap:5px}
+  .agenda-cols,.stage-row,.break-row{grid-template-columns:10% minmax(0,1.25fr) minmax(0,.9fr) max-content minmax(4.8em,1fr) 13px;column-gap:5px}
   .calendar-shell{--calendar-pad:14px;--calendar-text:13px;grid-template-columns:38% minmax(0,1fr)}
   .phase{font-size:12px;gap:5px}.phase .live{font-size:9px}
   .when,.event-labels>span:first-child{width:60px}.meet-line,.event-labels{gap:9px}
@@ -308,7 +313,7 @@ body:has(dialog[open]){overflow:hidden}
 .meet-info{min-width:0}
 .meet-end{display:flex;align-items:center;margin-left:auto;flex-shrink:0;gap:clamp(9px,1vw,19px)}
 .meet-end svg{width:16px;height:16px}
-.meet-end .live,.phase .live,.day-scroll h3 .live,.team-card .live{font-size:clamp(10px,.72vw,12px);padding:.53em .72em;letter-spacing:.045em;font-weight:700;gap:5px;line-height:1;border-radius:5px}
+.meet-end .live,.phase .live,.live-cell .live,.day-scroll h3 .live,.team-card .live{font-size:clamp(10px,.72vw,12px);padding:.53em .72em;letter-spacing:.045em;font-weight:700;gap:5px;line-height:1;border-radius:5px}
 .meet-line[aria-expanded=true]{color:var(--accent);background:var(--tint);box-shadow:inset 4px 0 var(--strong)}
 .meet-line[aria-expanded=true] .meet-info>span{font-weight:650}
 .meet-line[aria-expanded=true] svg,.meet-line:hover svg{opacity:1;color:var(--accent)}
@@ -332,8 +337,8 @@ body:has(dialog[open]){overflow:hidden}
   .details-open .meet-line{padding-block:9px}
   .phase .live{font-size:9.5px}
 }
-@media (max-width:1100px){
-  .agenda-cols,.stage-row,.break-row{grid-template-columns:10% minmax(0,1.19fr) minmax(0,.84fr) minmax(0,1.25fr) 12px}
+@media (min-width:761px) and (max-width:1100px){
+  .agenda-cols,.stage-row,.break-row{grid-template-columns:10% minmax(0,1.19fr) minmax(0,.84fr) max-content minmax(4.6em,1fr) 12px}
   .details-open .calendar-shell{--calendar-text:12.5px;--calendar-pad:12px}
   .meet-line .meet-end svg{width:13px}
   .details-open .meet-end:has(.live) svg{display:none}
@@ -484,7 +489,7 @@ body:has(dialog[open]){overflow:hidden}
 .stats .score dd{font-size:var(--value-size);line-height:1.24;margin-top:clamp(1px,.27dvh,4px)}
 .stats .score{padding:0}
 .stats .score+.score{border-left:1px solid #bee2ff50}
-.placing dd{display:flex;align-items:center;justify-content:flex-end;gap:.2em}
+.placing dd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center}
 .previous{display:flex;align-items:center;font-size:.62em;font-weight:500;gap:.3em;color:#d4eaff;letter-spacing:-.02em}
 .previous svg{transform:rotate(180deg);width:1em;height:1em;color:#a6e2ff}
 [data-phase=waiting] .judges li b{font-weight:500;color:#d4e6fd}
@@ -680,7 +685,12 @@ body:has(dialog[open]){overflow:hidden}
   .order-key{margin-top:5px}
 }
 /* A long surname stays inside its share of the card, even when the score reaches its maximum type size. */
-.stats .who{container-type:inline-size}
+.stats .who{container-type:inline-size;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(8px,.86vw,17px);align-items:center}
+.feature .identity{display:contents}
+.identity .bib{grid-column:1}
+.identity h2{grid-column:2;min-width:0}
+.feature .details{grid-column:2}
+.feature .now-diving{grid-column:1/-1}
 @media(min-width:1171px){
  .identity h2:not(.duo){font-size:min(2.18vw,3.8dvh,8.28cqi,40px)}
 }
@@ -742,7 +752,7 @@ body:has(dialog[open]){overflow:hidden}
   font-family:inherit;font-size:var(--figure-size);font-weight:600;
   line-height:1.16;letter-spacing:-.02em;color:white
 }
-#feature .identity{gap:clamp(8px,.86vw,17px)}
+#feature .who{column-gap:clamp(8px,.86vw,17px)}
 #feature .identity .bib{
   padding:.36em .55em;gap:.22em;background:#dcecff15;border:1px solid #dcecff54;
   border-radius:6px;min-width:3.1em
@@ -812,7 +822,7 @@ body:has(dialog[open]){overflow:hidden}
   .stage-row .stage-meta{grid-area:meta;display:flex;align-items:center;gap:6px;min-width:0;width:100%;color:var(--sub)}
   .stage-row .class-group::after{content:"·";margin-left:6px}
   .stage-row .phase{display:flex;align-items:center;flex:1;min-width:0;font-weight:450}
-  .stage-row .phase .live{margin-left:auto}
+  .stage-row .live-cell{margin-left:auto}
   .stage-row svg{grid-area:arrow;align-self:center}
   .heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:4px 14px 18px}
   .heading h1{grid-column:1;grid-row:1;font-size:20px;line-height:1.2}
@@ -833,7 +843,7 @@ body:has(dialog[open]){overflow:hidden}
   #feature .stats{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"who who who" "place sum total";justify-content:space-between;gap:8px 10px;white-space:normal;align-items:baseline}
   #feature .who{grid-area:who;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:8px;width:100%;min-width:0}
   #feature .now-diving{grid-column:1;grid-row:1}
-  #feature .identity{grid-column:1;min-width:0;max-width:100%;width:auto}
+  #feature .identity{display:flex;grid-column:1;min-width:0;max-width:100%;width:auto}
   #feature .identity h2{flex:1 1 auto;min-width:0;max-width:100%}
   #feature .details{grid-column:2;grid-row:1;margin:-15px 0 0;flex-direction:column;align-items:flex-end;gap:0;justify-self:end;align-self:start;line-height:1.1}
   #feature .details > span{flex-direction:row-reverse;line-height:1.1}
@@ -845,7 +855,8 @@ body:has(dialog[open]){overflow:hidden}
   #feature .final{grid-area:total;padding:0}
   #feature .stats .score{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;gap:5px;width:auto;text-align:left;border:0;padding:0;white-space:nowrap}
   #feature .score dt,#feature .score dd{width:auto}
-  #feature .stats .score dd{display:flex;justify-content:flex-start;align-items:baseline;width:auto;margin-top:0}
+  #feature .stats .score:not(.placing) dd{display:flex;justify-content:flex-start;align-items:baseline;width:auto;margin-top:0}
+  #feature .placing dd{width:auto;margin-top:0}
   #feature .placing dd{flex-wrap:nowrap;white-space:nowrap}
   #feature :is(.score dd){font-size:20px;margin-top:0}
   #feature .judges{min-height:40px;margin-top:10px}
@@ -1288,7 +1299,7 @@ function stageRow(s){
   const live=s.status==='live';
   return `<button type="button" class="stage-row ${s.type}${live?' on-air':''}" data-do="open" data-item="${s.i}">
     <time>${s.time}</time><span class="race"><b>${discipline(s)}</b><small>${program(s.type)}</small></span>
-    <span class="stage-meta"><span class="class-group">${category(s)}</span><span class="phase">${stageName(s)}${live?liveTag:''}</span></span>${icon('next')}
+    <span class="stage-meta"><span class="class-group">${category(s)}</span><span class="phase">${stageName(s)}</span><span class="live-cell">${live?liveTag:''}</span></span>${icon('next')}
   </button>`;
 }
 function renderAgenda(){
@@ -1301,11 +1312,10 @@ function renderAgenda(){
      <h2 id="meet-title">${local(e.name)}</h2><p>${locationText(e)}</p>
      ${control('close',tr('Закрыть расписание','Close schedule'),'directory','dismiss')}
     </div>
-    <div class="agenda-cols"><span>${tr('Время','Time')}</span><span>${tr('Дисциплина','Discipline')}</span><span>${tr('Категория','Category')}</span><span>${tr('Этап','Stage')}</span></div>
+    <div class="agenda-cols"><span>${tr('Время','Time')}</span><span>${tr('Дисциплина','Discipline')}</span><span>${tr('Категория','Category')}</span><span>${tr('Этап','Stage')}</span><span class="live-head" aria-hidden="true"></span></div>
     <div class="day-scroll" id="days" tabindex="0" role="region" aria-label="${tr('Расписание','Schedule')}">${[...days].map(([day,rows])=>{
       const weekday=dayOf(e,day).toLocaleDateString(locale(),{weekday:'long'});
-      const today=rows.some(s=>s.status==='live');
-      return `<h3>${longDate(e,day)}<span>${weekday}</span>${today?liveTag:''}</h3>${rows.map(stageRow).join('')}`;
+      return `<h3>${longDate(e,day)}<span>${weekday}</span></h3>${rows.map(stageRow).join('')}`;
     }).join('')}</div>`;
   const list=$('days');
   list.scrollTop=agendaPos;
@@ -1438,11 +1448,13 @@ function judgeView({judges,pair,pending}){
   const cols=judges.length>9?' style="grid-template-columns:6fr 5fr"':'';
   return `<div class="judges split"${cols} role="group" aria-label="${label}"><div role="group" aria-label="${tr('Исполнение','Execution')}">${marks(judges.slice(0,execN))}</div><div role="group" aria-label="${tr('Синхронность','Synchronization')}">${marks(judges.slice(execN))}</div></div>`;
 }
-function placeView({person,oldPlace,pending,live}){
-  const changed=live&&!pending&&oldPlace!==person.place;
-  const desc=changed?tr('Было '+oldPlace+', сейчас '+person.place,'Previously '+oldPlace+', now '+person.place):person.place;
+function placeView({person,oldPlace,pending,live,round}){
+  const unknown=live&&round===1;
+  const current=unknown?'—':person.place;
+  const changed=!unknown&&live&&!pending&&oldPlace!==person.place;
+  const desc=unknown?'':changed?tr('Было '+oldPlace+', сейчас '+person.place,'Previously '+oldPlace+', now '+person.place):String(person.place);
   const was=changed?`<span class="previous">${oldPlace}${icon('back')}</span>`:'';
-  return `<dl class="score placing"><dt>${tr('Место','Place')}</dt><dd aria-label="${desc}">${was}<span class="rank-now">${person.place}</span></dd></dl>`;
+  return `<dl class="score placing"><dt>${tr('Место','Place')}</dt><dd${desc?` aria-label="${desc}"`:''}>${was}<span class="rank-now">${current}</span></dd></dl>`;
 }
 const roundMode=r=>r%2?tr('Индивидуальные','Individual'):tr('Синхронные','Synchronized');
 // One shared label spans both names, otherwise one label is aligned with each member.
