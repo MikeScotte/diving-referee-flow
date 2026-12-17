@@ -236,8 +236,10 @@ body:has(dialog[open]){overflow:hidden}
 .agenda-head h2{color:var(--head);font-size:clamp(17px,1.42vw,24px);font-weight:650;letter-spacing:-.027em}
 .agenda-head p{font-size:clamp(12px,.97vw,16px);color:var(--sub);margin-top:5px}
 .calendar-back{display:none}
-.agenda-cols,.stage-row,.break-row{width:100%;padding-inline:var(--calendar-pad);display:grid;grid-template-columns:11% minmax(0,1.2fr) minmax(0,.82fr) max-content minmax(5.2em,1fr) 15px;column-gap:8px;align-items:center;text-align:left}
-.live-cell,.live-head{display:grid;place-items:center;min-width:0}
+.agenda-cols,.stage-row,.break-row{width:100%;padding-inline:var(--calendar-pad);display:grid;grid-template-columns:11% minmax(0,1.2fr) minmax(0,.82fr) minmax(0,1.05fr) 4.75em 15px;column-gap:8px;align-items:center;justify-items:start;text-align:left}
+.stage-row .race,.stage-row .class-group,.stage-row .phase,.live-cell,.live-head{min-width:0}
+.live-cell,.live-head{display:flex;align-items:center;justify-content:flex-start;width:100%}
+.class-group,.phase{white-space:nowrap}
 .agenda-cols{border-top:1px solid var(--faint)}
 .day-scroll h3{display:flex;gap:12px;align-items:baseline;color:var(--accent);background:var(--hover);padding:clamp(7px,1.15dvh,14px) var(--calendar-pad);font-size:clamp(12px,.98vw,16px);font-weight:600;border-bottom:1px solid var(--faint);letter-spacing:-.01em}
 .day-scroll h3 span{color:var(--sub);font-weight:400;font-size:.94em}
@@ -253,7 +255,7 @@ body:has(dialog[open]){overflow:hidden}
 .no-matches{text-align:center;padding:40px 10px;font-size:14px}
 .calendar-shell.empty .annual{grid-column:1/-1;border-right:none}
 @media(min-width:761px) and (max-width:1220px){
-  .agenda-cols,.stage-row,.break-row{grid-template-columns:10% minmax(0,1.25fr) minmax(0,.9fr) max-content minmax(4.8em,1fr) 13px;column-gap:5px}
+  .agenda-cols,.stage-row,.break-row{grid-template-columns:10% minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1.05fr) 4.6em 13px;column-gap:5px}
   .calendar-shell{--calendar-pad:14px;--calendar-text:13px;grid-template-columns:38% minmax(0,1fr)}
   .phase{font-size:12px;gap:5px}.phase .live{font-size:9px}
   .when,.event-labels>span:first-child{width:60px}.meet-line,.event-labels{gap:9px}
@@ -338,7 +340,7 @@ body:has(dialog[open]){overflow:hidden}
   .phase .live{font-size:9.5px}
 }
 @media (min-width:761px) and (max-width:1100px){
-  .agenda-cols,.stage-row,.break-row{grid-template-columns:10% minmax(0,1.19fr) minmax(0,.84fr) max-content minmax(4.6em,1fr) 12px}
+  .agenda-cols,.stage-row,.break-row{grid-template-columns:10% minmax(0,1.19fr) minmax(0,.84fr) minmax(0,1.05fr) 4.5em 12px}
   .details-open .calendar-shell{--calendar-text:12.5px;--calendar-pad:12px}
   .meet-line .meet-end svg{width:13px}
   .details-open .meet-end:has(.live) svg{display:none}
